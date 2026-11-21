@@ -25,7 +25,8 @@
     "ia": "AI",
     "contact": "Contact",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "available": "Available"
   },
   "theme": {
     "day": "Day mode",

@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import { NAV_ITEMS } from '~/constants/nav'
+import { AVAILABILITY_STATUS } from '~/constants/contact'
 
 // The header and the footer show the main links only; recommendations stay in the mobile menu.
 const HEADER_ITEMS = NAV_ITEMS.filter((item) => item.id !== 'recommendations')
 
 const localePath = useLocalePath()
+
+const isAvailable = AVAILABILITY_STATUS === 'open_to_work'
 
 const hidden = ref(false)
 let lastScrollY = 0
@@ -37,6 +40,14 @@ onUnmounted(() => {
           <UiLogoMark :size="42" class="text-foreground" />
           <span class="font-sans text-base font-bold hidden md:block tracking-tight text-foreground">maximejolivet</span>
         </NuxtLink>
+
+        <span
+          v-if="isAvailable"
+          class="hidden items-center gap-2 rounded-full border border-border px-3 py-1.5 font-mono text-xs font-semibold text-foreground md:inline-flex"
+        >
+          <span aria-hidden="true" class="size-2 animate-pulse-dot rounded-full bg-mint" />
+          {{ $t('nav.available') }}
+        </span>
       </div>
 
       <div class="flex items-center gap-6 font-mono text-sm">
