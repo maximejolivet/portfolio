@@ -76,6 +76,9 @@ function resolveBuildDate(): string {
   return new Date().toISOString()
 }
 
+// Devtools only run locally: never on a production build (Vercel) or a static generate.
+const isLocal = process.env.NODE_ENV !== 'production'
+
 export default defineNuxtConfig({
   modules: [
     'nuxt-security',
@@ -86,7 +89,10 @@ export default defineNuxtConfig({
     '@nuxtjs/google-fonts',
   ],
 
-  devtools: { enabled: true },
+  devtools: {
+    enabled: isLocal,
+    disableAuthorization: isLocal,
+  },
 
   app: {
     head: {
@@ -173,7 +179,7 @@ export default defineNuxtConfig({
   experimental: {
     viewTransition: true,
   },
-  compatibilityDate: '2026-11-25',
+  compatibilityDate: '2026-11-27',
 
   vite: {
     plugins: [tailwindcss(), fixPdfjsViewerElementAssetUrls(), copyPdfjsViewerImages()],
