@@ -1,3 +1,9 @@
+<script lang="ts">
+// Two copies can exist at once while the preferences modal opens (the page copy unmounts
+// as the modal's copy mounts). The shared html class is only removed when the last one leaves.
+let mountedCopies = 0
+</script>
+
 <script setup lang="ts">
 const HOVER_SELECTOR = 'a, button, [role="button"], input, textarea, select, label'
 const MAX_ANCESTOR_DEPTH = 8
@@ -47,11 +53,15 @@ function onOver(e: MouseEvent) {
   hovering.value = !!(e.target as HTMLElement).closest?.(HOVER_SELECTOR)
 }
 
+let counted = false
+
 onMounted(() => {
   enabled.value = window.matchMedia('(pointer: fine)').matches
   if (!enabled.value) return
 
   readAccentRgb()
+  counted = true
+  mountedCopies++
   document.documentElement.classList.add('custom-cursor-active')
   window.addEventListener('mousemove', onMove)
   window.addEventListener('mouseover', onOver)
@@ -59,7 +69,11 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
-  document.documentElement.classList.remove('custom-cursor-active')
+  if (counted) {
+    counted = false
+    mountedCopies--
+    if (mountedCopies === 0) document.documentElement.classList.remove('custom-cursor-active')
+  }
   window.removeEventListener('mousemove', onMove)
   window.removeEventListener('mouseover', onOver)
   document.documentElement.removeEventListener('mouseleave', onLeave)

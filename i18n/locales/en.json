@@ -515,20 +515,23 @@
         "title": "Methodology",
         "intro": "This assessment relies on automated testing tools (Lighthouse/axe-core) run against the site's main pages, complemented by a manual code review. It is not a full RGAA audit conducted under the official methodology (page sample, 106 criteria, accredited tester) - automated tools only cover part of the RGAA/WCAG criteria, and most manual checks (keyboard navigation, screen readers) still need deeper testing."
       },
+      "preferences": {
+        "title": "Display preferences",
+        "intro": "The \"Display preferences\" panel opens from the footer and from the command palette. It offers three settings, saved in this browser only: text size (standard, large or extra large), animations (follow system, reduced or full), and increased contrast for text and dividers. The \"Reduced\" setting stops decorative and looping animations, even when the system asks for full motion."
+      },
       "results": {
         "title": "Automated test results",
         "items": [
-          "Color contrast: passes everywhere except the homepage (see known non-conformities below)",
+          "Text contrast: passes on the homepage, the accessibility page, the projects list and the display preferences panel, in day and night modes (November 2026 check).",
           "HTML structure, ARIA attributes, page language, viewport: pass",
-          "Home: results of the last automated check, to be re-run after the November 2026 fixes.",
-          "CV, Projects, Blog, Legal notice: to be re-run after the November 2026 fixes."
+          "Home: text contrast re-checked in November 2026, no gaps found. The other automated checks are still to be re-run.",
+          "CV, Blog, Legal notice: to be re-run after the November 2026 fixes."
         ]
       },
       "nonConformities": {
         "title": "Known non-conformities",
         "items": [
-          "On the homepage, some decorative elements of the \"code editor\" panels (indent dots, punctuation, line numbers) are deliberately dimmed below the WCAG AA contrast threshold (4.5:1), to preserve the dimmed source-code look - an intentional design choice, not an oversight.",
-          "Some tech-stack badge colors, matched to real brand colors (GitHub, OpenAI...), fall under that same threshold to stay faithful to those tools' visual identity.",
+          "Some decorative ochre elements (dots, diamonds, accent rules) stay below the 3:1 non-text contrast threshold on the cream background. They carry no information: the meaning comes from the adjacent text.",
           "Pro project names: the title is an image without alternative text, so client names are not exposed. Screen readers announce the project type and year instead."
         ]
       },

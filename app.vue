@@ -73,7 +73,7 @@ document.addEventListener("googletagmanager_consentModeKo", function () {
   <NuxtLayout>
     <NuxtPage />
   </NuxtLayout>
-  <LayoutCustomCursor />
+  <LayoutCustomCursor v-if="!preferencesOpen" />
   <LayoutCommandPalette />
   <LayoutPreferencesPanel v-if="preferencesOpen" />
   <LayoutShortcutsOverlay />

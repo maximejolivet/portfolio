@@ -22,23 +22,23 @@ function scrollToTop() {
   window.scrollTo({ top: 0, left: 0 })
 }
 
-const linkClass = 'inline-flex min-h-11 min-w-11 items-center text-[#1d3540] underline underline-offset-4 decoration-2 transition-colors hover:text-[#0f5f52] hover:decoration-[3px] focus-visible:rounded-sm focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-foreground'
+const linkClass = 'inline-flex min-h-11 min-w-11 items-center text-[#172320] underline underline-offset-4 decoration-2 transition-colors hover:text-[#466581] hover:decoration-[3px] focus-visible:rounded-sm focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-foreground'
 </script>
 
 <template>
-  <footer class="bg-white text-[#1d3540]">
+  <footer class="bg-white text-[#172320]">
     <div class="mx-auto max-w-[1180px] px-4 pb-12 pt-20 sm:px-8 md:pt-28">
       <div class="flex items-center gap-4 sm:gap-6">
-        <UiLogoMark :size="56" class="shrink-0 text-[#1d3540] sm:size-[72px] md:size-[96px]" />
+        <UiLogoMark :size="56" class="shrink-0 text-[#172320] sm:size-[72px] md:size-[96px]" />
         <p
-          class="font-sans text-[clamp(3rem,10vw,7.5rem)] font-semibold leading-[0.92] tracking-[-0.045em] text-balance text-[#1d3540]"
+          class="font-sans text-[clamp(3rem,10vw,7.5rem)] font-semibold leading-[0.92] tracking-[-0.045em] text-balance text-[#172320]"
         >
           Maxime Jolivet
         </p>
       </div>
 
-      <div class="mt-16 flex flex-col gap-1 font-sans text-sm text-[#1d3540] sm:gap-4">
-        <p class="text-lg leading-tight font-semibold text-[#1d3540]">
+      <div class="mt-16 flex flex-col gap-1 font-sans text-sm text-[#172320] sm:gap-4">
+        <p class="text-lg leading-tight font-semibold text-[#172320]">
           {{ $t('footer.taglineRole') }}
         </p>
         <p class="text-lg leading-tight">{{ $t('footer.taglineDetails') }}</p>
@@ -103,10 +103,11 @@ const linkClass = 'inline-flex min-h-11 min-w-11 items-center text-[#1d3540] und
           <li>
             <button
               type="button"
-              class="cursor-pointer"
+              class="cursor-pointer gap-2"
               :class="linkClass"
               @click="preferencesOpen = true"
             >
+              <UiPreferencesIcon :size="18" />
               {{ $t('footer.displayPreferences') }}
             </button>
           </li>
@@ -127,7 +128,7 @@ const linkClass = 'inline-flex min-h-11 min-w-11 items-center text-[#1d3540] und
         <NavigationThemeToggle />
         <button
           type="button"
-          class="hidden min-h-11 items-center py-2 font-sans text-sm underline md:inline-flex underline-offset-4 decoration-2 transition-colors hover:text-[#0f5f52] focus-visible:rounded-sm focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-foreground"
+          class="hidden min-h-11 items-center py-2 font-sans text-sm underline md:inline-flex underline-offset-4 decoration-2 transition-colors hover:text-[#466581] focus-visible:rounded-sm focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-foreground"
           @click="scrollToTop"
         >
           {{ $t('footer.backToTop') }}

@@ -25,12 +25,12 @@ function pressed(current: string, value: string) {
 
 const groupClass = 'flex flex-wrap gap-2'
 const optionClass
-  = 'min-h-11 rounded-full border px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'
+  = 'min-h-11 rounded-full border px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'
 
 function optionState(isPressed: boolean) {
   return isPressed
-    ? 'border-accent bg-accent text-accent-foreground'
-    : 'border-border text-foreground hover:text-accent-text'
+    ? 'border-selected bg-selected text-on-selected'
+    : 'border-control text-foreground hover:text-accent-text'
 }
 </script>
 
@@ -54,7 +54,7 @@ function optionState(isPressed: boolean) {
         <button
           type="button"
           :aria-label="t('preferences.close')"
-          class="flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          class="flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           @click="close"
         >
           <UiAppIcon icon="lucide:x" class="size-5" />
@@ -121,12 +121,15 @@ function optionState(isPressed: boolean) {
         </p>
         <button
           type="button"
-          class="min-h-11 px-2 text-sm font-semibold underline underline-offset-4 decoration-2 hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          class="min-h-11 px-2 text-sm font-semibold underline underline-offset-4 decoration-2 hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           @click="reset"
         >
           {{ t('preferences.reset') }}
         </button>
       </div>
     </div>
+    <!-- The page cursor sits outside the dialog's top layer, so it would be hidden behind the modal.
+         A copy inside the dialog keeps it visible; app.vue unmounts its own copy while this is open. -->
+    <LayoutCustomCursor />
   </dialog>
 </template>

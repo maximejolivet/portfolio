@@ -515,21 +515,24 @@
         "title": "Méthodologie",
         "intro": "L'évaluation s'appuie sur des outils de test automatisés (Lighthouse/axe-core) exécutés sur les pages principales du site, complétés par une relecture manuelle du code. Il ne s'agit pas d'un audit RGAA complet mené selon la méthodologie officielle (échantillon de pages, 106 critères, testeur accrédité) - les outils automatisés ne couvrent qu'une partie des critères RGAA/WCAG, l'essentiel des vérifications manuelles (navigation clavier, lecteurs d'écran) restant à approfondir."
       },
+      "preferences": {
+        "title": "Préférences d'affichage",
+        "intro": "Le panneau « Préférences d'affichage » s'ouvre depuis le pied de page et depuis la palette de commandes. Il propose trois réglages, enregistrés dans ce navigateur uniquement : la taille du texte (standard, grand ou très grand), les animations (selon le système, réduites ou complètes) et un contraste renforcé du texte et des filets. Le réglage « Réduites » arrête les animations décoratives et en boucle, même lorsque le système demande des mouvements complets."
+      },
       "results": {
         "title": "Résultats des tests automatisés",
         "items": [
-          "Contraste des couleurs : conforme partout sauf sur l'accueil (voir non-conformités ci-dessous)",
+          "Contraste du texte : conforme sur l'accueil, la page accessibilité, la liste des projets et la fenêtre des préférences, en jour comme en nuit (contrôle de novembre 2026).",
           "Structure HTML, attributs ARIA, langue de la page, viewport : conformes",
-          "Accueil : résultats du dernier contrôle automatisé, à refaire après les corrections de novembre 2026.",
-          "CV, Projets, Blog, Mentions légales : à refaire après les corrections de novembre 2026."
+          "Accueil : le contraste du texte a été revérifié en novembre 2026, sans écart. Les autres contrôles automatisés restent à refaire.",
+          "CV, Blog, Mentions légales : à refaire après les corrections de novembre 2026."
         ]
       },
       "nonConformities": {
         "title": "Non-conformités connues",
         "items": [
-          "Sur l'accueil, certains éléments décoratifs des panneaux « éditeur de code » (points d'indentation, ponctuation, numéros de ligne) sont volontairement atténués sous le seuil de contraste WCAG AA (4,5:1), pour préserver l'esthétique de code source atténué - un choix de design assumé, pas un oubli.",
-          "Certaines couleurs de badges de la section stack technique, calées sur des couleurs de marque réelles (GitHub, OpenAI...), tombent sous ce même seuil pour rester fidèles à l'identité visuelle de ces outils.",
-          "Noms des projets pro : le titre est une image sans texte alternatif, pour ne pas exposer le nom des clients. Les lecteurs d'écran annoncent le type de projet et l'année à la place."
+          "Quelques éléments décoratifs de couleur ocre (points, losanges, filets d'accent) restent sous le seuil de contraste non textuel de 3:1 sur fond crème. Ils ne portent aucune information : le sens est donné par le texte voisin.",
+          "Noms des projets pro : le titre est une image sans texte alternatif, pour ne pas exposer le nom des clients. Les lecteurs d'écran annoncent le type de projet et l'année à la place."
         ]
       },
       "contact": {
