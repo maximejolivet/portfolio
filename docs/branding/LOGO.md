@@ -25,7 +25,7 @@
 - ❌ Recolorer le cercle et le M en deux couleurs différentes (casse le "monochrome par construction").
 - ❌ Étirer hors du ratio 1:1.
 - ❌ Ajouter ombre portée, contour (stroke), dégradé ou effet 3D.
-- ❌ Gold sur fond gold, mint sur fond mint (perte de contraste).
+- ❌ Ocre sur fond ocre, denim sur fond denim (perte de contraste).
 
 **Usage**
 
@@ -38,9 +38,9 @@
 
 | Variante                 | `currentColor`                                 | Statut              |
 | ------------------------ | ---------------------------------------------- | ------------------- |
-| **Couleur / marque**     | `--gold` ou `--ink` selon contexte             | ✅ Existe (nav)     |
-| **Claire (fond sombre)** | `--on-panel` (`#F3F4F0`)                       | ✅ Native           |
-| **Sombre (fond clair)**  | `--ink` (`#1D3540`)                            | ✅ Native           |
+| **Couleur / marque**     | `--primary` ou `--ink` selon contexte             | ✅ Existe (nav)     |
+| **Claire (fond sombre)** | `--on-panel` (`#F6F5F0`)                       | ✅ Native           |
+| **Sombre (fond clair)**  | `--ink` (`#172320`)                            | ✅ Native           |
 | **Monochrome**           | Une couleur à la fois, jamais dégradé/bicolore | ✅ Par construction |
 
 **Assets dédiés**
@@ -130,7 +130,7 @@ flat design, developer personal brand, minimal and confident
 - ❌ Recolor the circle and the M in two different colors (breaks "monochrome by construction").
 - ❌ Stretch out of 1:1.
 - ❌ Add drop shadows, outline strokes, gradients or 3D effects.
-- ❌ Gold on gold, mint on mint (loses contrast).
+- ❌ Ochre on ochre, denim on denim (loses contrast).
 
 **Usage**
 
@@ -143,9 +143,9 @@ flat design, developer personal brand, minimal and confident
 
 | Variant                     | `currentColor`                               | Status             |
 | --------------------------- | -------------------------------------------- | ------------------ |
-| **Color / brand**           | `--gold` or `--ink` by context               | ✅ Exists (nav)    |
-| **Light (dark background)** | `--on-panel` (`#F3F4F0`)                     | ✅ Native          |
-| **Dark (light background)** | `--ink` (`#1D3540`)                          | ✅ Native          |
+| **Color / brand**           | `--primary` or `--ink` by context               | ✅ Exists (nav)    |
+| **Light (dark background)** | `--on-panel` (`#F6F5F0`)                     | ✅ Native          |
+| **Dark (light background)** | `--ink` (`#172320`)                          | ✅ Native          |
 | **Monochrome**              | One color at a time, never gradient/two-tone | ✅ By construction |
 
 **Dedicated assets**

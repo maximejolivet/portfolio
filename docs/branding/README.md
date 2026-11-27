@@ -22,7 +22,7 @@
 | Élément           | Résumé                                                                                                                     | Détail                                 |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
 | **Logo**          | Monogramme "M" en chevrons de code, inscrit dans un cercle organique, monochrome (`currentColor`)                          | [LOGO.md](./LOGO.md)                   |
-| **Couleurs**      | Fond neutre chaud (crème jour / bleu-nuit nuit) + deux couleurs de marque fixes : **gold `#EFC78A`** et **mint `#7FD9C4`** | [COLOR_PALETTE.md](./COLOR_PALETTE.md) |
+| **Couleurs**      | Fond neutre chaud (crème jour / vert nuit) + six couleurs de charte à rôles fixes : **vert sapin `#193D32`**, **bleu denim `#466581`**, **ocre doré `#E5B544`**, **terracotta `#BB7055`** | [COLOR_PALETTE.md](./COLOR_PALETTE.md) |
 | **Typographie**   | **Space Grotesk** (titres, corps de texte) + **JetBrains Mono** (badges, métadonnées, données)                             | [TYPOGRAPHY.md](./TYPOGRAPHY.md)       |
 | **Formes**        | `rounded-full` pour les actions, `rounded-2xl` pour le contenu, bordures fines plutôt qu'ombres                            | [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md) |
 | **Ton éditorial** | Direct, factuel, anti-jargon marketing, preuve plutôt que promesse                                                         | [BRAND_VOICE.md](./BRAND_VOICE.md)     |
@@ -95,7 +95,7 @@
 | Element            | Summary                                                                                                                   | Detail                                 |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
 | **Logo**           | "M" monogram built from code chevrons, set inside an organic circle, monochrome (`currentColor`)                          | [LOGO.md](./LOGO.md)                   |
-| **Colors**         | Warm neutral background (cream day / deep navy night) + two fixed brand colors: **gold `#EFC78A`** and **mint `#7FD9C4`** | [COLOR_PALETTE.md](./COLOR_PALETTE.md) |
+| **Colors**         | Warm neutral background (cream day / deep green night) + six charter colors with fixed roles: **forest green `#193D32`**, **denim blue `#466581`**, **ochre gold `#E5B544`**, **terracotta `#BB7055`** | [COLOR_PALETTE.md](./COLOR_PALETTE.md) |
 | **Typography**     | **Space Grotesk** (headings, body copy) + **JetBrains Mono** (badges, metadata, data)                                     | [TYPOGRAPHY.md](./TYPOGRAPHY.md)       |
 | **Shapes**         | `rounded-full` for actions, `rounded-2xl` for content, thin borders over shadows                                          | [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md) |
 | **Editorial tone** | Direct, factual, anti marketing-jargon, proof over promise                                                                | [BRAND_VOICE.md](./BRAND_VOICE.md)     |

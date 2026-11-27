@@ -45,8 +45,8 @@ Hérité de Lucide : **contour, pas de remplissage plein** (exceptions explicite
 
 ### Couleurs
 
-- **UI** : `currentColor`, hérite de `--ink`, `--primary` (gold) ou `--mint` selon contexte (`SectionHeading` : `text-mint` ou `text-primary` selon la prop `diamond`).
-- **Statut** : mint = positif/disponible ; `--color-destructive` = erreur/urgent.
+- **UI** : `currentColor`, hérite de `--ink`, `--primary` (vert sapin) ou `--secondary` (denim) selon contexte (`SectionHeading` : `text-secondary-text` ou `text-primary-text` selon la prop `diamond`).
+- **Statut** : denim = information/disponible ; `--color-destructive` = erreur/urgent.
 - **Logos de technos** : couleurs officielles, non themées — sans elles, un logo React/Vue/PHP perd sa reconnaissance.
 
 ### Pictogrammes
@@ -106,8 +106,8 @@ Inherited from Lucide: **outline, no solid fill** (explicit exceptions: logo, de
 
 ### Colors
 
-- **UI**: `currentColor`, inherits `--ink`, `--primary` (gold) or `--mint` by context (`SectionHeading`: `text-mint` or `text-primary` per the `diamond` prop).
-- **Status**: mint = positive/available; `--color-destructive` = error/urgent.
+- **UI**: `currentColor`, inherits `--ink`, `--primary` (forest green) or `--secondary` (denim) by context (`SectionHeading`: `text-secondary-text` or `text-primary-text` per the `diamond` prop).
+- **Status**: denim = information/available; `--color-destructive` = error/urgent.
 - **Tech logos**: official colors, not themed — without them a React/Vue/PHP logo loses recognizability.
 
 ### Pictograms

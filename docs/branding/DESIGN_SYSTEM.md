@@ -14,7 +14,7 @@
 1. **Un seul conteneur** : `Container.vue` (max 1180px, `px-4`). Jamais de largeur max ad hoc.
 2. **Actions en `rounded-full`** (boutons, badges, FAB) ; **contenus** (cartes, panneaux, menus) sur l'échelle `--radius-*`, jamais `rounded-full`.
 3. **Bordure, pas ombre** pour séparer le contenu. L'ombre = éléments flottants au-dessus du flux uniquement (FAB, menu mobile, curseur).
-4. **Focus toujours visible** : `ring-3 ring-ring/50` (mint). Jamais supprimé.
+4. **Focus toujours visible** : `ring-3 ring-ring/50` (vert sapin en jour, ocre en nuit). Jamais supprimé.
 5. **CSS natif uniquement** pour l'animation — GSAP et motion-v ont été retirés exprès (`CLAUDE.md`).
 
 ### Tokens en bref
@@ -122,8 +122,8 @@ Deux familles de variantes coexistent : les variantes **shadcn standard** (héri
 
 | Variant                   | Style                                                                                      | Usage                              |
 | ------------------------- | ------------------------------------------------------------------------------------------ | ---------------------------------- |
-| `pill` _(marque, défaut)_ | `rounded-full bg-primary` (gold) `font-sans font-semibold`, hover → `bg-accent` (mint)     | CTA principal                      |
-| `pill-outline` _(marque)_ | `rounded-full border` transparent, `font-mono font-semibold`, hover → bordure/texte accent | CTA secondaire                     |
+| `pill` _(marque, défaut)_ | `rounded-full bg-primary` (vert sapin) `font-sans font-semibold`, hover → `bg-accent` (ocre, texte encre)     | CTA principal                      |
+| `pill-outline` _(marque)_ | `rounded-full border` transparent, `font-mono font-semibold`, hover → bordure et texte ocre foncé (`accent-text`) | CTA secondaire                     |
 | `default`                 | `bg-primary`, `rounded-md`                                                                 | Usage générique shadcn             |
 | `outline`                 | Bordure + `shadow-xs`                                                                      | Actions secondaires génériques     |
 | `secondary`               | `bg-secondary`                                                                             | Actions tertiaires                 |
@@ -133,7 +133,7 @@ Deux familles de variantes coexistent : les variantes **shadcn standard** (héri
 
 Tailles : `default` (36px), `xs` (24px), `sm` (32px), `lg` (40px), `icon`/`icon-xs`/`icon-sm`/`icon-lg` (carrés), `pill`/`pill-md`/`pill-sm` (hauteur auto, familles CTA).
 
-**État hover** systématique : changement de fond (`bg-primary` → `bg-accent` pour `pill`) plutôt que simple assombrissement — le hover bascule littéralement vers la couleur de marque secondaire, renforçant le duo gold/mint à chaque interaction.
+**État hover** systématique : changement de fond (`bg-primary` → `bg-accent` pour `pill`) plutôt que simple assombrissement — le hover bascule littéralement vers la couleur de marque secondaire, renforçant le duo vert/ocre à chaque interaction.
 
 #### Cards
 
@@ -171,9 +171,9 @@ Voir [ICONOGRAPHY.md](./ICONOGRAPHY.md) pour le détail complet. Résumé : `luc
 
 | État         | Traitement                                                                                                                                                                                                                                                                                                       |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Hover**    | Changement de fond/couleur vers la palette de marque (gold→mint sur `pill`), `scale-105` sur éléments circulaires, `translate-x-1` sur l'icône de flèche des boutons (`group-hover:translate-x-1`)                                                                                                               |
+| **Hover**    | Changement de fond/couleur vers la palette de marque (vert→ocre sur `pill`), `scale-105` sur éléments circulaires, `translate-x-1` sur l'icône de flèche des boutons (`group-hover:translate-x-1`)                                                                                                               |
 | **Active**   | Hérite du hover shadcn standard (`active:` peu utilisé explicitement — à renforcer si interactions tactiles fréquentes)                                                                                                                                                                                          |
-| **Focus**    | `ring-3 ring-ring/50` (mint), `focus-visible:border-ring` — focus toujours visible, jamais supprimé (`outline-none` compensé par le ring)                                                                                                                                                                        |
+| **Focus**    | `ring-3 ring-ring/50` (vert sapin en jour, ocre en nuit), `focus-visible:border-ring` — focus toujours visible, jamais supprimé (`outline-none` compensé par le ring)                                                                                                                                                                        |
 | **Disabled** | `disabled:pointer-events-none disabled:opacity-50` — pattern shadcn standard, cohérent partout                                                                                                                                                                                                                   |
 | **Loading**  | Géré au niveau page (voir mémoire projet : "improved loading states and error handling" sur blog/projets) plutôt qu'au niveau composant atomique — pas de spinner de bouton standardisé actuellement, à définir si besoin (recommandation : `animate-pulse-dot` réutilisé comme indicateur de chargement inline) |
 
@@ -202,7 +202,7 @@ Mobile-first strict : classes de base = mobile, préfixes `sm:`/`md:`/`lg:` ajou
 _(Non encore massivement implémentés dans les pages actuelles — recommandation basée sur les tokens existants pour cohérence future.)_
 
 - Bordure : `border-input` (= `--line`).
-- Focus : `ring-3 ring-ring/50` avec `--color-ring = --accent` — le mint sert de couleur de focus dans tout le système (cohérent avec son rôle d'accent interactif).
+- Focus : `ring-3 ring-ring/50` avec `--color-ring = --focus` — vert sapin en jour, ocre en nuit, pour garder 3:1 contre le fond (WCAG 1.4.11).
 - Radius : `rounded-md` (aligné boutons standard, pas `pill`).
 - État erreur : `aria-invalid:border-destructive aria-invalid:ring-destructive/20`.
 
@@ -212,7 +212,7 @@ _(Pattern shadcn-vue disponible via Dialog, non massivement déployé actuelleme
 
 #### Alertes
 
-_(Pas de composant Alert dédié actuellement.)_ Recommandation basée sur `--color-destructive` et le mint comme succès (voir [COLOR_PALETTE.md](./COLOR_PALETTE.md)) : fond `bg-destructive/10` + bordure `border-destructive/30` + texte `text-destructive` pour les erreurs ; `bg-accent/10` + `border-accent/30` pour succès/info.
+_(Pas de composant Alert dédié actuellement.)_ Recommandation basée sur `--color-destructive` et le denim comme information (voir [COLOR_PALETTE.md](./COLOR_PALETTE.md)) : fond `bg-destructive/10` + bordure `border-destructive/30` + texte `text-destructive` pour les erreurs ; `bg-accent/10` + `border-accent/30` pour succès/info.
 
 ### Variables CSS
 
@@ -263,7 +263,7 @@ Voir [COLOR_PALETTE.md](./COLOR_PALETTE.md) pour le bloc complet des tokens coul
 1. **One container**: `Container.vue` (max 1180px, `px-4`). Never an ad hoc max-width.
 2. **Actions in `rounded-full`** (buttons, badges, FABs); **content** (cards, panels, menus) on the `--radius-*` scale, never `rounded-full`.
 3. **Borders, not shadows** to separate content. Shadow = elements floating above the flow only (FAB, mobile menu, cursor).
-4. **Focus always visible**: `ring-3 ring-ring/50` (mint). Never removed.
+4. **Focus always visible**: `ring-3 ring-ring/50` (forest green by day, ochre by night). Never removed.
 5. **Native CSS only** for animation — GSAP and motion-v were removed on purpose (`CLAUDE.md`).
 
 ### Tokens at a glance
@@ -371,8 +371,8 @@ Two variant families coexist: standard **shadcn variants** (kit inheritance, use
 
 | Variant                   | Style                                                                                    | Usage                          |
 | ------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------ |
-| `pill` _(brand, default)_ | `rounded-full bg-primary` (gold) `font-sans font-semibold`, hover → `bg-accent` (mint)   | Primary CTA                    |
-| `pill-outline` _(brand)_  | `rounded-full border` transparent, `font-mono font-semibold`, hover → accent border/text | Secondary CTA                  |
+| `pill` _(brand, default)_ | `rounded-full bg-primary` (forest green) `font-sans font-semibold`, hover → `bg-accent` (ochre, ink text)   | Primary CTA                    |
+| `pill-outline` _(brand)_  | `rounded-full border` transparent, `font-mono font-semibold`, hover → dark ochre border/text (`accent-text`) | Secondary CTA                  |
 | `default`                 | `bg-primary`, `rounded-md`                                                               | Generic shadcn usage           |
 | `outline`                 | Border + `shadow-xs`                                                                     | Generic secondary actions      |
 | `secondary`               | `bg-secondary`                                                                           | Tertiary actions               |
@@ -382,13 +382,13 @@ Two variant families coexist: standard **shadcn variants** (kit inheritance, use
 
 Sizes: `default` (36px), `xs` (24px), `sm` (32px), `lg` (40px), `icon`/`icon-xs`/`icon-sm`/`icon-lg` (square), `pill`/`pill-md`/`pill-sm` (auto height, CTA families).
 
-**Systematic hover state**: background change (`bg-primary` → `bg-accent` for `pill`) rather than simple darkening — hover literally flips to the secondary brand color, reinforcing the gold/mint duo on every interaction.
+**Systematic hover state**: background change (`bg-primary` → `bg-accent` for `pill`) rather than simple darkening — hover literally flips to the secondary brand color, reinforcing the green/ochre pair on every interaction.
 
 #### Cards
 
 `Card.vue`: `flex flex-col gap-3.5 rounded-2xl border bg-card p-6 text-card-foreground shadow-none`, all in one component (no separate wrapper around a shadcn `Card` anymore).
 
-- Background: `--card` (off-white in day mode / dark navy in night mode).
+- Background: `--card` (off-white in day mode / deep green in night mode).
 - No shadow — separation via a 1px `border` (`--line`) only.
 - Generous inner padding: 24px, never less.
 - Inner gap between stacked elements: 14px (`gap-3.5`).
@@ -420,9 +420,9 @@ See [ICONOGRAPHY.md](./ICONOGRAPHY.md) for full detail. Summary: `lucide` via `@
 
 | State        | Treatment                                                                                                                                                                                                                                                                                              |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Hover**    | Background/color shift toward the brand palette (gold→mint on `pill`), `scale-105` on circular elements, `translate-x-1` on button arrow icons (`group-hover:translate-x-1`)                                                                                                                           |
+| **Hover**    | Background/color shift toward the brand palette (green→ochre on `pill`), `scale-105` on circular elements, `translate-x-1` on button arrow icons (`group-hover:translate-x-1`)                                                                                                                           |
 | **Active**   | Inherits standard shadcn hover (`active:` rarely used explicitly — worth reinforcing if touch interactions become frequent)                                                                                                                                                                            |
-| **Focus**    | `ring-3 ring-ring/50` (mint), `focus-visible:border-ring` — focus is always visible, never suppressed (`outline-none` compensated by the ring)                                                                                                                                                         |
+| **Focus**    | `ring-3 ring-ring/50` (green by day, ochre by night), `focus-visible:border-ring` — focus is always visible, never suppressed (`outline-none` compensated by the ring)                                                                                                                                                         |
 | **Disabled** | `disabled:pointer-events-none disabled:opacity-50` — standard shadcn pattern, consistent everywhere                                                                                                                                                                                                    |
 | **Loading**  | Handled at the page level (see project memory: "improved loading states and error handling" on blog/projects) rather than at the atomic component level — no standardized button spinner currently, to be defined if needed (recommendation: reuse `animate-pulse-dot` as an inline loading indicator) |
 
@@ -451,7 +451,7 @@ Strict mobile-first: base classes = mobile, `sm:`/`md:`/`lg:` prefixes add compl
 _(Not yet heavily implemented across current pages — recommendation based on existing tokens for future consistency.)_
 
 - Border: `border-input` (= `--line`).
-- Focus: `ring-3 ring-ring/50` with `--color-ring = --accent` — mint serves as the focus color across the whole system (consistent with its role as the interactive accent).
+- Focus: `ring-3 ring-ring/50` with `--color-ring = --focus` — forest green by day, ochre by night, to keep 3:1 against the background (WCAG 1.4.11).
 - Radius: `rounded-md` (aligned with standard buttons, not `pill`).
 - Error state: `aria-invalid:border-destructive aria-invalid:ring-destructive/20`.
 
@@ -461,7 +461,7 @@ _(shadcn-vue Dialog pattern available, not heavily deployed yet.)_ Consistency r
 
 #### Alerts
 
-_(No dedicated Alert component currently.)_ Recommendation based on `--color-destructive` and mint as success (see [COLOR_PALETTE.md](./COLOR_PALETTE.md)): `bg-destructive/10` fill + `border-destructive/30` border + `text-destructive` text for errors; `bg-accent/10` + `border-accent/30` for success/info.
+_(No dedicated Alert component currently.)_ Recommendation based on `--color-destructive` and denim as information (see [COLOR_PALETTE.md](./COLOR_PALETTE.md)): `bg-destructive/10` fill + `border-destructive/30` border + `text-destructive` text for errors; `bg-accent/10` + `border-accent/30` for success/info.
 
 ### CSS variables
 
