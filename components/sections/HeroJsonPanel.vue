@@ -85,8 +85,8 @@ function tabLabel(tab: Tab): string {
 
 // File icon colour by extension, like an editor's file-icon theme. Uses the panel's own label tokens.
 const FILE_ICON_COLORS: Record<string, string> = {
-  json: 'text-label-1',
-  ts: 'text-label-2',
+  json: 'text-accent-on-panel',
+  ts: 'text-secondary-on-panel',
   md: 'text-accent-on-panel',
   log: 'text-panel-foreground/60',
 }
@@ -402,7 +402,7 @@ function highlightTs(code: string): FileToken[] {
   return [...code.matchAll(TS_TOKEN)].map((m) => {
     const text = m[0]
     if (m[1]) return { text, class: 'text-panel-foreground/40' }
-    if (m[2]) return { text, class: 'text-primary' }
+    if (m[2]) return { text, class: 'text-secondary-on-panel' }
     if (m[3]) return { text, class: 'text-highlight-on-panel' }
     if (m[4]) return { text, class: TS_KEYWORDS.has(text) ? 'text-accent-on-panel' : undefined }
     if (m[5]) return { text }
@@ -588,7 +588,7 @@ onUnmounted(() => {
             v-for="tab in openTabs"
             :key="tab"
             class="flex min-h-11 shrink-0 items-center border-r border-t-2 border-panel-foreground/10"
-            :class="activeTab === tab ? 'border-t-mint bg-panel' : 'text-panel-foreground/60 hover:text-panel-foreground'"
+            :class="activeTab === tab ? 'border-t-accent bg-panel' : 'text-panel-foreground/60 hover:text-panel-foreground'"
           >
             <button
               type="button"

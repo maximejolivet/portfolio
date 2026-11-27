@@ -16,7 +16,7 @@ const tagKeys = [
     <UiSectionHeading
       :title="$t('aboutSection.eyebrow')"
       icon="lucide:user-round"
-      diamond="gold"
+      diamond="primary"
       :icon-to="{ path: $localePath('/'), hash: '#tech' }"
       :icon-label="$t('aboutSection.toStack')"
     />
@@ -60,7 +60,7 @@ const tagKeys = [
       </div>
 
       <div class="relative w-full min-w-0 max-w-full">
-        <div class="absolute -right-3.5 -top-3.5 z-10 size-[52px] rounded-full bg-mint" />
+        <div class="absolute -right-3.5 -top-3.5 z-10 size-[52px] rounded-full bg-secondary" />
         <div class="absolute -bottom-3 -left-3 z-10 size-10 rounded-full bg-primary" />
         <div class="relative h-[420px] w-full overflow-hidden rounded-[18px]">
           <NuxtImg

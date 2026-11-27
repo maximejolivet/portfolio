@@ -11,7 +11,7 @@ const props = withDefaults(
 
 const VARIANT_CLASSES: Record<NonNullable<typeof props.variant>, string> = {
   default: 'border-transparent bg-primary text-primary-foreground',
-  secondary: 'border-transparent bg-secondary text-secondary-foreground',
+  secondary: 'border border-[var(--secondary-edge)] bg-secondary text-secondary-foreground',
   destructive: 'border-transparent bg-destructive text-white',
   outline: 'text-foreground',
 }

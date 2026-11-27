@@ -17,7 +17,7 @@ const LOCALES = [
       :to="switchLocalePath(item.code)"
       :aria-label="item.name"
       :aria-current="item.code === locale ? 'true' : undefined"
-      class="flex size-11 items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      class="flex size-11 items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       :class="
         item.code === locale
           ? 'bg-primary text-primary-foreground'

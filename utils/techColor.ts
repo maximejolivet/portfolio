@@ -1,7 +1,7 @@
 import { composite, contrastRatio, type Rgba } from './inspector'
 
-// Darkest surface the coloured text can sit on: the terminal panel in day mode (#24414f).
-export const PANEL_SURFACE = '#24414f'
+// Darkest surface the coloured text can sit on: the terminal panel in day mode (#193d32).
+export const PANEL_SURFACE = '#193d32'
 
 function hexToRgba(hex: string): Rgba {
   const value = hex.replace('#', '')

@@ -25,7 +25,7 @@ onMounted(() => {
   })
 })
 
-const dotClass = (dot: 'mint' | 'gold') => (dot === 'mint' ? 'bg-mint' : 'bg-primary')
+const dotClass = (dot: 'mint' | 'gold') => (dot === 'mint' ? 'bg-secondary' : 'bg-primary')
 
 // Rendered as pixels (server/api/project-title.svg.get.ts) rather than DOM
 // text, so the client name is readable but not crawlable from this indexed
@@ -43,7 +43,7 @@ function titleImageSrc(id: string) {
       <UiSectionHeading
         :title="$t('home.projects.sectionTitle')"
         icon="lucide:folder-open"
-        diamond="gold"
+        diamond="primary"
       >
         <template #caption>
           <NuxtLink
@@ -87,7 +87,7 @@ function titleImageSrc(id: string) {
             <CardsProjectLogoPlate
               v-else-if="project.logo"
               :logo="project.logo"
-              :logo-color="project.logoColor ?? '#1d3540'"
+              :logo-color="project.logoColor ?? '#172320'"
               :alt="project.type"
               class="size-full rounded-none border-0"
             />

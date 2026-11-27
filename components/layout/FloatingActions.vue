@@ -31,7 +31,7 @@ onUnmounted(() => {
       <button
         id="ia-chat-trigger"
         type="button"
-        class="relative flex size-11 items-center justify-center rounded-l-full border-y border-l-0 border-r border-primary bg-primary text-primary-foreground shadow-lg transition-transform duration-300 hover:scale-105 hover:bg-accent hover:border-accent md:size-14 md:rounded-full md:border cursor-pointer"
+        class="relative flex size-11 items-center justify-center rounded-l-full border-y border-l-0 border-r border-primary bg-primary text-primary-foreground shadow-lg transition-transform duration-300 hover:scale-105 hover:bg-accent hover:border-accent-text md:size-14 md:rounded-full md:border cursor-pointer"
         :aria-label="$t('home.contact.chat')"
       >
         <UiAppIcon icon="lucide:message-circle" class="pointer-events-none size-4 md:size-5" />

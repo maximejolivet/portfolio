@@ -47,7 +47,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
         <button
           type="button"
           :aria-label="t('shortcuts.close')"
-          class="flex size-7 items-center justify-center rounded-full text-panel-foreground/60 transition-colors hover:text-mint"
+          class="flex size-7 items-center justify-center rounded-full text-panel-foreground/60 transition-colors hover:text-secondary-on-panel"
           @click="open = false"
         >
           <UiAppIcon icon="lucide:x" class="size-4" />

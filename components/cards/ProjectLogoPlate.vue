@@ -11,7 +11,7 @@ const props = defineProps<{
 // Flat, solid tint of the brand color - no gradient. Kept light so dark-colored
 // logo artwork stays legible regardless of site theme.
 const plateStyle = computed(() => ({
-  background: `color-mix(in srgb, ${props.logoColor} 16%, #fbfcfa)`,
+  background: `color-mix(in srgb, ${props.logoColor} 16%, #fcfbf8)`,
 }))
 </script>
 

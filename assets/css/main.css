@@ -4,29 +4,40 @@
   --color-background: var(--bg);
   --color-foreground: var(--ink);
 
-  --color-primary: var(--gold);
+  /* Brand roles. Fills, borders and dots use the brand colour itself. */
+  --color-primary: var(--primary);
   --color-primary-foreground: var(--on-primary);
 
-  --color-secondary: var(--card);
-  --color-secondary-foreground: var(--ink);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--on-secondary);
 
   --color-accent: var(--accent);
-  --color-accent-foreground: var(--bg);
-
-  --color-mint: var(--mint);
-
-  /* Text-only tokens. The brand colours above stay for fills and borders; these
-     versions pass WCAG AA (4.5:1) on the surface they are used on. */
-  --color-accent-text: var(--accent-text);
-  --color-primary-text: var(--primary-text);
-  --color-accent-on-panel: var(--accent-on-panel);
-  --color-highlight-on-panel: var(--highlight-on-panel);
-  --color-label-1: var(--label-1);
-  --color-label-2: var(--label-2);
-  --color-label-3: var(--label-3);
+  --color-accent-foreground: var(--on-accent);
 
   --color-highlight: var(--highlight);
   --color-highlight-foreground: var(--on-panel);
+
+  /* Text variants. A brand colour is only used as text when its variant passes WCAG AA (4.5:1)
+     on the surface it sits on; the variant is darker on cream and lighter on dark surfaces. */
+  --color-primary-text: var(--primary-text);
+  --color-secondary-text: var(--secondary-text);
+  --color-accent-text: var(--accent-text);
+  --color-highlight-text: var(--highlight-text);
+
+  /* Text variants for the dark panels, which stay dark in both themes. */
+  --color-secondary-on-panel: var(--secondary-on-panel);
+  --color-accent-on-panel: var(--accent-on-panel);
+  --color-highlight-on-panel: var(--highlight-on-panel);
+
+  /* Focus indicators need 3:1 against the page (WCAG 1.4.11). Gold on cream is 2.4:1, so focus uses the primary. */
+  --color-ring: var(--focus);
+
+  /* Outline of controls (chips, fields): 3:1 against the surface (WCAG 1.4.11). Hairlines keep --line. */
+  --color-control: var(--control);
+
+  /* State of a selected chip: the fill itself identifies it, so it must contrast with its surface. */
+  --color-selected: var(--selected);
+  --color-on-selected: var(--on-selected);
 
   --color-muted: var(--card);
   --color-muted-foreground: var(--sub);
@@ -42,7 +53,6 @@
 
   --color-border: var(--line);
   --color-input: var(--line);
-  --color-ring: var(--accent);
 
   --color-destructive: #a8473d;
 
@@ -77,53 +87,84 @@
   --animate-intro-logo-in: intro-logo-in 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/*
+  Brand palette, day theme (the charter's six named colours):
+  primary #193D32 forest green (fills, panels) · secondary #466581 denim blue (dots, secondary buttons)
+  accent #E5B544 ochre gold (rings, markers, highlights on dark) · highlight #BB7055 terracotta (warm emphasis)
+  background #F6F5F0 cream · text #172320 deep ink.
+  Each brand colour has a text variant, so a colour used as text always passes WCAG AA.
+*/
 :root {
-  --bg: #f3f4f0;
-  --ink: #1d3540;
-  --gold: #efc78a;
-  /* Always dark: text sitting on --gold, which stays light in both themes. */
-  --on-primary: #1d3540;
-  /* Always light: text sitting on --panel / --panel-2, which stay dark in both themes. */
-  --on-panel: #f3f4f0;
-  --accent: #4fb39c;
-  --mint: #4fb39c;
-  --highlight: #e08a5c;
-  --accent-text: #257565;
-  --primary-text: #866321;
-  --accent-on-panel: #6fc7b1;
-  --highlight-on-panel: #f0a277;
-  --label-1: #7d5f25;
-  --label-2: #2f6f85;
-  --label-3: #257565;
-  --sub: rgba(29, 53, 64, 0.7);
-  --subtle: rgba(29, 53, 64, 0.72);
-  --line: rgba(29, 53, 64, 0.16);
-  --card: #fbfcfa;
-  --panel: #24414f;
-  --panel-2: #16303c;
-  --stripe: rgba(29, 53, 64, 0.09);
+  --bg: #f6f5f0;
+  --ink: #172320;
+
+  --primary: #193d32;
+  --on-primary: #f6f5f0;
+  --primary-text: #193d32;
+
+  --secondary: #466581;
+  --on-secondary: #f6f5f0;
+  --secondary-text: #466581;
+
+  --accent: #e5b544;
+  --on-accent: #172320;
+  --accent-text: #8e6a14;
+
+  --highlight: #bb7055;
+  --highlight-text: #9a5239;
+
+  --focus: #193d32;
+  --control: rgba(23, 35, 32, 0.55);
+  --selected: #193d32;
+  --on-selected: #f6f5f0;
+  /* Light edge drawn around a filled button; transparent in day, where the fill already contrasts. */
+  --primary-edge: transparent;
+  --secondary-edge: transparent;
+
+  /* Always light: text sitting on the dark panels, which stay dark in both themes. */
+  --on-panel: #f6f5f0;
+  --secondary-on-panel: #8fa9c2;
+  --accent-on-panel: #e5b544;
+  --highlight-on-panel: #e0a08a;
+
+  --sub: rgba(23, 35, 32, 0.7);
+  --subtle: rgba(23, 35, 32, 0.72);
+  --line: rgba(23, 35, 32, 0.16);
+  --card: #fcfbf8;
+  --panel: #193d32;
+  --panel-2: #0f271f;
+  --stripe: rgba(23, 35, 32, 0.09);
   color-scheme: light;
 }
 
+/* Night theme: the same green, deepened into the background; the fills are brightened to stay visible on dark. */
 :root[data-theme='night'] {
-  --bg: #152833;
-  --ink: #f3f4f0;
-  --accent: #4fb39c;
-  --highlight: #e08a5c;
-  --accent-text: #4fb39c;
-  --primary-text: #efc78a;
-  --accent-on-panel: #6fc7b1;
-  --highlight-on-panel: #f0a277;
-  --label-1: #c99a4a;
-  --label-2: #5fa9c4;
-  --label-3: #3fa98c;
-  --sub: rgba(243, 244, 240, 0.62);
-  --subtle: rgba(243, 244, 240, 0.66);
-  --line: rgba(243, 244, 240, 0.16);
-  --card: #1e3945;
-  --panel: #10202a;
-  --panel-2: #0d1b23;
-  --stripe: rgba(243, 244, 240, 0.07);
+  --bg: #14302a;
+  --ink: #f6f5f0;
+
+  --primary: #2f6b57;
+  --primary-text: #7cc4a6;
+
+  --secondary-text: #8fa9c2;
+
+  --accent-text: #e5b544;
+
+  --highlight-text: #e0a08a;
+
+  --focus: #e5b544;
+  --control: rgba(246, 245, 240, 0.55);
+  --selected: #e5b544;
+  --on-selected: #172320;
+  --primary-edge: rgba(246, 245, 240, 0.55);
+  --secondary-edge: rgba(246, 245, 240, 0.55);
+
+  --sub: rgba(246, 245, 240, 0.62);
+  --subtle: rgba(246, 245, 240, 0.66);
+  --line: rgba(246, 245, 240, 0.16);
+  --card: #1c3b33;
+  --panel: #0c1f18;
+  --panel-2: #081611;
+  --stripe: rgba(246, 245, 240, 0.07);
   color-scheme: dark;
 }
 
@@ -263,15 +304,15 @@ html[data-motion='reduce'] *::after {
 /* Stronger contrast: muted text, hairlines and stripes. Declared after the theme blocks so it
    wins over them; the night variant needs its own selector to stay ahead of the night block. */
 :root[data-contrast='high'] {
-  --sub: rgba(29, 53, 64, 0.9);
-  --subtle: rgba(29, 53, 64, 0.9);
-  --line: rgba(29, 53, 64, 0.55);
-  --stripe: rgba(29, 53, 64, 0.18);
+  --sub: rgba(23, 35, 32, 0.9);
+  --subtle: rgba(23, 35, 32, 0.9);
+  --line: rgba(23, 35, 32, 0.55);
+  --stripe: rgba(23, 35, 32, 0.18);
 }
 
 :root[data-theme='night'][data-contrast='high'] {
-  --sub: rgba(243, 244, 240, 0.9);
-  --subtle: rgba(243, 244, 240, 0.9);
-  --line: rgba(243, 244, 240, 0.55);
-  --stripe: rgba(243, 244, 240, 0.2);
+  --sub: rgba(246, 245, 240, 0.9);
+  --subtle: rgba(246, 245, 240, 0.9);
+  --line: rgba(246, 245, 240, 0.55);
+  --stripe: rgba(246, 245, 240, 0.2);
 }

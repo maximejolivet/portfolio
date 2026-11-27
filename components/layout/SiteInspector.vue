@@ -248,7 +248,7 @@ onUnmounted(() => {
           box.issue.severity === 'fail'
             ? 'border-red-500 bg-red-500/10'
             : 'border-yellow-500 bg-yellow-400/10',
-          activeId === box.issue.id && 'ring-4 ring-accent',
+          activeId === box.issue.id && 'ring-4 ring-accent-text',
         ]"
         :style="{
           top: `${box.rect.top}px`,
@@ -279,7 +279,7 @@ onUnmounted(() => {
         <button
           type="button"
           :aria-label="t('inspector.close')"
-          class="flex size-11 -my-2 -mr-2 shrink-0 items-center justify-center rounded-full text-panel-foreground/60 transition-colors hover:text-mint"
+          class="flex size-11 -my-2 -mr-2 shrink-0 items-center justify-center rounded-full text-panel-foreground/60 transition-colors hover:text-secondary-on-panel"
           @click="emit('close')"
         >
           <UiAppIcon icon="lucide:x" class="size-4" />
@@ -300,7 +300,7 @@ onUnmounted(() => {
         </p>
         <button
           type="button"
-          class="min-h-11 rounded-full border border-panel-foreground/20 px-3 text-xs transition-colors hover:text-mint"
+          class="min-h-11 rounded-full border border-panel-foreground/20 px-3 text-xs transition-colors hover:text-secondary-on-panel"
           @click="scan"
         >
           {{ t('inspector.rescan') }}
