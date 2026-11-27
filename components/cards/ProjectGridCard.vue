@@ -7,7 +7,7 @@ const props = defineProps<{
 
 const localePath = useLocalePath()
 
-const dotClass = computed(() => (props.project.dot === 'mint' ? 'bg-secondary' : 'bg-primary'))
+const dotClass = computed(() => (props.project.dot === 'mint' ? 'bg-mint' : 'bg-primary'))
 </script>
 
 <template>
@@ -28,7 +28,7 @@ const dotClass = computed(() => (props.project.dot === 'mint' ? 'bg-secondary' :
     <CardsProjectLogoPlate
       v-else-if="project.logo"
       :logo="project.logo"
-      :logo-color="project.logoColor ?? '#172320'"
+      :logo-color="project.logoColor ?? '#1d3540'"
       :alt="project.category === 'personal' ? project.title : ''"
       class="aspect-video"
     />
@@ -49,7 +49,7 @@ const dotClass = computed(() => (props.project.dot === 'mint' ? 'bg-secondary' :
         <span v-if="project.company">{{ project.company }}</span>
         <UiBadge
           :class="
-            project.category === 'pro' ? 'bg-primary/8 text-primary-text' : 'bg-secondary/8 text-secondary-text'
+            project.category === 'pro' ? 'bg-primary/8 text-primary-text' : 'bg-mint/8 text-accent-text'
           "
         >
           {{

@@ -47,7 +47,7 @@ function onClick(event: MouseEvent) {
       isActive ? 'font-bold text-accent-text' : 'text-muted-foreground hover:text-accent-text',
       !iconOnly && [
         'after:absolute after:inset-x-0 after:bottom-[0.6875rem] after:h-0.5 after:origin-left',
-        'after:bg-secondary after:transition-transform after:content-[\'\'] hover:after:scale-x-100',
+        'after:bg-mint after:transition-transform after:content-[\'\'] hover:after:scale-x-100',
         isActive ? 'after:scale-x-100' : 'after:scale-x-0',
       ],
     ]"
@@ -57,7 +57,7 @@ function onClick(event: MouseEvent) {
       <template v-if="sparkle">
         <span
           aria-hidden="true"
-          class="absolute -left-1 -top-1 size-1.5 animate-pulse-dot bg-secondary"
+          class="absolute -left-1 -top-1 size-1.5 animate-pulse-dot bg-mint"
           :style="{ clipPath: STAR_CLIP, animationDelay: '0.3s' }"
         />
         <span

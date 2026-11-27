@@ -13,7 +13,7 @@ const { t } = useI18n()
       <UiSectionHeading
         :title="$t('clientsSection.title')"
         icon="lucide:building-2"
-        diamond="primary"
+        diamond="gold"
       />
     </UiContainer>
 

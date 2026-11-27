@@ -62,7 +62,7 @@ async function renderSvg(text: string): Promise<string> {
   const uses = outlineUses(font, ids, text, PADDING_X, HEIGHT - 8, FONT_SIZE)
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${HEIGHT}" viewBox="0 0 ${width} ${HEIGHT}" role="img" aria-hidden="true">
   <defs>${defs}</defs>
-  <g fill="#172320">${uses}</g>
+  <g fill="#1d3540">${uses}</g>
 </svg>`
 }
 

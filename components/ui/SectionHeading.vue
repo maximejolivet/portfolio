@@ -3,13 +3,13 @@ withDefaults(
   defineProps<{
     title: string
     icon: string
-    diamond?: 'primary' | 'secondary'
+    diamond?: 'gold' | 'mint'
     caption?: string
     // Optional: makes the icon a link (e.g. the About icon jumping to the tech stack).
     iconTo?: string | { path: string, hash?: string }
     iconLabel?: string
   }>(),
-  { diamond: 'primary' },
+  { diamond: 'gold' },
 )
 </script>
 
@@ -23,7 +23,7 @@ withDefaults(
       v-else
       :icon="icon"
       class="size-8 shrink-0"
-      :class="diamond === 'secondary' ? 'text-secondary-text' : 'text-primary-text'"
+      :class="diamond === 'mint' ? 'text-mint' : 'text-primary'"
     />
     <h2 class="font-sans text-[2rem] font-bold leading-[1.1] tracking-tight text-foreground">
       {{ title }}

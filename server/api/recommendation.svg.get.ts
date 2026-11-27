@@ -58,10 +58,10 @@ async function renderSvg(quote: string, width: number, rows: number): Promise<st
     .map((line, i) => outlineUses(font, ids, line, padding, PADDING_Y + fontSize + i * lineHeight, fontSize))
     .join('')
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-hidden="true">
-  <path d="${panelPath(width, height)}" fill="#193d32"/>
-  <rect width="3" height="${height}" fill="#e5b544"/>
+  <path d="${panelPath(width, height)}" fill="#24414f"/>
+  <rect width="3" height="${height}" fill="#4fb39c"/>
   <defs>${defs}</defs>
-  <g fill="#f6f5f0">${uses}</g>
+  <g fill="#f3f4f0">${uses}</g>
 </svg>`
 }
 

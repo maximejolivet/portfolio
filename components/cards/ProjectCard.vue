@@ -7,7 +7,7 @@ const props = defineProps<{
 
 const localePath = useLocalePath()
 
-const dotClass = computed(() => (props.project.dot === 'mint' ? 'bg-secondary' : 'bg-primary'))
+const dotClass = computed(() => (props.project.dot === 'mint' ? 'bg-mint' : 'bg-primary'))
 </script>
 
 <template>
@@ -28,7 +28,7 @@ const dotClass = computed(() => (props.project.dot === 'mint' ? 'bg-secondary' :
       <CardsProjectLogoPlate
         v-else-if="project.logo"
         :logo="project.logo"
-        :logo-color="project.logoColor ?? '#172320'"
+        :logo-color="project.logoColor ?? '#1d3540'"
         :alt="project.category === 'personal' ? project.title : ''"
         class="aspect-video size-full rounded-none border-0 sm:aspect-auto sm:h-full"
       />
@@ -57,7 +57,7 @@ const dotClass = computed(() => (props.project.dot === 'mint' ? 'bg-secondary' :
         </span>
         <UiBadge
           :class="
-            project.category === 'pro' ? 'bg-primary/8 text-primary-text' : 'bg-secondary/8 text-secondary-text'
+            project.category === 'pro' ? 'bg-primary/8 text-primary-text' : 'bg-mint/8 text-accent-text'
           "
         >
           {{
@@ -78,7 +78,7 @@ const dotClass = computed(() => (props.project.dot === 'mint' ? 'bg-secondary' :
         {{ project.tagline }}
       </p>
       <div v-if="project.tags.length" class="flex flex-wrap gap-2">
-        <UiBadge v-for="tag in project.tags.slice(0, 4)" :key="tag" class="bg-secondary/16">
+        <UiBadge v-for="tag in project.tags.slice(0, 4)" :key="tag" class="bg-mint/16">
           {{ tag }}
         </UiBadge>
       </div>

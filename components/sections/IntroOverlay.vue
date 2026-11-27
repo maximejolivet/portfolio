@@ -84,7 +84,7 @@ class="absolute left-8 top-7 flex items-center gap-2.5 transition-opacity durati
     <UiLogoMark :size="140" class="animate-intro-logo-in text-panel-foreground" />
 
     <div
-      class="absolute bottom-8 left-8 font-mono text-[0.875rem] font-semibold text-accent-on-panel transition-opacity duration-500 ease-out"
+      class="absolute bottom-8 left-8 font-mono text-[0.875rem] font-semibold text-primary transition-opacity duration-500 ease-out"
       :class="detailsVisible ? 'opacity-100' : 'opacity-0'"
 >
       {{ pct }}%<span class="animate-blink text-panel-foreground"> ▎</span>

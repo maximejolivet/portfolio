@@ -26,16 +26,16 @@ const BASE_CLASSES
     + 'focus-visible:ring-ring/50'
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  'default': 'border border-[var(--primary-edge)] bg-primary text-primary-foreground hover:bg-primary/90',
+  'default': 'bg-primary text-primary-foreground hover:bg-primary/90',
   'destructive': 'bg-destructive text-white hover:bg-destructive/90',
   'outline':
     'border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50',
-  'secondary': 'border border-[var(--secondary-edge)] bg-secondary text-secondary-foreground hover:bg-secondary/80',
+  'secondary': 'bg-secondary text-secondary-foreground hover:bg-secondary/80',
   'ghost': 'hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50',
-  'link': 'text-primary-text underline-offset-4 hover:underline',
-  'pill': 'rounded-full border border-[var(--primary-edge)] bg-primary font-sans font-semibold text-primary-foreground hover:bg-accent hover:text-accent-foreground',
+  'link': 'text-primary underline-offset-4 hover:underline',
+  'pill': 'rounded-full bg-primary font-sans font-semibold text-primary-foreground hover:bg-accent hover:text-background',
   'pill-outline':
-    'rounded-full border border-control bg-transparent font-mono font-semibold text-foreground hover:border-accent-text hover:text-accent-text',
+    'rounded-full border border-border bg-transparent font-mono font-semibold text-foreground hover:border-accent hover:text-accent-text',
 }
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {

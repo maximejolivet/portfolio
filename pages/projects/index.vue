@@ -244,7 +244,7 @@ const pageItems = computed(() => {
                 :class="
                   selectedTechs.length
                     ? 'border-primary bg-primary text-primary-foreground'
-                    : 'border-border text-foreground hover:border-accent-text hover:text-accent-text'
+                    : 'border-border text-foreground hover:border-accent hover:text-accent-text'
                 "
               >
                 {{ selectedTechs.length ? $t('projectsPage.filterTechCount', { count: selectedTechs.length }) : $t('projectsPage.filterAllTechs') }}
@@ -288,7 +288,7 @@ const pageItems = computed(() => {
                 :class="[
                   'h-11 cursor-pointer appearance-none rounded-full border py-0 pl-4 pr-10 font-mono text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground',
                   yearFilter === 'all'
-                    ? 'border-border bg-transparent text-foreground hover:border-accent-text hover:text-accent-text'
+                    ? 'border-border bg-transparent text-foreground hover:border-accent hover:text-accent-text'
                     : 'border-primary bg-primary text-primary-foreground',
                 ]"
               >
@@ -338,7 +338,7 @@ const pageItems = computed(() => {
             v-for="tech in selectedTechItems"
             :key="tech.id"
             type="button"
-            class="flex min-h-11 items-center gap-1.5 rounded-full border border-border px-3 text-foreground transition-colors hover:border-accent-text hover:text-accent-text"
+            class="flex min-h-11 items-center gap-1.5 rounded-full border border-border px-3 text-foreground transition-colors hover:border-accent hover:text-accent-text"
             :aria-label="$t('projectsPage.removeTechFilter', { tech: tech.name })"
             @click="removeTech(tech.id)"
           >

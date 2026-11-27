@@ -45,7 +45,7 @@ onUnmounted(() => {
           v-if="isAvailable"
           class="hidden items-center gap-2 rounded-full border border-border px-3 py-1.5 font-mono text-xs font-semibold text-foreground md:inline-flex"
         >
-          <span aria-hidden="true" class="size-2 animate-pulse-dot rounded-full bg-secondary" />
+          <span aria-hidden="true" class="size-2 animate-pulse-dot rounded-full bg-mint" />
           {{ $t('nav.available') }}
         </span>
       </div>
@@ -73,7 +73,7 @@ onUnmounted(() => {
           </NavigationNavLink>
         </nav>
 
-        <span aria-hidden="true" class="hidden text-border md:inline">|</span>
+        <span class="hidden text-border md:inline">|</span>
 
         <UiButton
           :to="localePath('/cv')"

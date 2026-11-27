@@ -84,7 +84,7 @@ onUnmounted(() => {
         <button
           type="button"
           :aria-label="t('konami.close')"
-          class="flex size-7 shrink-0 items-center justify-center rounded-full text-panel-foreground/60 transition-colors hover:text-secondary-on-panel"
+          class="flex size-7 shrink-0 items-center justify-center rounded-full text-panel-foreground/60 transition-colors hover:text-mint"
           @click="close"
         >
           <UiAppIcon icon="lucide:x" class="size-4" />
@@ -99,7 +99,7 @@ onUnmounted(() => {
         :href="GITHUB_REPO_URL"
         target="_blank"
         rel="noopener noreferrer"
-        class="mt-3 inline-flex items-center gap-1.5 text-xs text-secondary-on-panel hover:underline"
+        class="mt-3 inline-flex items-center gap-1.5 text-xs text-mint hover:underline"
       >
         <UiAppIcon icon="lucide:github" class="size-3.5" />
         {{ t('konami.cta') }}

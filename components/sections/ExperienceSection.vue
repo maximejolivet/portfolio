@@ -20,7 +20,7 @@ onUnmounted(stop)
     <UiSectionHeading
       :title="$t('experienceSection.eyebrow')"
       icon="lucide:briefcase"
-      diamond="secondary"
+      diamond="mint"
     />
 
     <p
@@ -73,7 +73,7 @@ onUnmounted(stop)
               target="_blank"
               rel="noopener noreferrer"
               :aria-label="entry.item.logo ? `${t(entry.item.organizationKey)} ${$t('a11y.newWindow')}` : undefined"
-              class="-my-3 inline-flex items-center gap-2 py-3 text-secondary-on-panel underline decoration-dotted underline-offset-2 transition-colors hover:text-accent-on-panel"
+              class="-my-3 inline-flex items-center gap-2 py-3 text-primary underline decoration-dotted underline-offset-2 transition-colors hover:text-accent-on-panel"
               @click.stop
             >
               <span :class="entry.item.logo && 'hidden'">{{ t(entry.item.organizationKey) }}</span>
@@ -85,7 +85,7 @@ onUnmounted(stop)
                 :style="logoMaskStyle(entry.item.logo)"
               />
             </a>
-            <span v-else class="text-secondary-on-panel">{{ t(entry.item.organizationKey) }}</span>
+            <span v-else class="text-primary">{{ t(entry.item.organizationKey) }}</span>
             <button
               v-if="entry.item.id !== alwaysOpenId"
               type="button"

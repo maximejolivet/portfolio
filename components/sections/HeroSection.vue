@@ -58,7 +58,7 @@ const MARQUEE_STACK = [
 ]
 
 const key = 'text-accent-on-panel'
-const str = 'text-secondary-on-panel'
+const str = 'text-primary'
 const dateKey = 'text-highlight-on-panel'
 const punct = 'text-panel-foreground/60'
 const headerKey = 'text-accent-on-panel'
@@ -188,7 +188,7 @@ const jsonLines = computed<JsonLine[]>(() => {
           </UiButton>
           <a
             href="#contact"
-            class="inline-flex min-h-11 items-center border-b-2 border-secondary pb-0.5 font-sans text-sm font-semibold text-foreground"
+            class="inline-flex min-h-11 items-center border-b-2 border-mint pb-0.5 font-sans text-sm font-semibold text-foreground"
           >
             {{ $t('hero.ctaContact') }}
           </a>

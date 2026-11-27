@@ -103,7 +103,7 @@ useSeoMeta({
             </span>
             <UiBadge
               :class="
-                project.category === 'pro' ? 'bg-primary/8 text-primary-text' : 'bg-secondary/8 text-secondary-text'
+                project.category === 'pro' ? 'bg-primary/8 text-primary-text' : 'bg-mint/8 text-accent-text'
               "
             >
               {{
@@ -140,7 +140,7 @@ useSeoMeta({
             <CardsProjectLogoPlate
               v-else-if="project.logo"
               :logo="project.logo"
-              :logo-color="project.logoColor ?? '#172320'"
+              :logo-color="project.logoColor ?? '#1d3540'"
               :alt="project.category === 'personal' ? project.title : ''"
               class="aspect-video w-full"
             />
@@ -205,7 +205,7 @@ useSeoMeta({
           />
 
           <div v-if="project.tags.length" class="flex flex-wrap gap-2 pb-16">
-            <UiBadge v-for="tag in project.tags" :key="tag" class="bg-secondary/16">
+            <UiBadge v-for="tag in project.tags" :key="tag" class="bg-mint/16">
               {{ tag }}
             </UiBadge>
           </div>

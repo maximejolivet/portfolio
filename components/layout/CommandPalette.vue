@@ -286,7 +286,7 @@ onUnmounted(() => {
             class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition-colors"
             :class="
               filteredCommands[activeIndex]?.id === cmd.id
-                ? 'bg-panel-foreground/10 text-secondary-on-panel'
+                ? 'bg-panel-foreground/10 text-mint'
                 : 'text-panel-foreground/70 hover:bg-panel-foreground/5'
             "
             @mouseenter="activeIndex = filteredCommands.indexOf(cmd)"
@@ -309,7 +309,7 @@ onUnmounted(() => {
             class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition-colors"
             :class="
               filteredCommands[activeIndex]?.id === cmd.id
-                ? 'bg-panel-foreground/10 text-secondary-on-panel'
+                ? 'bg-panel-foreground/10 text-mint'
                 : 'text-panel-foreground/70 hover:bg-panel-foreground/5'
             "
             @mouseenter="activeIndex = filteredCommands.indexOf(cmd)"

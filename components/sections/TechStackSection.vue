@@ -17,8 +17,8 @@ const matchCounts = computed(() => {
 })
 
 // Theme tokens (assets/css/main.css), each one checked against the light and night surfaces.
-const LABEL_COLORS = ['text-accent-text', 'text-secondary-text', 'text-primary-text']
-const LABEL_COLOR_HEX = ['var(--accent-text)', 'var(--secondary-text)', 'var(--primary-text)']
+const LABEL_COLORS = ['text-label-1', 'text-label-2', 'text-label-3']
+const LABEL_COLOR_HEX = ['var(--label-1)', 'var(--label-2)', 'var(--label-3)']
 
 function labelColor(index: number) {
   return LABEL_COLORS[index % LABEL_COLORS.length]
@@ -77,7 +77,7 @@ const caption = computed(() =>
     <UiSectionHeading
       :title="$t('techSection.eyebrow')"
       icon="lucide:code"
-      diamond="secondary"
+      diamond="mint"
       :caption="caption"
     />
 
