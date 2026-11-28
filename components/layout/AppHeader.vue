@@ -2,8 +2,9 @@
 import { NAV_ITEMS } from '~/constants/nav'
 import { AVAILABILITY_STATUS } from '~/constants/contact'
 
-// The header and the footer show the main links only; recommendations stay in the mobile menu.
-const HEADER_ITEMS = NAV_ITEMS.filter((item) => item.id !== 'recommendations')
+// The header shows the main text links only. The logo already leads home, so the home icon and
+// the recommendations link (mobile menu only) are left out.
+const HEADER_ITEMS = NAV_ITEMS.filter((item) => item.id !== 'recommendations' && !item.iconOnly)
 
 const localePath = useLocalePath()
 
@@ -43,9 +44,9 @@ onUnmounted(() => {
 
         <span
           v-if="isAvailable"
-          class="hidden items-center gap-2 rounded-full border border-border px-3 py-1.5 font-mono text-xs font-semibold text-foreground md:inline-flex"
+          class="hidden items-center gap-2 font-mono text-xs text-subtle md:inline-flex"
         >
-          <span aria-hidden="true" class="size-2 animate-pulse-dot rounded-full bg-mint" />
+          <span aria-hidden="true" class="size-2 animate-pulse-dot rounded-full bg-accent-text" />
           {{ $t('nav.available') }}
         </span>
       </div>
@@ -54,7 +55,7 @@ onUnmounted(() => {
         <UiButton :to="localePath('/cv')" rel="nofollow" size="pill" class="md:hidden">
           {{ $t('cv.read') }}
         </UiButton>
-        <nav class="hidden items-center gap-6 md:flex">
+        <nav class="hidden items-center gap-6 font-mono lowercase md:flex">
           <NavigationNavLink
             v-for="item in HEADER_ITEMS"
             :key="item.id"
@@ -64,7 +65,7 @@ onUnmounted(() => {
             :icon="item.icon"
             :icon-only="item.iconOnly"
             :open-chat="item.openChat"
-            :sparkle="item.sparkle"
+            :sparkle="false"
             :rel="item.rel"
             :aria-label="item.iconOnly ? $t(item.labelKey) : undefined"
             large
@@ -73,13 +74,10 @@ onUnmounted(() => {
           </NavigationNavLink>
         </nav>
 
-        <span class="hidden text-border md:inline">|</span>
-
         <UiButton
           :to="localePath('/cv')"
           rel="nofollow"
           size="pill"
-          icon="lucide:arrow-right"
           class="hidden md:inline-flex"
         >
           {{ $t('cv.read') }}
