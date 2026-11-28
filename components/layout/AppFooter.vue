@@ -31,7 +31,7 @@ const linkClass = 'inline-flex min-h-11 min-w-11 items-center text-[#172320] und
       <div class="flex items-center gap-4 sm:gap-6">
         <UiLogoMark :size="56" class="shrink-0 text-[#172320] sm:size-[72px] md:size-[96px]" />
         <p
-          class="font-sans text-[clamp(3rem,10vw,7.5rem)] font-semibold leading-[0.92] tracking-[-0.045em] text-balance text-[#172320]"
+          class="font-sans text-[clamp(3rem,8vw,6rem)] font-semibold leading-[0.92] tracking-[-0.045em] text-balance text-[#172320]"
         >
           Maxime Jolivet
         </p>
