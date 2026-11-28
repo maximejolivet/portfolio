@@ -114,7 +114,7 @@ function titleImageSrc(id: string) {
                 :alt="project.category === 'personal' ? project.title : ''"
                 :aria-hidden="project.category === 'personal' ? undefined : 'true'"
                 height="28"
-                class="h-7 min-w-0 max-w-full"
+                class="project-title-img h-7 min-w-0 max-w-full"
               >
               <span class="shrink-0 font-mono text-[0.7812rem] text-subtle">{{ project.year }}</span>
             </div>

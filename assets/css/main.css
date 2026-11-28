@@ -81,27 +81,41 @@
   --bg: #f3f4f0;
   --ink: #1d3540;
   --gold: #efc78a;
-  /* Always dark: text sitting on --gold, which stays light in both themes. */
+
+  /* Always dark: text sitting on --gold. */
   --on-primary: #1d3540;
-  /* Always light: text sitting on --panel / --panel-2, which stay dark in both themes. */
+
+  /* Always light: text sitting on dark panels. */
   --on-panel: #f3f4f0;
+
   --accent: #4fb39c;
   --mint: #4fb39c;
   --highlight: #e08a5c;
+
+  /* Text colors on light backgrounds */
   --accent-text: #257565;
   --primary-text: #866321;
+
+  /* Accent colors on dark panels */
   --accent-on-panel: #6fc7b1;
   --highlight-on-panel: #f0a277;
+
+  /* Category labels */
   --label-1: #7d5f25;
   --label-2: #2f6f85;
   --label-3: #257565;
+
+  /* Secondary text */
   --sub: rgba(29, 53, 64, 0.7);
   --subtle: rgba(29, 53, 64, 0.72);
+
+  /* Borders and surfaces */
   --line: rgba(29, 53, 64, 0.16);
   --card: #fbfcfa;
   --panel: #24414f;
   --panel-2: #16303c;
   --stripe: rgba(29, 53, 64, 0.09);
+
   color-scheme: light;
 }
 
@@ -125,6 +139,11 @@
   --panel-2: #0d1b23;
   --stripe: rgba(243, 244, 240, 0.07);
   color-scheme: dark;
+}
+
+/* Project titles are drawn in ink (server/api/project-title.svg.get.ts); in night they are inverted to light. */
+:root[data-theme='night'] .project-title-img {
+  filter: brightness(0) invert(1);
 }
 
 .custom-cursor-active,
