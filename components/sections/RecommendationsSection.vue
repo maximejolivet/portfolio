@@ -4,8 +4,8 @@ const { t, locale } = useI18n()
 // The quotes are served as images (server/api/recommendation.svg.get.ts), not text, so they
 // are not indexed. `imageId` is an opaque id; names never appear in the URL.
 const items = [
-  { key: 'thibaut', linkedin: 'https://www.linkedin.com/in/thibautmonier', imageId: 'k7q2' },
-  { key: 'lucie', linkedin: 'https://www.linkedin.com/in/lucie-magadur', imageId: 'm3x9' },
+  { key: 'thibaut', linkedin: 'https://www.linkedin.com/in/thibautmonier', imageId: 'k7q2', nameId: 'p7d1' },
+  { key: 'lucie', linkedin: 'https://www.linkedin.com/in/lucie-magadur', imageId: 'm3x9', nameId: 'r4w8' },
 ] as const
 
 // Below md (768px) the two quotes are tabs: only the selected one is shown.
@@ -17,6 +17,21 @@ function shortName(full: string) {
   const parts = full.trim().split(/\s+/)
   if (parts.length < 2) return full
   return `${parts[0]} ${parts[parts.length - 1]?.charAt(0)}.`
+}
+
+// The name is drawn as a mask, so it takes the current text colour in both themes. The box
+// (w x h in em) matches the SVG viewBox ratio, and the glyphs are stretched into it.
+function nameStyle(nameId: string, size: number, w: number, h: number) {
+  const url = `/api/person-name.svg?id=${nameId}&lang=${locale.value === 'en' ? 'en' : 'fr'}&size=${size}`
+  return {
+    ...logoMaskStyle(url),
+    maskSize: '100% 100%',
+    WebkitMaskSize: '100% 100%',
+    backgroundColor: 'currentColor',
+    width: `${w}em`,
+    height: `${h}em`,
+    display: 'inline-block',
+  }
 }
 
 // Quote image URL; `w` is the render width (see the picture sources below).
@@ -64,13 +79,14 @@ function onTabKeydown(event: KeyboardEvent) {
             role="tab"
             :aria-selected="active === i"
             :aria-controls="`rec-${item.key}`"
+            :aria-label="shortName(t(`recommendationsSection.items.${item.key}.name`))"
             :tabindex="active === i ? 0 : -1"
             class="-mb-px flex min-h-11 items-end border-b-2 pb-3 text-base font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             :class="active === i ? 'border-accent text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'"
             @click="active = i"
             @keydown="onTabKeydown"
           >
-            {{ shortName(t(`recommendationsSection.items.${item.key}.name`)) }}
+            <span aria-hidden="true" class="text-foreground" :style="nameStyle(item.nameId, 16, 10, 1.5)" />
           </button>
         </div>
 
@@ -104,9 +120,11 @@ function onTabKeydown(event: KeyboardEvent) {
               data-nosnippet
               class="grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-0.5 border-t border-border pt-5 font-sans"
             >
-              <p class="col-span-2 text-xl font-semibold tracking-tight text-foreground">
-                {{ shortName(t(`recommendationsSection.items.${item.key}.name`)) }}
-              </p>
+              <span
+                class="col-span-2 justify-self-start text-foreground"
+                :style="nameStyle(item.nameId, 20, 10, 1.5)"
+                aria-hidden="true"
+              />
               <p class="text-sm text-muted-foreground">
                 <span
                   v-for="line in t(`recommendationsSection.items.${item.key}.role`).split(' / ')"
