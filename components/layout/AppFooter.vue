@@ -44,15 +44,13 @@ const linkClass = 'inline-flex min-h-11 min-w-11 items-center text-[#172320] und
         <p class="text-lg leading-tight">{{ $t('footer.taglineDetails') }}</p>
         <p class="flex flex-wrap items-center gap-x-2 gap-y-1">
           {{ $t('footer.madeInPrefix') }}
-          <span class="inline-flex rounded-sm bg-panel-foreground p-0.5">
-            <img
-              src="/flag-br.svg"
-              :alt="$t('footer.madeInPlace')"
-              width="29"
-              height="20"
-              class="h-4 w-auto"
-            />
-          </span>
+          <img
+            src="/flag-br.svg"
+            :alt="$t('footer.madeInPlace')"
+            width="29"
+            height="20"
+            class="h-6 w-auto"
+          />
           {{ $t('footer.madeInSuffix') }}
         </p>
       </div>
