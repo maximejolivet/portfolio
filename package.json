@@ -2,7 +2,7 @@
   "name": "portfolio",
   "private": true,
   "type": "module",
-  "version": "1.2.63",
+  "version": "1.2.64",
   "repository": "git@github.com:maximejolivet/portfolio.git",
   "author": "Maxime JOLIVET <maximejolivet.pro@gmail.com>",
   "license": "MIT",
@@ -40,18 +40,18 @@
     "readdir-glob": "^4.0.0"
   },
   "devDependencies": {
-    "@iconify-json/devicon": "^1.2.84",
-    "@iconify-json/devicon-plain": "^1.2.75",
+    "@iconify-json/devicon": "^1.2.85",
+    "@iconify-json/devicon-plain": "^1.2.76",
     "@iconify-json/logos": "^1.2.21",
-    "@iconify-json/lucide": "^1.2.159",
+    "@iconify-json/lucide": "^1.2.161",
     "@iconify-json/material-icon-theme": "^1.2.77",
     "@iconify-json/ri": "^1.2.10",
-    "@iconify-json/selfhst": "^1.2.34",
+    "@iconify-json/selfhst": "^1.2.35",
     "@iconify-json/skill-icons": "^1.2.4",
-    "@nuxt/devtools": "^4.2.1",
+    "@nuxt/devtools": "^4.2.2",
     "@nuxt/eslint": "^1.17.0",
     "@nuxtjs/google-fonts": "^3.2.0",
-    "@nuxtjs/i18n": "^10.6.0",
+    "@nuxtjs/i18n": "^10.7.0",
     "@nuxtjs/sitemap": "^9.2.0",
     "@playwright/test": "^1.65.1",
     "@tailwindcss/vite": "^4.3.5",
@@ -61,20 +61,20 @@
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.74.0",
     "@vitest/coverage-v8": "^5.1.2",
-    "eslint": "^10.15.0",
-    "eslint-config-prettier": "^10.1.8",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-vue": "^10.12.1",
-    "lint-staged": "^17.6.2",
+    "lint-staged": "^17.6.3",
     "nuxt": "^4.7.0",
     "nuxt-security": "^2.7.0",
     "pdfjs-viewer-element": "^4.2.0",
     "prettier": "^3.10.1",
     "tailwindcss": "^4.3.5",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "vite": "^8.3.8",
+    "vite": "^8.4.0",
     "vitest": "^5.1.2",
-    "vue-i18n": "^11.4.23"
+    "vue-i18n": "^11.4.24"
   },
   "lint-staged": {
     "*.(json|js|ts|vue)": [
@@ -87,7 +87,7 @@
     "isomorphic-dompurify": "^4.9.0",
     "opentype.js": "^2.0.0",
     "qrcode": "^1.5.4",
-    "swiper": "^14.4.0"
+    "swiper": "^14.5.0"
   },
   "allowScripts": {
     "esbuild@0.25.12": true,
