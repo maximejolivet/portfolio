@@ -4,6 +4,11 @@ import tailwindcss from '@tailwindcss/vite'
 import type { Plugin } from 'vite'
 import routes from './routes.json'
 
+// Matomo's script and beacon host, allowed in the CSP below. Empty while Matomo is not configured.
+const matomoSources = process.env.NUXT_PUBLIC_MATOMO_URL
+  ? [new URL(process.env.NUXT_PUBLIC_MATOMO_URL).origin]
+  : []
+
 // pdfjs-viewer-element resolves its own pdf.js core module, viewer module
 // and both theme stylesheets with `new URL("./file", "" + import.meta.url)`.
 // The string concatenation is deliberate upstream (it avoids bundlers that
@@ -76,6 +81,9 @@ function resolveBuildDate(): string {
   return new Date().toISOString()
 }
 
+// Devtools only run locally: never on a production build (Vercel) or a static generate.
+const isLocal = process.env.NODE_ENV !== 'production'
+
 export default defineNuxtConfig({
   modules: [
     'nuxt-security',
@@ -86,7 +94,10 @@ export default defineNuxtConfig({
     '@nuxtjs/google-fonts',
   ],
 
-  devtools: { enabled: true },
+  devtools: {
+    enabled: isLocal,
+    disableAuthorization: isLocal,
+  },
 
   app: {
     head: {
@@ -103,7 +114,7 @@ export default defineNuxtConfig({
     },
   },
 
-  css: ['~/assets/css/main.css', '~/assets/css/tarteaucitron-theme.css'],
+  css: ['~/assets/css/main.css'],
 
   vue: {
     compilerOptions: {
@@ -119,6 +130,8 @@ export default defineNuxtConfig({
     public: {
       supabaseUrl: '',
       supabaseKey: '',
+      matomoUrl: '',
+      matomoSiteId: '',
       appVersion: process.env.npm_package_version ?? '',
       commitSha: resolveCommitSha(),
       buildDate: resolveBuildDate(),
@@ -134,8 +147,8 @@ export default defineNuxtConfig({
     // silently blocked and the CV never renders. Drop nonce/strict-dynamic for
     // this route so 'unsafe-inline' is actually honored in Safari too.
     // Dropping 'strict-dynamic' also drops its blanket trust of scripts loaded
-    // by tarteaucitron (app.vue), so the GTM and ia.maxime.bzh hosts it loads
-    // sitewide need to be listed explicitly here.
+    // sitewide (the ia.maxime.bzh widget, Matomo), so those hosts are listed
+    // explicitly here.
     '/fr/cv': {
       security: {
         headers: {
@@ -143,8 +156,8 @@ export default defineNuxtConfig({
             'script-src': [
               '\'self\'',
               '\'unsafe-inline\'',
-              'https://www.googletagmanager.com',
               'https://ia.maxime.bzh',
+              ...matomoSources,
             ],
           },
         },
@@ -157,8 +170,8 @@ export default defineNuxtConfig({
             'script-src': [
               '\'self\'',
               '\'unsafe-inline\'',
-              'https://www.googletagmanager.com',
               'https://ia.maxime.bzh',
+              ...matomoSources,
             ],
           },
         },
@@ -173,7 +186,7 @@ export default defineNuxtConfig({
   experimental: {
     viewTransition: true,
   },
-  compatibilityDate: '2026-11-25',
+  compatibilityDate: '2026-12-14',
 
   vite: {
     plugins: [tailwindcss(), fixPdfjsViewerElementAssetUrls(), copyPdfjsViewerImages()],
@@ -257,6 +270,7 @@ export default defineNuxtConfig({
           '\'strict-dynamic\'',
           '\'nonce-{{nonce}}\'',
           'https://ia.maxime.bzh',
+          ...matomoSources,
         ],
         'style-src': [
           // self           => Enables loading of stylesheets hosted on same origin
@@ -271,15 +285,13 @@ export default defineNuxtConfig({
           'data:',
           'blob:',
           '*.supabase.co',
-          'https://www.googletagmanager.com',
+          ...matomoSources,
         ],
         'connect-src': [
           '\'self\'',
           '*.supabase.co',
-          'https://www.googletagmanager.com',
-          'https://*.google-analytics.com',
-          'https://*.analytics.google.com',
           'https://ia.maxime.bzh',
+          ...matomoSources,
         ],
         'font-src': ['\'self\'', 'data:'],
         // worker-src => explicit, since Safari/WebKit doesn't reliably fall back
@@ -320,7 +332,6 @@ export default defineNuxtConfig({
       '/*/accessibilite', '/*/accessibility',
       '/*/mentions-legales', '/*/legal-notice',
       '/*/nouveautes', '/*/changelog',
-      '/*/status',
       '/*/blog',
     ],
   },

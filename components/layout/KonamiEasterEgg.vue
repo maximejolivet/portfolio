@@ -66,7 +66,7 @@ onUnmounted(() => {
   >
     <div
       v-if="open"
-      class="fixed bottom-6 left-1/2 z-[100] w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 rounded-2xl border border-panel-foreground/10 bg-panel-2 p-5 font-mono text-panel-foreground shadow-2xl sm:left-auto sm:right-6 sm:translate-x-0"
+      class="fixed bottom-6 left-1/2 z-[100] w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 rounded-none border border-panel-foreground/10 bg-panel-2 p-5 font-mono text-panel-foreground shadow-2xl sm:left-auto sm:right-6 sm:translate-x-0"
     >
       <div class="flex items-start justify-between gap-3">
         <div class="flex items-center gap-2">
@@ -75,7 +75,7 @@ onUnmounted(() => {
             :alt="t('konami.photoAlt')"
             width="28"
             height="28"
-            class="size-7 shrink-0 rounded-full object-cover shadow-sm"
+            class="size-7 shrink-0 rounded-none object-cover shadow-sm"
           />
           <h2 class="text-sm font-bold">
             {{ t('konami.title') }}
@@ -84,7 +84,7 @@ onUnmounted(() => {
         <button
           type="button"
           :aria-label="t('konami.close')"
-          class="flex size-7 shrink-0 items-center justify-center rounded-full text-panel-foreground/60 transition-colors hover:text-mint"
+          class="lowercase flex size-7 shrink-0 items-center justify-center rounded-full text-panel-foreground/60 transition-colors hover:text-mint"
           @click="close"
         >
           <UiAppIcon icon="lucide:x" class="size-4" />

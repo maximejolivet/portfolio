@@ -118,6 +118,7 @@ export const TECH_CATEGORIES: TechCategory[] = [
       { id: 'phpstan', name: 'PHPStan', icon: 'material-icon-theme:phpstan' },
       { id: 'rgaa', name: 'Accessibilité RGAA et WCAG', icon: 'lucide:accessibility' },
       { id: 'core-web-vitals', name: 'Core Web Vitals', icon: 'lucide:gauge' },
+      { id: 'seo-technique', name: 'SEO technique', icon: 'lucide:search' },
       { id: 'rgesn', name: 'Éco-conception RGESN', icon: 'lucide:leaf' },
     ],
   },

@@ -1,6 +1,6 @@
 # Charte graphique / Brand Guidelines
 
-**🇫🇷 Avant de livrer un élément visuel : tokens sémantiques uniquement, vérifié en mode jour ET nuit, gold/mint réservés aux CTA/focus/statut.** · **🇬🇧 Before shipping a visual element: semantic tokens only, checked in day AND night mode, gold/mint reserved for CTA/focus/status.**
+**🇫🇷 Avant de livrer un élément visuel : tokens sémantiques uniquement, vérifié en mode jour ET nuit, couleurs de marque réservées à leur rôle (action, accent, statut).** · **🇬🇧 Before shipping a visual element: semantic tokens only, checked in day AND night mode, brand colours reserved for their role (action, accent, status).**
 
 > Document stratégique. Application concrète / concrete application: [COLOR_PALETTE.md](./COLOR_PALETTE.md), [TYPOGRAPHY.md](./TYPOGRAPHY.md), [LOGO.md](./LOGO.md), [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md). Ton / tone: [BRAND_VOICE.md](./BRAND_VOICE.md).
 
@@ -10,7 +10,7 @@
 
 ### Les 5 principes graphiques
 
-1. **Deux couleurs de marque fixes** (gold, mint), jamais inversées entre jour et nuit — la seule constante visuelle absolue.
+1. **Six couleurs de charte, rôles fixes** : vert sapin (principal), bleu denim (secondaire), ocre doré (accent lumineux), terracotta (accent chaleureux), crème (fond), noir profond (texte). Les rôles ne changent pas entre jour et nuit ; seules les valeurs s'éclaircissent pour rester lisibles en sombre.
 2. **Deux polices, pas trois** — Space Grotesk = propos, JetBrains Mono = données, jamais interchangeables.
 3. **Actions rondes, contenus arrondis** — `rounded-full` pour ce qui s'actionne, `rounded-2xl` pour ce qui se lit.
 4. **Bordures plutôt qu'ombres** — l'ombre est réservée à l'élévation réelle (éléments flottants).
@@ -20,14 +20,14 @@
 
 - [ ] Tokens sémantiques (`bg-primary`, `text-muted-foreground`), jamais de couleur codée en dur — [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md)
 - [ ] Rendu vérifié en mode jour **et** nuit
-- [ ] Gold et mint seulement sur ce qui compte (CTA, focus, statut) — leur rareté leur donne du poids
+- [ ] Chaque couleur de marque dans son rôle : vert pour l'action, ocre pour l'accent, denim pour l'information secondaire, terracotta pour l'emphase rare. Texte coloré = variante `-text` ou `-on-panel`, contraste vérifié
 - [ ] Chaque affirmation forte (expertise, expérience) adossée à un élément concret (étude de cas, stack, CV)
 
 ### À éviter
 
 **Visuel**
 
-- ❌ Une troisième couleur de marque ou un dégradé décoratif.
+- ❌ Une couleur hors charte ou un dégradé décoratif.
 - ❌ Mélanger angles droits et arrondis sur un même type d'élément.
 - ❌ Multiplier les emoji — un seul usage assumé (🚧), voir [ICONOGRAPHY.md](./ICONOGRAPHY.md).
 
@@ -74,16 +74,16 @@ Le site ne tranche pas : il documente honnêtement un parcours, chaque visiteur 
 | Trait                         | Se traduit par                                                                                                                                                                                           | Ne se traduit PAS par                               |
 | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
 | **Rigoureux**                 | Code de qualité, palette et typo cohérentes partout, accessibilité pensée (contrastes, focus visibles)                                                                                                   | Rigidité visuelle, absence de personnalité          |
-| **Chaleureux**                | Gold + mint, portrait souriant sur fond couleur de marque, formulations directes et personnelles ("Bonjour, moi c'est Maxime")                                                                           | Familiarité excessive, ton "startup fun" artificiel |
+| **Chaleureux**                | Ocre et terracotta, portrait souriant sur fond ocre, formulations directes et personnelles ("Bonjour, moi c'est Maxime")                                                                           | Familiarité excessive, ton "startup fun" artificiel |
 | **Technique sans être froid** | JetBrains Mono sur les métadonnées (clin d'œil constant au métier), logo en chevrons de code                                                                                                             | Jargon technique imposé au visiteur non-dev         |
 | **Honnête**                   | Placeholders explicites ("capture - bientôt"), badge "site en construction 🚧", captures brutes sans mockup                                                                                              | Sur-promesse, mise en scène artificielle du travail |
 | **Discret**                   | Site indexable, mais travail client confidentiel : projets `pro`, `/projets`, `/cv` en `noindex, nofollow`, logos clients hors recherche d'images — un support de conversation plutôt qu'une vitrine SEO | Recherche d'audience large                          |
 
 ### Univers graphique
 
-- **Style** — minimalisme fonctionnel à touches chaleureuses. Fond neutre et discret ; le contenu porte le message ; gold et mint guident l'œil (CTA, focus, accents), jamais décoratifs.
+- **Style** — minimalisme fonctionnel à touches chaleureuses. Fond neutre et discret ; le contenu porte le message ; les couleurs de marque guident l'œil (action, focus, statut), jamais décoratives.
 - **Ambiance** — studio de dev senior, pas vitrine d'agence : sobre, net, un peu "terminal chic" (JetBrains Mono, curseur clignotant, points de statut) sans le cliché "hacker" noir/vert néon.
-- **Palette** — fond neutre chaud (crème / encre profonde selon thème) + gold et mint comme accents ciblés, jamais mélangés décorativement ([COLOR_PALETTE.md](./COLOR_PALETTE.md)).
+- **Palette** — fond crème / noir profond selon le thème, avec les couleurs de marque comme accents ciblés, jamais mélangées décorativement ([COLOR_PALETTE.md](./COLOR_PALETTE.md)).
 - **Formes** — cercles organiques (logo), radius généreux et cohérents (`rounded-2xl` cartes, `rounded-full` actions) — rien d'anguleux.
 - **Densité** — sections aérées (`py-16`/`py-24`) ; la rigueur passe par la clarté, pas l'exhaustivité.
 
@@ -95,7 +95,7 @@ Typographie : duo Space Grotesk / JetBrains Mono, voir [TYPOGRAPHY.md](./TYPOGRA
 
 ### The 5 graphic principles
 
-1. **Two fixed brand colors** (gold, mint), never inverted between day and night — the one absolute visual constant.
+1. **Six charter colours, fixed roles**: forest green (primary), denim blue (secondary), ochre gold (bright accent), terracotta (warm accent), cream (background), deep ink (text). Roles never change between day and night; only the values lighten to stay readable on dark.
 2. **Two fonts, not three** — Space Grotesk = prose, JetBrains Mono = data, never interchangeable.
 3. **Round actions, rounded content** — `rounded-full` for anything actionable, `rounded-2xl` for anything readable.
 4. **Borders over shadows** — shadow is reserved for genuine elevation (floating elements).
@@ -105,14 +105,14 @@ Typographie : duo Space Grotesk / JetBrains Mono, voir [TYPOGRAPHY.md](./TYPOGRA
 
 - [ ] Semantic tokens (`bg-primary`, `text-muted-foreground`), never hardcoded colors — [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md)
 - [ ] Rendering checked in day **and** night mode
-- [ ] Gold and mint only on what matters (CTA, focus, status) — scarcity gives them weight
+- [ ] Each brand colour in its role: green for action, ochre for accent, denim for secondary information, terracotta for rare emphasis. Coloured text uses its `-text` or `-on-panel` variant, contrast checked
 - [ ] Every strong claim (expertise, experience) backed by something concrete (case study, stack, CV)
 
 ### Avoid
 
 **Visual**
 
-- ❌ A third brand color or a decorative gradient.
+- ❌ A colour outside the charter or a decorative gradient.
 - ❌ Mixing sharp and rounded corners on the same element type.
 - ❌ Multiplying emoji — one deliberate use (🚧), see [ICONOGRAPHY.md](./ICONOGRAPHY.md).
 
@@ -159,16 +159,16 @@ The site doesn't pick a side: it honestly documents a career, each visitor proje
 | Trait                            | Translates into                                                                                                                                                                                           | Does NOT translate into                              |
 | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
 | **Rigorous**                     | Quality code, palette and type consistent everywhere, accessibility built in (contrasts, visible focus)                                                                                                   | Visual rigidity, lack of personality                 |
-| **Warm**                         | Gold + mint, smiling portrait on brand-color background, direct and personal phrasing ("Hi, I'm Maxime")                                                                                                  | Excessive familiarity, artificial "startup fun" tone |
+| **Warm**                         | Ochre and terracotta, smiling portrait on an ochre background, direct and personal phrasing ("Hi, I'm Maxime")                                                                                                  | Excessive familiarity, artificial "startup fun" tone |
 | **Technical without being cold** | JetBrains Mono on metadata (a constant nod to the trade), logo built from code chevrons                                                                                                                   | Technical jargon imposed on non-dev visitors         |
 | **Honest**                       | Explicit placeholders ("capture coming soon"), "site under construction 🚧" badge, raw captures with no mockup staging                                                                                    | Overpromising, artificially staging the work         |
 | **Discreet**                     | Site indexable, but client work stays confidential: `pro` projects, `/projects`, `/cv` set to `noindex, nofollow`, client logos kept out of image search — a conversation aid rather than an SEO showcase | Chasing broad reach                                  |
 
 ### Visual world
 
-- **Style** — functional minimalism with warm touches. Neutral, discreet background; content carries the message; gold and mint guide the eye (CTA, focus, accents), never decorate.
+- **Style** — functional minimalism with warm touches. Neutral, discreet background; content carries the message; brand colours guide the eye (action, focus, status), never decorate.
 - **Mood** — a senior dev's studio, not an agency showcase: sober, clean, a touch "terminal chic" (JetBrains Mono, blinking cursor, status dots) without the black/neon-green "hacker" cliché.
-- **Palette** — warm neutral background (cream / deep ink by theme) + gold and mint as targeted accents, never mixed decoratively ([COLOR_PALETTE.md](./COLOR_PALETTE.md)).
+- **Palette** — cream / deep ink background depending on the theme, with the brand colours as targeted accents, never mixed decoratively ([COLOR_PALETTE.md](./COLOR_PALETTE.md)).
 - **Shapes** — organic circles (logo), generous consistent radii (`rounded-2xl` cards, `rounded-full` actions) — nothing angular.
 - **Density** — airy sections (`py-16`/`py-24`); rigor through clarity, not exhaustiveness.
 

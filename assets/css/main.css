@@ -42,7 +42,10 @@
 
   --color-border: var(--line);
   --color-input: var(--line);
-  --color-ring: var(--accent);
+  --color-ring: var(--focus);
+  --color-control: var(--control);
+  --color-selected: var(--selected);
+  --color-on-selected: var(--on-selected);
 
   --color-destructive: #a8473d;
 
@@ -81,27 +84,49 @@
   --bg: #f3f4f0;
   --ink: #1d3540;
   --gold: #efc78a;
-  /* Always dark: text sitting on --gold, which stays light in both themes. */
+
+  /* Always dark: text sitting on --gold. */
   --on-primary: #1d3540;
-  /* Always light: text sitting on --panel / --panel-2, which stay dark in both themes. */
+
+  /* Always light: text sitting on dark panels. */
   --on-panel: #f3f4f0;
+
   --accent: #4fb39c;
   --mint: #4fb39c;
   --highlight: #e08a5c;
+
+  /* Text colors on light backgrounds */
   --accent-text: #257565;
   --primary-text: #866321;
+
+  /* Accent colors on dark panels */
   --accent-on-panel: #6fc7b1;
   --highlight-on-panel: #f0a277;
+
+  /* Category labels */
   --label-1: #7d5f25;
   --label-2: #2f6f85;
   --label-3: #257565;
+
+  /* Secondary text */
+  /* Focus, controls and the selected state: ink on paper (3:1 or more, WCAG 1.4.11). */
+  --focus: #1d3540;
+  --control: rgba(29, 53, 64, 0.55);
+  --selected: #1d3540;
+  --on-selected: #f3f4f0;
+  --on-accent: #1d3540;
+  --primary-edge: transparent;
+  --secondary-edge: transparent;
   --sub: rgba(29, 53, 64, 0.7);
   --subtle: rgba(29, 53, 64, 0.72);
+
+  /* Borders and surfaces */
   --line: rgba(29, 53, 64, 0.16);
   --card: #fbfcfa;
   --panel: #24414f;
   --panel-2: #16303c;
   --stripe: rgba(29, 53, 64, 0.09);
+
   color-scheme: light;
 }
 
@@ -110,13 +135,22 @@
   --ink: #f3f4f0;
   --accent: #4fb39c;
   --highlight: #e08a5c;
-  --accent-text: #4fb39c;
+  /* Lifted from #4fb39c: that teal reached only 3.8:1 on the tag gradient in night (WCAG AA needs 4.5:1). */
+  --accent-text: #6fc7b1;
   --primary-text: #efc78a;
   --accent-on-panel: #6fc7b1;
   --highlight-on-panel: #f0a277;
   --label-1: #c99a4a;
   --label-2: #5fa9c4;
   --label-3: #3fa98c;
+  --focus: #efc78a;
+  --control: rgba(243, 244, 240, 0.55);
+  --selected: #efc78a;
+  --on-selected: #152833;
+  --on-accent: #152833;
+  --primary-edge: rgba(243, 244, 240, 0.55);
+  --secondary-edge: rgba(243, 244, 240, 0.55);
+
   --sub: rgba(243, 244, 240, 0.62);
   --subtle: rgba(243, 244, 240, 0.66);
   --line: rgba(243, 244, 240, 0.16);
@@ -125,6 +159,16 @@
   --panel-2: #0d1b23;
   --stripe: rgba(243, 244, 240, 0.07);
   color-scheme: dark;
+}
+
+/* Project titles are drawn in ink (server/api/project-title.svg.get.ts); in night they are inverted to light. */
+:root[data-theme='night'] .project-title-img {
+  filter: brightness(0) invert(1);
+}
+
+/* The Brittany flag is black artwork; in night it is drawn in white so it stays visible on the dark footer. */
+:root[data-theme='night'] .footer-flag {
+  filter: brightness(0) invert(1);
 }
 
 .custom-cursor-active,
@@ -234,6 +278,74 @@ html[data-text-scale='large'] {
 
 html[data-text-scale='xlarge'] {
   font-size: 20px;
+}
+
+/* Tag surface: an opaque gradient from the card colour, never transparent. */
+.tag-surface {
+  background-color: var(--card);
+  background-image: linear-gradient(135deg, var(--card), color-mix(in srgb, var(--card) 86%, var(--accent) 14%));
+}
+
+/* Column grid: six grey rules inside the 1180px content box, behind every page. It is decorative,
+   so it is hidden from assistive tech and never receives pointer events. Three columns on phones. */
+.column-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.column-grid::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: min(100%, 1180px);
+  transform: translateX(-50%);
+  border-right: 1px solid color-mix(in srgb, var(--line) 50%, transparent);
+  background-image: linear-gradient(to right, color-mix(in srgb, var(--line) 50%, transparent) 1px, transparent 1px);
+  background-size: calc(100% / 6) 100%;
+  background-repeat: repeat-x;
+  /* The rules are drawn once on load, then breathe in and out forever (no sideways movement). */
+  animation:
+    column-grid-draw 1200ms cubic-bezier(0.16, 1, 0.3, 1) 150ms both,
+    column-grid-breathe 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) .column-grid::before {
+    animation: none;
+  }
+}
+
+html[data-motion='reduce'] .column-grid::before {
+  animation: none;
+}
+
+@keyframes column-grid-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes column-grid-draw {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (max-width: 767px) {
+  .column-grid::before {
+    background-size: calc(100% / 3) 100%;
+  }
 }
 
 /* Reduced motion (RGAA 13 / WCAG 2.2.2, 2.3.3): finish animations and

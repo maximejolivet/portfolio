@@ -146,7 +146,7 @@ useHead({
           <button
             v-if="article"
             type="button"
-            class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-muted-foreground transition-colors hover:text-accent-text"
+            class="lowercase rounded-full inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-muted-foreground transition-colors hover:text-accent-text"
             :aria-label="$t('blog.share')"
             @click="share"
           >
@@ -158,7 +158,7 @@ useHead({
         <div v-if="pending" class="flex flex-col gap-5 pb-20">
           <UiSkeleton class="h-3 w-32" />
           <UiSkeleton class="mt-3 h-10 w-4/5" />
-          <UiSkeleton class="mt-10 h-64 w-full rounded-2xl" />
+          <UiSkeleton class="mt-10 h-64 w-full rounded-none" />
           <UiSkeleton class="mt-10 h-4 w-full" />
           <UiSkeleton class="h-4 w-full" />
           <UiSkeleton class="h-4 w-2/3" />
@@ -180,14 +180,14 @@ useHead({
             :alt="title"
             loading="lazy"
             decoding="async"
-            class="mt-10 w-full rounded-2xl border border-border object-cover"
+            class="mt-10 w-full rounded-none border border-border object-cover"
           />
           <!-- eslint-disable vue/no-v-html -- content is passed through sanitizeHtml() before rendering -->
           <div class="mt-10 flex flex-col gap-5 pb-24">
             <template v-for="paragraph in paragraphs" :key="paragraph">
               <div
                 v-if="isCodeBlock(paragraph)"
-                class="overflow-x-auto rounded-xl border border-panel-foreground/10 bg-panel p-4 font-mono text-[0.85rem] leading-[1.6] text-panel-foreground [&_pre]:whitespace-pre-wrap"
+                class="overflow-x-auto rounded-none border border-panel-foreground/10 bg-panel p-4 font-mono text-[0.85rem] leading-[1.6] text-panel-foreground [&_pre]:whitespace-pre-wrap"
                 v-html="sanitizeHtml(paragraph)"
               />
               <p

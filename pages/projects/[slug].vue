@@ -88,7 +88,7 @@ useSeoMeta({
         <div v-if="pending" class="flex flex-col gap-5 pb-20">
           <UiSkeleton class="h-3 w-32" />
           <UiSkeleton class="mt-3 h-10 w-4/5" />
-          <UiSkeleton class="mt-10 h-64 w-full rounded-2xl" />
+          <UiSkeleton class="mt-10 h-64 w-full rounded-none" />
           <UiSkeleton class="mt-10 h-4 w-full" />
           <UiSkeleton class="h-4 w-full" />
           <UiSkeleton class="h-4 w-2/3" />
@@ -103,7 +103,7 @@ useSeoMeta({
             </span>
             <UiBadge
               :class="
-                project.category === 'pro' ? 'bg-primary/8 text-primary-text' : 'bg-mint/8 text-accent-text'
+                project.category === 'pro' ? 'tag-surface text-primary-text' : 'tag-surface text-accent-text'
               "
             >
               {{
@@ -135,7 +135,7 @@ useSeoMeta({
               v-if="project.image"
               :src="project.image"
               :alt="project.category === 'personal' ? project.title : ''"
-              class="w-full rounded-2xl border border-border object-cover"
+              class="w-full rounded-none border border-border object-cover"
             />
             <CardsProjectLogoPlate
               v-else-if="project.logo"
@@ -205,7 +205,7 @@ useSeoMeta({
           />
 
           <div v-if="project.tags.length" class="flex flex-wrap gap-2 pb-16">
-            <UiBadge v-for="tag in project.tags" :key="tag" class="bg-mint/16">
+            <UiBadge v-for="tag in project.tags" :key="tag" class="tag-surface">
               {{ tag }}
             </UiBadge>
           </div>
@@ -246,7 +246,7 @@ useSeoMeta({
             {{ $t('projectsPage.ctaTitle') }}<span class="text-accent-text"> ?</span>
           </h2>
           <div class="flex flex-wrap items-center justify-center gap-6">
-            <UiButton :href="`mailto:${CONTACT_EMAIL}`">
+            <UiButton :href="`mailto:${CONTACT_EMAIL}`" variant="cta" size="cta">
               {{ CONTACT_EMAIL }}
             </UiButton>
           </div>

@@ -17,7 +17,7 @@ const dotClass = computed(() => (props.project.dot === 'mint' ? 'bg-mint' : 'bg-
     :style="{ viewTransitionName: `project-${project.id}` }"
     class="group flex flex-col gap-3.5"
   >
-    <div v-if="project.image" class="aspect-video overflow-hidden rounded-2xl border border-border">
+    <div v-if="project.image" class="aspect-video overflow-hidden rounded-none border border-border bg-card">
       <NuxtImg
         :src="project.image"
         :alt="project.category === 'personal' ? project.title : ''"
@@ -49,7 +49,7 @@ const dotClass = computed(() => (props.project.dot === 'mint' ? 'bg-mint' : 'bg-
         <span v-if="project.company">{{ project.company }}</span>
         <UiBadge
           :class="
-            project.category === 'pro' ? 'bg-primary/8 text-primary-text' : 'bg-mint/8 text-accent-text'
+            project.category === 'pro' ? 'tag-surface text-primary-text' : 'tag-surface text-accent-text'
           "
         >
           {{

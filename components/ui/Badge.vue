@@ -13,12 +13,12 @@ const VARIANT_CLASSES: Record<NonNullable<typeof props.variant>, string> = {
   default: 'border-transparent bg-primary text-primary-foreground',
   secondary: 'border-transparent bg-secondary text-secondary-foreground',
   destructive: 'border-transparent bg-destructive text-white',
-  outline: 'text-foreground',
+  outline: 'tag-surface text-foreground',
 }
 
 const BASE_CLASSES
   = 'inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap '
-    + 'rounded-full border px-2 py-0.5 text-xs font-medium transition-colors [&>svg]:pointer-events-none '
+    + 'rounded-none border px-2 py-0.5 text-xs font-medium transition-colors [&>svg]:pointer-events-none '
     + '[&>svg]:size-3'
 </script>
 
@@ -33,6 +33,6 @@ const BASE_CLASSES
       )
     "
   >
-    <slot />
+    <span class="first-letter:uppercase"><slot /></span>
   </span>
 </template>

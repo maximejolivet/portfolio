@@ -24,11 +24,11 @@ useSeoMeta({
   description: () => t('a11yPage.title'),
 })
 
-const SECTIONS = ['intro', 'methodology', 'results', 'nonConformities', 'contact'] as const
+const SECTIONS = ['intro', 'methodology', 'preferences', 'results', 'nonConformities', 'contact'] as const
 
 const ITEM_COUNTS: Partial<Record<(typeof SECTIONS)[number], number>> = {
   results: 4,
-  nonConformities: 3,
+  nonConformities: 2,
 }
 </script>
 
@@ -42,7 +42,8 @@ const ITEM_COUNTS: Partial<Record<(typeof SECTIONS)[number], number>> = {
     <LayoutPageSection bare>
       <UiContainer class="flex max-w-[780px] flex-col gap-10 pb-24">
         <div v-for="section in SECTIONS" :id="section" :key="section" class="scroll-mt-24">
-          <h2 class="mb-2 font-sans text-lg font-bold text-foreground">
+          <h2 class="mb-2 flex items-center gap-2.5 font-sans text-lg font-bold text-foreground">
+            <UiPreferencesIcon v-if="section === 'preferences'" :size="22" class="text-primary-text" />
             {{ $t(`a11yPage.sections.${section}.title`) }}
           </h2>
 

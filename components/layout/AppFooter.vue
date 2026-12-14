@@ -14,120 +14,115 @@ function onChatClick(event: MouseEvent, shouldOpenChat?: boolean) {
   openChat()
 }
 
-function openCookieSettings() {
-  window.tarteaucitron?.userInterface?.openPanel()
-}
-
 function scrollToTop() {
   window.scrollTo({ top: 0, left: 0 })
 }
 
-const linkClass = 'inline-flex min-h-11 min-w-11 items-center text-[#1d3540] underline underline-offset-4 decoration-2 transition-colors hover:text-[#0f5f52] hover:decoration-[3px] focus-visible:rounded-sm focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-foreground'
+// Links are quiet until hovered: the underline appears on hover or focus, in the text colour.
+const linkClass = 'inline-flex min-h-11 items-center font-sans text-base text-foreground underline-offset-4 decoration-2 transition-colors hover:text-accent-text hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'
 </script>
 
 <template>
-  <footer class="bg-white text-[#1d3540]">
-    <div class="mx-auto max-w-[1180px] px-4 pb-12 pt-20 sm:px-8 md:pt-28">
-      <div class="flex items-center gap-4 sm:gap-6">
-        <UiLogoMark :size="56" class="shrink-0 text-[#1d3540] sm:size-[72px] md:size-[96px]" />
-        <p
-          class="font-sans text-[clamp(3rem,10vw,7.5rem)] font-semibold leading-[0.92] tracking-[-0.045em] text-balance text-[#1d3540]"
+  <footer class="border-t border-border bg-background text-foreground">
+    <div class="mx-auto max-w-[1180px] px-4 md:px-6">
+      <div class="grid md:grid-cols-[1fr_16rem_14rem]">
+        <!-- identity: the name is the signature of the footer, beside the logo -->
+        <div class="flex flex-col gap-10 py-16 md:py-20 md:pr-10">
+          <div class="flex items-center gap-4 sm:gap-6">
+            <UiLogoMark :size="56" class="shrink-0 text-foreground sm:size-[72px] md:size-[96px]" />
+            <p
+              class="font-sans text-[clamp(1.75rem,3.2vw,3rem)] font-semibold leading-none tracking-[-0.03em] whitespace-nowrap text-foreground"
+            >
+              Maxime Jolivet
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-2 font-sans text-base text-muted-foreground">
+            <p class="font-semibold text-foreground">{{ $t('footer.taglineRole') }}</p>
+            <p>{{ $t('footer.taglineDetails') }}</p>
+            <p class="flex flex-wrap items-center gap-x-2 gap-y-1">
+              {{ $t('footer.madeInPrefix') }}
+              <img
+                src="/flag-br.svg"
+                :alt="$t('footer.madeInPlace')"
+                width="29"
+                height="20"
+                class="footer-flag h-6 w-auto"
+              />
+              {{ $t('footer.madeInSuffix') }}
+            </p>
+          </div>
+        </div>
+
+        <!-- site links -->
+        <nav
+          :aria-label="$t('footer.navLabel')"
+          class="border-t border-border md:border-l md:border-t-0 md:px-8 md:py-20"
         >
-          Maxime Jolivet
-        </p>
+          <ul class="divide-y divide-border">
+            <li v-for="item in siteLinks" :key="item.id">
+              <a
+                v-if="item.href"
+                :href="item.href"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center py-1"
+                :class="linkClass"
+                @click="onChatClick($event, item.openChat)"
+              >
+                {{ $t(item.labelKey) }}<span class="sr-only">{{ $t('a11y.newWindow') }}</span>
+              </a>
+              <NuxtLink
+                v-else
+                :to="item.hash ? { path: localePath(item.to), hash: item.hash } : localePath(item.to)"
+                class="flex items-center py-1"
+                :class="linkClass"
+              >
+                {{ $t(item.labelKey) }}
+              </NuxtLink>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- legal and settings -->
+        <nav class="border-t border-border md:border-l md:border-t-0 md:px-8 md:py-20">
+          <ul class="divide-y divide-border">
+            <li>
+              <NuxtLink :to="localePath('mentions-legales')" rel="nofollow" class="flex items-center py-1" :class="linkClass">
+                {{ $t('footer.legalMentions') }}
+              </NuxtLink>
+            </li>
+            <li>
+              <NuxtLink :to="localePath('accessibilite')" rel="nofollow" class="flex items-center py-1" :class="linkClass">
+                {{ $t('footer.accessibility') }}
+              </NuxtLink>
+            </li>
+            <li>
+              <NuxtLink :to="localePath('changelog')" rel="nofollow" class="flex items-center py-1" :class="linkClass">
+                {{ $t('footer.changelog') }}
+              </NuxtLink>
+            </li>
+          </ul>
+        </nav>
       </div>
 
-      <div class="mt-16 flex flex-col gap-1 font-sans text-sm text-[#1d3540] sm:gap-4">
-        <p class="text-lg leading-tight font-semibold text-[#1d3540]">
-          {{ $t('footer.taglineRole') }}
-        </p>
-        <p class="text-lg leading-tight">{{ $t('footer.taglineDetails') }}</p>
-        <p class="flex flex-wrap items-center gap-x-2 gap-y-1">
-          {{ $t('footer.madeInPrefix') }}
-          <span class="inline-flex rounded-sm bg-panel-foreground p-0.5">
-            <img
-              src="/flag-br.svg"
-              :alt="$t('footer.madeInPlace')"
-              width="29"
-              height="20"
-              class="h-4 w-auto"
-            />
-          </span>
-          {{ $t('footer.madeInSuffix') }}
-        </p>
-      </div>
-
-      <nav :aria-label="$t('footer.navLabel')" class="mt-12">
-        <ul
-          class="grid grid-cols-1 gap-x-10 gap-y-1 font-sans text-base sm:grid-cols-2 sm:gap-y-4 lg:grid-cols-3"
-        >
-          <li v-for="item in siteLinks" :key="item.id">
-            <a
-              v-if="item.href"
-              :href="item.href"
-              target="_blank"
-              rel="noopener noreferrer"
-              :class="linkClass"
-              @click="onChatClick($event, item.openChat)"
-            >
-              {{ $t(item.labelKey) }}<span class="sr-only">{{ $t('a11y.newWindow') }}</span>
-            </a>
-            <NuxtLink
-              v-else
-              :to="item.hash ? { path: localePath(item.to), hash: item.hash } : localePath(item.to)"
-              :class="linkClass"
-            >
-              {{ $t(item.labelKey) }}
-            </NuxtLink>
-          </li>
-          <li>
-            <NuxtLink :to="localePath('mentions-legales')" rel="nofollow" :class="linkClass">
-              {{ $t('footer.legalMentions') }}
-            </NuxtLink>
-          </li>
-          <li>
-            <NuxtLink :to="localePath('accessibilite')" rel="nofollow" :class="linkClass">
-              {{ $t('footer.accessibility') }}
-            </NuxtLink>
-          </li>
-          <li>
-            <NuxtLink :to="localePath('changelog')" rel="nofollow" :class="linkClass">
-              {{ $t('footer.changelog') }}
-            </NuxtLink>
-          </li>
-          <li>
-            <NuxtLink :to="localePath('status')" rel="nofollow" :class="linkClass">
-              {{ $t('footer.status') }}
-            </NuxtLink>
-          </li>
-          <li>
-            <button
-              type="button"
-              class="cursor-pointer"
-              :class="linkClass"
-              @click="preferencesOpen = true"
-            >
-              {{ $t('footer.displayPreferences') }}
-            </button>
-          </li>
-          <li>
-            <button
-              type="button"
-              class="cursor-pointer"
-              :class="linkClass"
-              @click="openCookieSettings"
-            >
-              {{ $t('footer.manageCookies') }}
-            </button>
-          </li>
-        </ul>
-      </nav>
-
-      <div class="mt-12 flex flex-wrap items-center justify-between gap-2 sm:gap-6">
-        <NavigationThemeToggle />
+      <!-- bottom row: theme on the left, back to top on the right -->
+      <div class="flex items-center justify-between gap-4 border-t border-border py-5">
+        <div class="flex items-center gap-3">
+          <NavigationThemeToggle />
+          <button
+            type="button"
+            class="lowercase rounded-full flex size-11 cursor-pointer items-center justify-center border border-border text-foreground transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            :aria-label="$t('footer.displayPreferences')"
+            :title="$t('footer.displayPreferences')"
+            @click="preferencesOpen = true"
+          >
+            <UiPreferencesIcon :size="20" />
+          </button>
+        </div>
         <button
           type="button"
-          class="hidden min-h-11 items-center py-2 font-sans text-sm underline md:inline-flex underline-offset-4 decoration-2 transition-colors hover:text-[#0f5f52] focus-visible:rounded-sm focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-foreground"
+          class="lowercase rounded-full hidden min-h-11 items-center font-sans text-sm text-muted-foreground underline-offset-4 decoration-2 transition-colors hover:text-accent-text hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:inline-flex"
           @click="scrollToTop"
         >
           {{ $t('footer.backToTop') }}

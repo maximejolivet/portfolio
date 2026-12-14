@@ -15,6 +15,18 @@ useSeoMeta({
 const { data, pending, error } = await useFetch<{ entries: ChangelogEntry[] }>('/api/changelog')
 const entries = computed(() => data.value?.entries ?? [])
 
+// Build and deploy info, shown above the list. Hidden when unavailable: it is secondary to the entries.
+interface StatusResponse {
+  version: string | null
+  buildDate: string | null
+  commit: { sha: string, shortSha: string, url: string } | null
+}
+const { data: status } = await useFetch<StatusResponse>('/api/status.json')
+const statusDate = (value: string | null | undefined) =>
+  value
+    ? new Date(value).toLocaleDateString(resolveDateLocale(locale.value), { year: 'numeric', month: 'long', day: 'numeric' })
+    : null
+
 const BADGE_VARIANTS: Record<ChangelogType, 'default' | 'destructive' | 'secondary'> = {
   feat: 'default',
   fix: 'destructive',
@@ -40,6 +52,32 @@ const formattedDate = (value: string) =>
 
     <LayoutPageSection bare>
       <UiContainer class="max-w-[880px]">
+        <dl
+          v-if="status"
+          class="grid gap-x-8 gap-y-3 border-b border-border py-6 font-mono text-sm sm:grid-cols-3"
+        >
+          <div>
+            <dt class="text-subtle">{{ $t('changelogPage.version') }}</dt>
+            <dd class="text-foreground">v{{ status.version ?? '—' }}</dd>
+          </div>
+          <div>
+            <dt class="text-subtle">{{ $t('changelogPage.commit') }}</dt>
+            <dd>
+              <a
+                v-if="status.commit"
+                :href="status.commit.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-accent-text hover:underline"
+              >{{ status.commit.shortSha }}<span class="sr-only">{{ $t('a11y.newWindow') }}</span></a>
+              <span v-else class="text-foreground">—</span>
+            </dd>
+          </div>
+          <div>
+            <dt class="text-subtle">{{ $t('changelogPage.buildDate') }}</dt>
+            <dd class="text-foreground">{{ statusDate(status.buildDate) ?? '—' }}</dd>
+          </div>
+        </dl>
         <div v-if="pending" class="flex flex-col pb-20">
           <div v-for="i in 5" :key="i" class="flex flex-col gap-2.5 border-b border-border py-6">
             <UiSkeleton class="h-3 w-24" />

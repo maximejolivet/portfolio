@@ -80,7 +80,7 @@ ref="pdfViewer"
 
     <button
 type="button"
-      class="fixed bottom-62 right-6 z-50 hidden items-center gap-1.5 rounded-full border border-border bg-background/90 min-h-11 px-3.5 py-2 font-mono text-xs font-semibold text-muted-foreground shadow-md backdrop-blur-sm transition-colors hover:text-accent-text sm:flex"
+      class="lowercase fixed bottom-62 right-6 z-50 hidden items-center gap-1.5 rounded-full border border-border bg-background/90 min-h-11 px-3.5 py-2 font-mono text-xs font-semibold text-muted-foreground shadow-md backdrop-blur-sm transition-colors hover:text-accent-text sm:flex"
       @click="summaryOpen = true"
 >
       <UiAppIcon icon="lucide:zap" class="size-3.5" />
@@ -92,7 +92,7 @@ v-if="summaryOpen"
       class="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 px-4 backdrop-blur-sm"
       @click.self="summaryOpen = false"
 >
-      <div class="flex w-full max-w-sm flex-col gap-4 rounded-2xl border border-border bg-background p-6 shadow-2xl">
+      <div class="flex w-full max-w-sm flex-col gap-4 rounded-none border border-border bg-background p-6 shadow-2xl">
         <div class="flex items-start justify-between gap-3">
           <div>
             <h2 class="font-sans text-lg font-bold text-foreground">
@@ -104,7 +104,7 @@ v-if="summaryOpen"
           </div>
           <button
 type="button" :aria-label="t('cv.quickView.close')"
-            class="flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-accent-text"
+            class="lowercase flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-accent-text"
             @click="summaryOpen = false"
 >
             <UiAppIcon icon="lucide:x" class="size-4" />
@@ -125,7 +125,7 @@ type="button" :aria-label="t('cv.quickView.close')"
         <div class="flex flex-col items-center gap-2 border-t border-border pt-4">
           <img
 v-if="qrDataUrl" :src="qrDataUrl" :alt="t('cv.quickView.qrAlt')" width="140" height="140"
-            class="rounded-lg"
+            class="rounded-none"
 >
           <p class="text-center font-mono text-[0.6875rem] text-subtle">
             {{ t('cv.quickView.qrCaption') }}
@@ -142,7 +142,7 @@ v-if="qrDataUrl" :src="qrDataUrl" :alt="t('cv.quickView.qrAlt')" width="140" hei
 
     <a
       :href="BOOKING_URL" target="_blank" rel="noopener noreferrer"
-      class="fixed bottom-18 right-0 z-50 flex size-11 items-center justify-center gap-2 rounded-l-full border-y border-l-0 border-r border-primary bg-primary font-sans text-sm font-semibold text-primary-foreground shadow-lg transition-transform duration-300 hover:scale-105 hover:border-accent hover:bg-accent md:bottom-44 md:right-6 md:size-auto md:rounded-full md:border md:px-5 md:py-3.5"
+      class="fixed bottom-18 right-0 z-50 flex size-11 items-center justify-center gap-2 rounded-none border-y border-l-0 border-r border-primary bg-primary font-sans text-sm font-semibold text-primary-foreground shadow-lg transition-transform duration-300 hover:scale-105 hover:border-accent hover:bg-accent md:bottom-44 md:right-6 md:size-auto md:rounded-none md:border md:px-5 md:py-3.5"
       :aria-label="`${$t('home.contact.bookCall')} ${$t('a11y.newWindow')}`"
     >
       <UiAppIcon icon="lucide:calendar" class="pointer-events-none size-4" />

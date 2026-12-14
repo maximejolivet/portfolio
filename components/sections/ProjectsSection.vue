@@ -76,7 +76,7 @@ function titleImageSrc(id: string) {
           :aria-label="project.category === 'personal' ? `${project.title} (${project.year}) - ${$t('projectsPage.viewProject')}` : undefined"
           class="group flex flex-col gap-3.5"
         >
-          <div class="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border">
+          <div class="relative aspect-[4/3] overflow-hidden rounded-none border border-border bg-card">
             <NuxtImg
               v-if="project.image"
               :src="project.image"
@@ -101,7 +101,7 @@ function titleImageSrc(id: string) {
               class="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-300 group-hover:bg-black/35"
             >
               <span
-                class="flex size-12 scale-75 items-center justify-center rounded-full bg-background/90 opacity-0 transition-all duration-300 group-hover:scale-100 group-hover:opacity-100"
+                class="flex size-12 scale-75 items-center justify-center rounded-none bg-background/90 opacity-0 transition-all duration-300 group-hover:scale-100 group-hover:opacity-100"
               >
                 <UiAppIcon icon="lucide:eye" class="size-5 text-foreground" />
               </span>
@@ -114,7 +114,7 @@ function titleImageSrc(id: string) {
                 :alt="project.category === 'personal' ? project.title : ''"
                 :aria-hidden="project.category === 'personal' ? undefined : 'true'"
                 height="28"
-                class="h-7 min-w-0 max-w-full"
+                class="project-title-img h-7 min-w-0 max-w-full"
               >
               <span class="shrink-0 font-mono text-[0.7812rem] text-subtle">{{ project.year }}</span>
             </div>

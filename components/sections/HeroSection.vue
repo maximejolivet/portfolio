@@ -160,7 +160,7 @@ const jsonLines = computed<JsonLine[]>(() => {
 </script>
 
 <template>
-  <section id="ide" class="overflow-x-clip">
+  <section id="ide" class="overflow-x-clip bg-background">
     <div class="grid md:min-h-[620px] md:grid-cols-[2fr_3fr]">
       <div class="flex flex-col justify-center gap-6 px-4 py-16 md:px-6 lg:px-18">
         <h1
@@ -171,7 +171,7 @@ const jsonLines = computed<JsonLine[]>(() => {
         <button
           v-if="chatIntroReady"
           type="button"
-          class="inline-flex min-h-11 w-fit items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-3 py-1.5 font-sans text-xs font-semibold text-accent-text transition-colors hover:bg-accent/20 min-h-10 cursor-pointer"
+          class="inline-flex min-h-11 w-fit items-center gap-1.5 rounded-none border border-accent/30 tag-surface px-3 py-1.5 font-sans text-xs font-semibold text-accent-text transition-colors hover:bg-accent/20 min-h-10 cursor-pointer"
           @click="openChat"
         >
           <UiAppIcon icon="lucide:sparkles" class="size-3.5" />
@@ -183,7 +183,7 @@ const jsonLines = computed<JsonLine[]>(() => {
           {{ $t('hero.bio') }}
         </p>
         <div class="mt-1.5 flex flex-wrap items-center gap-5">
-          <UiButton :to="localePath('projects')" rel="nofollow" icon="lucide:arrow-right">
+          <UiButton :to="localePath('projects')" rel="nofollow" variant="cta" size="cta">
             {{ $t('hero.ctaSecondary') }}
           </UiButton>
           <a
@@ -215,7 +215,7 @@ const jsonLines = computed<JsonLine[]>(() => {
       </div>
       <button
         type="button"
-        class="absolute right-4 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-panel-foreground/20 bg-panel-2 text-panel-foreground transition-colors hover:text-accent-on-panel"
+        class="lowercase absolute right-4 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-panel-foreground/20 bg-panel-2 text-panel-foreground transition-colors hover:text-accent-on-panel"
         :aria-label="marqueePlaying ? $t('a11y.pauseMarquee') : $t('a11y.playMarquee')"
         :aria-pressed="!marqueePlaying"
         @click="toggleMarquee"

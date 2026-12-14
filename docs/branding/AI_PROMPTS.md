@@ -20,9 +20,9 @@
 ## Bloc de marque / Brand block
 
 ```
-Brand color palette: warm cream background #F3F4F0 (or deep navy
-#152833 for dark mode), deep ink #1D3540 text, gold #EFC78A primary
-accent, seafoam mint #7FD9C4 secondary accent, terracotta #C65B4F
+Brand color palette: warm cream background #F6F5F0 (or deep forest green
+#14302A for dark mode), deep ink #172320 text, ochre #E5B544 primary
+accent, denim blue #466581 secondary accent, terracotta #BB7055
 alert only. Typography feel: geometric sans-serif (Space Grotesk-like)
 for headings, monospace (JetBrains Mono-like) for data/labels. Flat
 design, no gradients, no drop shadows, generous rounded corners
@@ -60,7 +60,7 @@ joins, vector, flat
 
 ```
 Flat vector illustration, empty-state / 404 concept, single-color
-line art matching a warm cream and deep-navy palette, thin 2px
+line art matching a warm cream and deep-forest green palette, thin 2px
 strokes, rounded caps, minimal geometric character or object, no
 gradients, no textures, clean editorial tech-illustration style,
 24-32px icon grid consistency
@@ -71,11 +71,11 @@ gradients, no textures, clean editorial tech-illustration style,
 ### Homepage (desktop hero)
 
 ```
-Website homepage hero section mockup, warm cream background #F3F4F0,
-deep ink #1D3540 large bold geometric-sans headline on the left,
-gold #EFC78A rounded-full pill call-to-action button, seafoam mint
-#7FD9C4 accent underline, monospace small caption label above
-headline, circular portrait photo on warm gold background on the
+Website homepage hero section mockup, warm cream background #F6F5F0,
+deep ink #172320 large bold geometric-sans headline on the left,
+ochre #E5B544 rounded-full pill call-to-action button, denim blue
+#466581 accent underline, monospace small caption label above
+headline, circular portrait photo on warm ochre background on the
 right, generous whitespace, flat design, no shadows, thin borders,
 16px+ rounded corners on all cards, professional developer portfolio
 website, clean modern layout, high fidelity UI mockup
@@ -84,12 +84,12 @@ website, clean modern layout, high fidelity UI mockup
 ### Dashboard
 
 ```
-SaaS dashboard UI mockup, dark navy #152833 sidebar with cream text,
+SaaS dashboard UI mockup, dark forest green #14302A sidebar with cream text,
 main content area cream background, data cards with 16px rounded
-corners and 1px thin borders (no drop shadow), gold #EFC78A accent
-for primary metrics, seafoam mint #7FD9C4 for positive trend
+corners and 1px thin borders (no drop shadow), ochre #E5B544 accent
+for primary metrics, denim blue #466581 for positive trend
 indicators, monospace font for numeric data and labels, geometric
-sans-serif for headings, minimal line chart in mint, flat design,
+sans-serif for headings, minimal line chart in denim, flat design,
 professional developer-tool aesthetic, high fidelity
 ```
 
@@ -98,7 +98,7 @@ professional developer-tool aesthetic, high fidelity
 ```
 Mobile app UI screens mockup, iOS-style status bar, warm cream
 background, bottom rounded-full pill navigation bar in deep ink with
-gold active-state indicator, cards with generous 20px rounded
+ochre active-state indicator, cards with generous 20px rounded
 corners and thin borders, monospace badges for tags, geometric
 sans-serif headings, flat minimal design, no gradients no shadows,
 professional developer/productivity app aesthetic, two screens shown
@@ -111,11 +111,11 @@ side by side, high fidelity UI mockup
 
 ```
 Minimalist business card design, front side: cream background
-#F3F4F0, small circular organic monogram logo (letter M as code
-chevrons) in gold, name "Maxime Jolivet" in bold geometric sans-serif
+#F6F5F0, small circular organic monogram logo (letter M as code
+chevrons) in ochre, name "Maxime Jolivet" in bold geometric sans-serif
 deep ink text, role "Développeur Web Full-Stack Senior" in small
-monospace caption below; back side: deep navy #152833 background,
-same monogram logo in cream, contact details in monospace mint text,
+monospace caption below; back side: deep forest green #14302A background,
+same monogram logo in cream, contact details in monospace denim text,
 flat design, no gradients, elegant thick matte cardstock texture,
 print mockup, professional
 ```
@@ -124,7 +124,7 @@ print mockup, professional
 
 ```
 A5 flyer design, warm cream background, bold geometric sans-serif
-headline in deep ink, gold rounded-full accent shapes as decorative
+headline in deep ink, ochre rounded-full accent shapes as decorative
 elements (sparse, not cluttered), monospace small print details
 section, circular organic logo monogram in a corner, generous
 whitespace margins, flat print design, professional tech-personal-
@@ -134,10 +134,10 @@ brand event flyer, clean editorial layout, print-ready mockup
 ### Affiches / Posters
 
 ```
-Large format poster design, deep navy #152833 background, oversized
+Large format poster design, deep forest green #14302A background, oversized
 bold geometric sans-serif typography in cream taking up most of the
-composition, single gold circular organic monogram logo mark small
-in a corner, minimal mint accent line, flat design, no gradients,
+composition, single ochre circular organic monogram logo mark small
+in a corner, minimal denim accent line, flat design, no gradients,
 confident minimal typographic poster, professional developer/tech
 event poster aesthetic, print-ready
 ```
@@ -148,8 +148,8 @@ event poster aesthetic, print-ready
 
 ```
 Social media post template, square 1:1 format, warm cream background
-#F3F4F0, bold geometric sans-serif headline in deep ink #1D3540,
-small monospace caption label, gold #EFC78A rounded pill badge
+#F6F5F0, bold geometric sans-serif headline in deep ink #172320,
+small monospace caption label, ochre #E5B544 rounded pill badge
 accent, circular organic monogram logo watermark bottom corner, flat
 design, generous padding, professional developer personal-brand
 social content, clean minimal editorial style, Instagram/LinkedIn
@@ -157,9 +157,9 @@ carousel-ready
 ```
 
 ```
-LinkedIn banner design, 1584x396px format, deep navy #152833
+LinkedIn banner design, 1584x396px format, deep forest green #14302A
 background, cream bold geometric sans-serif tagline text left-
-aligned, seafoam mint thin accent line, circular organic gold
+aligned, denim blue thin accent line, circular organic ochre
 monogram logo right side, flat minimal professional design, no
 clutter, senior developer personal brand banner
 ```
@@ -170,7 +170,7 @@ clutter, senior developer personal brand banner
 Realistic laptop and smartphone mockup on a warm cream flat surface,
 soft natural diffused lighting from the left, minimal styling props
 (a matte ceramic mug, a brass pen), screen displaying a clean flat
-cream-and-navy UI design with gold accent buttons, top-down or
+cream-and-forest-green UI design with forest green buttons with ochre accents, top-down or
 45-degree angle, editorial product photography style, shallow depth
 of field, professional presentation mockup
 ```
@@ -179,8 +179,8 @@ of field, professional presentation mockup
 
 ```
 Minimalist matte cream product box packaging design, hot-stamped
-gold foil circular organic monogram logo centered, small monospace
-serial-number-style label in a corner, deep navy accent trim on the
+ochre foil circular organic monogram logo centered, small monospace
+serial-number-style label in a corner, deep forest green accent trim on the
 box edge, no gloss, premium craftsman-tool aesthetic, studio product
 photography, soft diffused lighting, flat design, professional
 ```
@@ -188,8 +188,8 @@ photography, soft diffused lighting, flat design, professional
 ### Goodies
 
 ```
-Branded merchandise mockup: matte ceramic mug in seafoam mint with a
-small gold circular organic monogram logo, and a cream tote bag with
+Branded merchandise mockup: matte ceramic mug in denim blue with a
+small ochre circular organic monogram logo, and a cream tote bag with
 the same logo printed in deep ink, flat lay product photography,
 soft natural light, warm minimal styling, no clutter, professional
 brand merchandise presentation
@@ -202,8 +202,8 @@ brand merchandise presentation
 _(Bibliothèque complète : [MOODBOARD.md](./MOODBOARD.md))_
 
 ```
-Warm minimalist brand moodboard collage, cream and deep navy color
-blocks, gold and seafoam mint accent swatches, matte brass and
+Warm minimalist brand moodboard collage, cream and deep forest green color
+blocks, ochre and denim blue accent swatches, matte brass and
 ceramic material textures, geometric sans-serif and monospace
 typography samples, flat vector organic circle shapes, editorial
 studio photography lighting, no neon, no glossy plastic, clean
@@ -215,8 +215,8 @@ professional brand identity board layout
 _(Bibliothèque complète : [PHOTOGRAPHY.md](./PHOTOGRAPHY.md))_
 
 ```
-Professional studio headshot photography, solid warm gold background
-#EFC78A, soft frontal diffused studio lighting, no harsh shadows,
+Professional studio headshot photography, solid warm ochre background
+#E5B544, soft frontal diffused studio lighting, no harsh shadows,
 subject centered chest-up crop, natural genuine smile, approachable
 professional look, minimal color grading, high resolution, shallow
 depth of field on background only

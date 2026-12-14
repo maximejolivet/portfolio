@@ -15,7 +15,6 @@ export const CLIENT_SECTORS: ClientSector[] = [
       'Airelec',
       'Groupe SAMSE',
       'Akena',
-      'Oïka Solaire',
       'Andrety',
       'Wibaie',
       'Fenetrea',
@@ -35,7 +34,7 @@ export const CLIENT_SECTORS: ClientSector[] = [
     id: 'industry',
     labelKey: 'clientsSection.sectors.industry',
     icon: 'lucide:factory',
-    clients: ['Fraikin', 'Otokar', 'ThyssenKrupp', 'NGE', 'CF Group / Fija', 'Capremib', 'CFAO'],
+    clients: ['Manitou', 'Fraikin', 'Otokar', 'ThyssenKrupp', 'NGE', 'CF Group / Fija', 'Capremib', 'CFAO'],
   },
   {
     id: 'agriculture',
@@ -59,6 +58,6 @@ export const CLIENT_SECTORS: ClientSector[] = [
     id: 'finance',
     labelKey: 'clientsSection.sectors.finance',
     icon: 'lucide:landmark',
-    clients: ['Mutualia', 'Malakoff Humanis', 'Groupe VYV / Mona'],
+    clients: ['Mutualia', 'Groupe VYV / Ressources Mutuelles Assistance', 'Malakoff Humanis'],
   },
 ]

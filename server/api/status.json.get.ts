@@ -1,5 +1,5 @@
 // Machine-readable build/deploy info for external monitoring/tooling, and the
-// data behind the human-facing /status page.
+// data behind the build block shown on the Nouveautés page (/nouveautes) and used by external monitoring.
 import { GITHUB_REPO_URL } from '~/constants/pageSource'
 
 export default defineEventHandler((event) => {

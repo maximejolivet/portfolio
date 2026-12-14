@@ -19,114 +19,119 @@ const textScaleOptions = TEXT_SCALES
 const motionOptions = MOTION_PREFERENCES
 const contrastOptions = CONTRAST_PREFERENCES
 
-function pressed(current: string, value: string) {
-  return current === value
-}
-
-const groupClass = 'flex flex-wrap gap-2'
+// Each setting is a radio group: the browser handles arrow keys and the single selection.
+const fieldsetClass = 'flex flex-col gap-3 border-t border-panel-foreground/10 pt-5'
+const legendClass = 'text-sm font-semibold text-panel-foreground'
+const optionsClass = 'flex flex-wrap gap-2'
 const optionClass
-  = 'min-h-11 rounded-full border px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'
-
-function optionState(isPressed: boolean) {
-  return isPressed
-    ? 'border-accent bg-accent text-accent-foreground'
-    : 'border-border text-foreground hover:text-accent-text'
-}
+  = 'lowercase flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-full border border-panel-foreground/50 px-4 text-sm font-semibold text-panel-foreground transition-colors peer-not-checked:hover:border-accent-on-panel peer-not-checked:hover:text-accent-on-panel whitespace-nowrap peer-checked:border-accent-on-panel peer-checked:bg-accent-on-panel peer-checked:text-panel peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-on-panel'
 </script>
 
 <template>
   <dialog
     ref="dialogRef"
     aria-labelledby="preferences-title"
-    class="m-auto w-[min(92vw,30rem)] rounded-2xl border border-border bg-card p-0 font-sans text-foreground shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm"
+    class="m-auto w-[min(92vw,32rem)] border border-panel-foreground/15 bg-panel p-0 font-sans text-panel-foreground shadow-2xl backdrop:bg-black/60"
     @close="close"
   >
+    <!-- Window bar, like the hero editor: the file tab is the panel's identity, not content. -->
+    <div class="flex items-center gap-2 border-b border-panel-foreground/10 bg-panel-2 py-1.5 pl-4 pr-1.5">
+      <span aria-hidden="true" class="size-2.5 rounded-full bg-red-400/70" />
+      <span aria-hidden="true" class="size-2.5 rounded-full bg-yellow-400/70" />
+      <span aria-hidden="true" class="size-2.5 rounded-full bg-green-400/70" />
+      <span aria-hidden="true" class="ml-2 font-mono text-xs text-panel-foreground/70">settings.json</span>
+      <button
+        type="button"
+        :aria-label="t('preferences.close')"
+        class="ml-auto flex size-11 shrink-0 items-center justify-center text-panel-foreground/70 transition-colors hover:text-accent-on-panel focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-on-panel"
+        @click="close"
+      >
+        <UiAppIcon icon="lucide:x" class="size-5" />
+      </button>
+    </div>
+
     <div class="flex flex-col gap-6 p-6">
-      <div class="flex items-start justify-between gap-4">
-        <div class="flex flex-col gap-1">
-          <h2 id="preferences-title" class="text-xl font-bold tracking-tight">
-            {{ t('preferences.title') }}
-          </h2>
-          <p class="text-sm text-muted-foreground">
-            {{ t('preferences.description') }}
-          </p>
-        </div>
-        <button
-          type="button"
-          :aria-label="t('preferences.close')"
-          class="flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          @click="close"
-        >
-          <UiAppIcon icon="lucide:x" class="size-5" />
-        </button>
+      <div class="flex flex-col gap-1">
+        <h2 id="preferences-title" class="text-xl font-bold tracking-tight">
+          {{ t('preferences.title') }}
+        </h2>
+        <p class="text-sm text-panel-foreground/80">
+          {{ t('preferences.description') }}
+        </p>
       </div>
 
-      <fieldset class="flex flex-col gap-2">
-        <legend class="mb-2 text-sm font-semibold">
+      <fieldset :class="fieldsetClass">
+        <legend :class="legendClass">
           {{ t('preferences.textScale.label') }}
         </legend>
-        <div :class="groupClass">
-          <button
-            v-for="option in textScaleOptions"
-            :key="option"
-            type="button"
-            :class="[optionClass, optionState(pressed(preferences.textScale, option))]"
-            :aria-pressed="pressed(preferences.textScale, option)"
-            @click="set('textScale', option)"
-          >
-            {{ t(`preferences.textScale.options.${option}`) }}
-          </button>
+        <div :class="optionsClass">
+          <label v-for="option in textScaleOptions" :key="option" class="contents">
+            <input
+              type="radio"
+              name="textScale"
+              class="peer sr-only"
+              :value="option"
+              :checked="preferences.textScale === option"
+              @change="set('textScale', option)"
+            >
+            <span :class="optionClass">{{ t(`preferences.textScale.options.${option}`) }}</span>
+          </label>
         </div>
       </fieldset>
 
-      <fieldset class="flex flex-col gap-2">
-        <legend class="mb-2 text-sm font-semibold">
+      <fieldset :class="fieldsetClass">
+        <legend :class="legendClass">
           {{ t('preferences.motion.label') }}
         </legend>
-        <div :class="groupClass">
-          <button
-            v-for="option in motionOptions"
-            :key="option"
-            type="button"
-            :class="[optionClass, optionState(pressed(preferences.motion, option))]"
-            :aria-pressed="pressed(preferences.motion, option)"
-            @click="set('motion', option)"
-          >
-            {{ t(`preferences.motion.options.${option}`) }}
-          </button>
+        <div :class="optionsClass">
+          <label v-for="option in motionOptions" :key="option" class="contents">
+            <input
+              type="radio"
+              name="motion"
+              class="peer sr-only"
+              :value="option"
+              :checked="preferences.motion === option"
+              @change="set('motion', option)"
+            >
+            <span :class="optionClass">{{ t(`preferences.motion.options.${option}`) }}</span>
+          </label>
         </div>
       </fieldset>
 
-      <fieldset class="flex flex-col gap-2">
-        <legend class="mb-2 text-sm font-semibold">
+      <fieldset :class="fieldsetClass">
+        <legend :class="legendClass">
           {{ t('preferences.contrast.label') }}
         </legend>
-        <div :class="groupClass">
-          <button
-            v-for="option in contrastOptions"
-            :key="option"
-            type="button"
-            :class="[optionClass, optionState(pressed(preferences.contrast, option))]"
-            :aria-pressed="pressed(preferences.contrast, option)"
-            @click="set('contrast', option)"
-          >
-            {{ t(`preferences.contrast.options.${option}`) }}
-          </button>
+        <div :class="optionsClass">
+          <label v-for="option in contrastOptions" :key="option" class="contents">
+            <input
+              type="radio"
+              name="contrast"
+              class="peer sr-only"
+              :value="option"
+              :checked="preferences.contrast === option"
+              @change="set('contrast', option)"
+            >
+            <span :class="optionClass">{{ t(`preferences.contrast.options.${option}`) }}</span>
+          </label>
         </div>
       </fieldset>
 
-      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
-        <p class="text-xs text-muted-foreground">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-panel-foreground/10 pt-5">
+        <p class="text-xs text-panel-foreground/80">
           {{ t('preferences.storageNote') }}
         </p>
         <button
           type="button"
-          class="min-h-11 px-2 text-sm font-semibold underline underline-offset-4 decoration-2 hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          class="lowercase min-h-11 px-2 text-sm font-semibold text-accent-on-panel underline underline-offset-4 decoration-2 transition-colors hover:text-panel-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-on-panel"
           @click="reset"
         >
           {{ t('preferences.reset') }}
         </button>
       </div>
     </div>
+    <!-- The page cursor sits outside the dialog's top layer, so it would be hidden behind the modal.
+         A copy inside the dialog keeps it visible; app.vue unmounts its own copy while this is open. -->
+    <LayoutCustomCursor />
   </dialog>
 </template>

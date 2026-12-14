@@ -258,14 +258,14 @@ onUnmounted(() => {
         }"
       >
         <span
-          class="absolute -top-5 left-0 whitespace-nowrap rounded bg-panel px-1.5 py-0.5 text-[0.625rem] font-bold text-panel-foreground"
+          class="absolute -top-5 left-0 whitespace-nowrap rounded-none bg-panel px-1.5 py-0.5 text-[0.625rem] font-bold text-panel-foreground"
         >{{ box.issue.id }}</span>
       </div>
     </div>
 
     <aside
       aria-labelledby="site-inspector-title"
-      class="fixed right-4 top-4 z-[100] flex max-h-[70vh] w-[min(22rem,calc(100vw-2rem))] flex-col gap-4 overflow-y-auto rounded-xl border border-panel-foreground/10 bg-panel-2 p-4 text-sm text-panel-foreground shadow-2xl"
+      class="fixed right-4 top-4 z-[100] flex max-h-[70vh] w-[min(22rem,calc(100vw-2rem))] flex-col gap-4 overflow-y-auto rounded-none border border-panel-foreground/10 bg-panel-2 p-4 text-sm text-panel-foreground shadow-2xl"
     >
       <div class="flex items-center justify-between gap-3">
         <h2
@@ -279,7 +279,7 @@ onUnmounted(() => {
         <button
           type="button"
           :aria-label="t('inspector.close')"
-          class="flex size-11 -my-2 -mr-2 shrink-0 items-center justify-center rounded-full text-panel-foreground/60 transition-colors hover:text-mint"
+          class="lowercase flex size-11 -my-2 -mr-2 shrink-0 items-center justify-center rounded-full text-panel-foreground/60 transition-colors hover:text-mint"
           @click="emit('close')"
         >
           <UiAppIcon icon="lucide:x" class="size-4" />
@@ -300,7 +300,7 @@ onUnmounted(() => {
         </p>
         <button
           type="button"
-          class="min-h-11 rounded-full border border-panel-foreground/20 px-3 text-xs transition-colors hover:text-mint"
+          class="lowercase min-h-11 rounded-full border border-panel-foreground/20 px-3 text-xs transition-colors hover:text-mint"
           @click="scan"
         >
           {{ t('inspector.rescan') }}
@@ -311,13 +311,13 @@ onUnmounted(() => {
         <li v-for="issue in issues" :key="issue.id">
           <button
             type="button"
-            class="flex min-h-11 w-full items-start gap-2 rounded-lg px-2 py-1.5 text-left text-xs transition-colors hover:bg-panel-foreground/5"
+            class="lowercase flex min-h-11 w-full items-start gap-2 rounded-full px-2 py-1.5 text-left text-xs transition-colors hover:bg-panel-foreground/5"
             :class="activeId === issue.id && 'bg-panel-foreground/10'"
             :aria-label="`${issue.id}. ${t(`inspector.categories.${issue.category}`)} : ${t(`inspector.severity.${issue.severity}`)}. ${t('inspector.scrollTo')}`"
             @click="reveal(issue)"
           >
             <span
-              class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full text-[0.625rem] font-bold text-panel-foreground"
+              class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-none text-[0.625rem] font-bold text-panel-foreground"
               :class="issue.severity === 'fail' ? 'bg-red-500' : 'bg-yellow-500 text-panel-2'"
               aria-hidden="true"
             >{{ issue.id }}</span>

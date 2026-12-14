@@ -1,6 +1,6 @@
 # Photographie / Photography
 
-**🇫🇷 Deux types de photo seulement : le portrait studio sur fond gold, et des captures réelles non retouchées.** · **🇬🇧 Only two photo types: the studio portrait on gold, and real, unretouched screenshots.**
+**🇫🇷 Deux types de photo seulement : le portrait studio sur fond ocre, et des captures réelles non retouchées.** · **🇬🇧 Only two photo types: the studio portrait on ochre, and real, unretouched screenshots.**
 
 > Références réelles / real references: [`public/maximejolivet.jpg`](../../public/maximejolivet.jpg) (portrait), [`public/open-graph-maximejolivet.jpg`](../../public/open-graph-maximejolivet.jpg), [`public/projects/vygon.jpg`](../../public/projects/vygon.jpg) (capture). Fonds / backgrounds: [COLOR_PALETTE.md](./COLOR_PALETTE.md). Placeholders (`ImagePlaceholder.vue`): [ICONOGRAPHY.md](./ICONOGRAPHY.md).
 
@@ -13,7 +13,7 @@
 1. **Portrait** : une seule photo de personne (`maximejolivet.jpg`), la même partout (about, CV, open graph).
 2. **Captures** : screenshots réels d'interfaces livrées (`public/projects/`), sans mise en scène ni retouche.
 3. **Pas de stock**, pas de lifestyle, pas d'illustration décorative — "preuves concrètes", pas "ambiance de marque".
-4. **Pas de filtre couleur** (pas de duotone gold/mint). Seul le fond du portrait utilise le gold, comme choix de studio, pas en post-traitement.
+4. **Pas de filtre couleur** (pas de duotone ocre/bleu denim). Seul le fond du portrait utilise l'ocre, comme choix de studio, pas en post-traitement.
 5. **Pas encore de capture ?** Le motif `--stripe` d'`ImagePlaceholder.vue` ("[ capture - bientôt ]") affiche honnêtement l'absence — jamais de fausse texture photo.
 
 ### Portrait de référence (analysé depuis l'asset réel)
@@ -22,7 +22,7 @@
 
 | Critère     | Traitement observé                                                                                                               |
 | ----------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| **Fond**    | Uni, **gold de marque** (`#EFC78A`/`--gold`) comme fond de studio, pas un gris neutre. Le portrait _porte_ la couleur de marque. |
+| **Fond**    | Uni, **ocre de marque** (`#E5B544`/`--accent`) comme fond de studio, pas un gris neutre. Le portrait _porte_ la couleur de marque. |
 | **Cadrage** | Buste serré, tête légèrement au-dessus du centre, format carré/vertical                                                          |
 | **Posture** | Face caméra, épaules légèrement de trois-quarts, regard direct                                                                   |
 | **Tenue**   | Polo noir uni — sobre, pro sans costume-cravate, profil tech/dev plutôt que corporate                                            |
@@ -36,7 +36,7 @@
 | **Contraste**  | Modéré — la peau garde ses nuances, pas de look "flash direct" écrasé |
 | **Retouche**   | Légère, naturelle — pas de lissage excessif ni de correction visible  |
 
-**Ambiance** : chaleureuse mais pro. Le fond gold ancre le portrait dans la palette à chaque usage (avatar, "à propos", CV, open graph) → reconnaissance immédiate même sans logo.
+**Ambiance** : chaleureuse mais pro. Le fond ocre ancre le portrait dans la palette à chaque usage (avatar, "à propos", CV, open graph) → reconnaissance immédiate même sans logo.
 
 ### Captures de projets
 
@@ -49,7 +49,7 @@
 
 ### Sujets
 
-- **Personnes** — seulement Maxime. Pas d'équipe, de bureau, de "stock people" (portfolio individuel, pas une agence). Nouvelle photo de profil → fond uni gold ou mint, buste serré, lumière douce frontale, expression ouverte.
+- **Personnes** — seulement Maxime. Pas d'équipe, de bureau, de "stock people" (portfolio individuel, pas une agence). Nouvelle photo de profil → fond uni ocre ou bleu denim, buste serré, lumière douce frontale, expression ouverte.
 - **Lieux de travail** — absents. Si besoin (photo de setup) : épuré, lumière naturelle, sans désordre.
 - **Nature** — non utilisée, hors sujet.
 
@@ -58,8 +58,8 @@
 **Uniquement pour du contenu dérivé** (visuel LinkedIn, bannière d'article). **Jamais** pour remplacer une vraie capture ou le portrait réel.
 
 ```
-Professional studio headshot photography style, solid warm gold/tan
-background (#EFC78A), soft frontal diffused studio lighting, no harsh
+Professional studio headshot photography style, solid warm ochre/tan
+background (#E5B544), soft frontal diffused studio lighting, no harsh
 shadows, subject centered, chest-up crop, natural genuine smile,
 approachable but professional, minimal color grading, high resolution,
 85mm portrait lens look, shallow depth of field on background only
@@ -68,7 +68,7 @@ approachable but professional, minimal color grading, high resolution,
 ```
 Clean flat-lay or overhead photo of a modern developer workspace:
 laptop showing code editor, notebook, coffee cup, minimal desk
-accessories, warm neutral color palette (cream, gold, deep teal
+accessories, warm neutral color palette (cream, ochre, deep green
 accents), soft natural window light, uncluttered, editorial tech
 blog aesthetic, no visible brand logos
 ```
@@ -90,7 +90,7 @@ photography
 1. **Portrait**: a single photo of a person (`maximejolivet.jpg`), the same everywhere (about, CV, open graph).
 2. **Captures**: real screenshots of shipped interfaces (`public/projects/`), no staging, no retouching.
 3. **No stock**, no lifestyle, no decorative illustration — "concrete proof", not "brand mood".
-4. **No color filter** (no gold/mint duotone). Only the portrait background uses gold, as a studio choice, not post-processing.
+4. **No color filter** (no ochre/denim duotone). Only the portrait background uses ochre, as a studio choice, not post-processing.
 5. **No capture yet?** The `--stripe` pattern in `ImagePlaceholder.vue` ("[ capture - coming soon ]") honestly shows the absence — never a fake photo texture.
 
 ### Reference portrait (analyzed from the real asset)
@@ -99,7 +99,7 @@ photography
 
 | Criterion      | Observed treatment                                                                                                          |
 | -------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| **Background** | Solid **brand gold** (`#EFC78A`/`--gold`) as the studio backdrop, not a neutral gray. The portrait _wears_ the brand color. |
+| **Background** | Solid **brand ochre** (`#E5B544`/`--accent`) as the studio backdrop, not a neutral gray. The portrait _wears_ the brand color. |
 | **Framing**    | Tight chest-up crop, head slightly above center, square/vertical format                                                     |
 | **Posture**    | Facing camera, shoulders slightly three-quarter, direct gaze                                                                |
 | **Attire**     | Plain black polo — understated, professional without suit-and-tie, tech/dev rather than corporate                           |
@@ -113,7 +113,7 @@ photography
 | **Contrast**   | Moderate — skin keeps its tonal range, no crushed "direct flash" look |
 | **Retouching** | Light, natural — no excessive smoothing or visible correction         |
 
-**Mood**: warm but professional. The gold background anchors the portrait in the palette on every use (avatar, "about", CV, open graph) → instant recognition even without a logo.
+**Mood**: warm but professional. The ochre background anchors the portrait in the palette on every use (avatar, "about", CV, open graph) → instant recognition even without a logo.
 
 ### Project captures
 
@@ -126,7 +126,7 @@ photography
 
 ### Subjects
 
-- **People** — only Maxime. No team, office or "stock people" shots (individual portfolio, not an agency). New profile photo → solid gold or mint background, tight chest-up crop, soft frontal light, open expression.
+- **People** — only Maxime. No team, office or "stock people" shots (individual portfolio, not an agency). New profile photo → solid ochre or denim background, tight chest-up crop, soft frontal light, open expression.
 - **Workspaces** — not depicted. If needed (setup photo): clean, natural light, no clutter.
 - **Nature** — not used, out of scope.
 
