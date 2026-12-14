@@ -20,14 +20,9 @@ const LOCALES = [
       :aria-label="`${item.label} — ${item.name}`"
       :aria-current="item.code === locale ? 'true' : undefined"
       class="relative flex min-w-11 items-center justify-center px-3 transition-colors not-first:border-l not-first:border-border focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
-      :class="item.code === locale ? 'font-bold text-foreground' : 'text-muted-foreground hover:text-foreground'"
+      :class="item.code === locale ? 'bg-foreground font-bold text-background' : 'text-muted-foreground hover:text-foreground'"
     >
       {{ item.label }}
-      <span
-        aria-hidden="true"
-        class="absolute inset-x-0 top-0 h-[3px] origin-left bg-foreground transition-transform duration-300 ease-out"
-        :class="item.code === locale ? 'scale-x-100' : 'scale-x-0'"
-      />
     </NuxtLink>
   </div>
 </template>
