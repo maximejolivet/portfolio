@@ -33,6 +33,10 @@ test.describe('axe-core WCAG 2.2 AA', () => {
       test(`${path} has no violation (${theme} theme)`, async ({ page }) => {
         await page.addInitScript((t) => localStorage.setItem('mj_theme', t), theme)
         await page.goto(path)
+        // The theme is applied after hydration and colours then transition: wait for both,
+        // or axe samples mid-transition colours.
+        await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+        await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)))
         expect(await axeViolations(page)).toEqual([])
       })
     }
