@@ -221,7 +221,8 @@ function onGlobalKeydown(e: KeyboardEvent) {
 
 onMounted(() => {
   isMac.value = navigator.platform.toLowerCase().includes('mac')
-  if (window.matchMedia('(min-width: 1460px)').matches) {
+  // From 1300px only, the same breakpoint as the trigger: below it the palette is hidden.
+  if (window.matchMedia('(min-width: 1300px)').matches) {
     window.addEventListener('keydown', onGlobalKeydown)
   }
 })
@@ -235,7 +236,7 @@ onUnmounted(() => {
   <button
     type="button"
     :aria-label="t('commandPalette.toggle')"
-    class="lowercase fixed bottom-5 left-5 z-40 flex min-h-11 items-center gap-1.5 rounded-full border border-border bg-card px-3 py-2 font-mono text-xs text-muted-foreground opacity-40 transition-opacity hover:text-accent-text hover:opacity-100 focus-visible:opacity-100"
+    class="lowercase fixed bottom-5 left-5 z-40 hidden min-h-11 items-center gap-1.5 rounded-full border border-border bg-card px-3 py-2 font-mono text-xs text-muted-foreground opacity-40 transition-opacity hover:text-accent-text hover:opacity-100 focus-visible:opacity-100 min-[1300px]:flex"
     @click="show"
   >
     <UiAppIcon icon="lucide:search" class="size-3.5" />
@@ -243,7 +244,7 @@ onUnmounted(() => {
       <kbd
         v-for="key in shortcutKeys"
         :key="key"
-        class="rounded-none border border-current/25 bg-current/5 px-1 py-px text-[0.65rem] font-semibold leading-tight"
+        class="rounded-full border border-current/25 bg-current/5 px-1 py-px text-[0.65rem] font-semibold leading-tight"
         >{{ key }}</kbd>
     </span>
   </button>

@@ -511,7 +511,7 @@
       },
       "methodology": {
         "title": "Méthodologie",
-        "intro": "L'évaluation s'appuie sur des outils de test automatisés (Lighthouse/axe-core) exécutés sur les pages principales du site, complétés par une relecture manuelle du code. Il ne s'agit pas d'un audit RGAA complet mené selon la méthodologie officielle (échantillon de pages, 106 critères, testeur accrédité) - les outils automatisés ne couvrent qu'une partie des critères RGAA/WCAG, l'essentiel des vérifications manuelles (navigation clavier, lecteurs d'écran) restant à approfondir."
+        "intro": "L'évaluation s'appuie sur des outils de test automatisés (Lighthouse, axe-core, Kastor) exécutés sur les pages principales du site, complétés par une relecture manuelle du code. Il ne s'agit pas d'un audit RGAA complet mené selon la méthodologie officielle (échantillon de pages, 106 critères, testeur accrédité) - les outils automatisés ne couvrent qu'une partie des critères RGAA/WCAG, l'essentiel des vérifications manuelles (navigation clavier, lecteurs d'écran) restant à approfondir."
       },
       "preferences": {
         "title": "Préférences d'affichage",
@@ -520,6 +520,7 @@
       "results": {
         "title": "Résultats des tests automatisés",
         "items": [
+          "Pré-audit Kastor (outil automatisé) du 14/12/2026 à 17:44 GMT, sur la page d'accueil : score 100/100 sur 43 contrôles automatisés (ARIA, contraste, formulaires, titres, langue, images). Un score automatisé ne vaut pas conformité RGAA.",
           "Contraste du texte : conforme sur l'accueil, la page accessibilité, la liste des projets et la fenêtre des préférences, en jour comme en nuit (contrôle de novembre 2026).",
           "Structure HTML, attributs ARIA, langue de la page, viewport : conformes",
           "Accueil : le contraste du texte a été revérifié en novembre 2026, sans écart. Les autres contrôles automatisés restent à refaire.",

@@ -18,7 +18,7 @@ const VARIANT_CLASSES: Record<NonNullable<typeof props.variant>, string> = {
 
 const BASE_CLASSES
   = 'inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap '
-    + 'rounded-none border px-2 py-0.5 text-xs font-medium transition-colors [&>svg]:pointer-events-none '
+    + 'rounded-full border px-2 py-0.5 text-xs font-medium transition-colors [&>svg]:pointer-events-none '
     + '[&>svg]:size-3'
 </script>
 

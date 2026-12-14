@@ -27,7 +27,7 @@ useSeoMeta({
 const SECTIONS = ['intro', 'methodology', 'preferences', 'results', 'nonConformities', 'contact'] as const
 
 const ITEM_COUNTS: Partial<Record<(typeof SECTIONS)[number], number>> = {
-  results: 4,
+  results: 5,
   nonConformities: 2,
 }
 </script>
