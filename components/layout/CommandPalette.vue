@@ -243,7 +243,7 @@ onUnmounted(() => {
       <kbd
         v-for="key in shortcutKeys"
         :key="key"
-        class="rounded-none border border-current/25 bg-current/5 px-1 py-px text-[0.65rem] font-semibold leading-tight"
+        class="rounded-full border border-current/25 bg-current/5 px-1 py-px text-[0.65rem] font-semibold leading-tight"
         >{{ key }}</kbd>
     </span>
   </button>
