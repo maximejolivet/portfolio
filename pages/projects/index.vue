@@ -54,6 +54,29 @@ const years = computed(() =>
   ),
 )
 
+// Same list pattern as the technology filter: an "all" row, then one row per year with its count.
+const yearMenu = ref<HTMLDetailsElement | null>(null)
+const yearOptions = computed(() => [
+  { value: 'all', label: t('projectsPage.filterAllYears'), count: projects.value.length },
+  ...years.value.map((year) => ({
+    value: year,
+    label: year,
+    count: projects.value.filter((p) => p.year === year).length,
+  })),
+])
+
+function pickYear(value: string) {
+  yearFilter.value = value
+  closeYearMenu()
+}
+
+// Escape, or a pick, closes the year list and gives focus back to its toggle.
+function closeYearMenu() {
+  if (!yearMenu.value?.open) return
+  yearMenu.value.open = false
+  yearMenu.value.querySelector('summary')?.focus()
+}
+
 // Selected technologies, stored in the URL as ?tech=php,drupal (a single ?tech=id still works).
 const selectedTechs = computed<string[]>(() =>
   typeof route.query.tech === 'string' ? route.query.tech.split(',').filter(Boolean) : [],
@@ -281,25 +304,43 @@ const pageItems = computed(() => {
               </div>
             </details>
 
-            <div class="relative inline-flex">
-              <select
-                v-model="yearFilter"
-                :aria-label="$t('projectsPage.filterYear')"
-                :class="[
-                  'h-11 cursor-pointer appearance-none rounded-none border py-0 pl-4 pr-10 font-mono text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground',
+            <details ref="yearMenu" class="group relative" @keydown.esc="closeYearMenu">
+              <summary
+                class="flex h-11 cursor-pointer list-none items-center gap-2 rounded-none border py-0 pl-4 pr-3.5 font-mono text-xs font-semibold transition-colors [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+                :class="
                   yearFilter === 'all'
-                    ? 'border-border bg-transparent text-foreground hover:border-accent hover:text-accent-text'
-                    : 'border-primary bg-primary text-primary-foreground',
-                ]"
+                    ? 'border-border text-foreground hover:border-accent hover:text-accent-text'
+                    : 'border-primary bg-primary text-primary-foreground'
+                "
               >
-                <option value="all" class="text-foreground">{{ $t('projectsPage.filterAllYears') }}</option>
-                <option v-for="year in years" :key="year" :value="year" class="text-foreground">{{ year }}</option>
-              </select>
-              <UiAppIcon
-                icon="lucide:chevron-down"
-                class="pointer-events-none absolute right-3.5 top-1/2 size-3.5 -translate-y-1/2"
-              />
-            </div>
+                {{ yearFilter === 'all' ? $t('projectsPage.filterAllYears') : yearFilter }}
+                <UiAppIcon
+                  icon="lucide:chevron-down"
+                  class="size-4 shrink-0 transition-transform group-open:rotate-180"
+                  aria-hidden="true"
+                />
+              </summary>
+              <div class="absolute left-0 z-20 mt-2 flex max-h-72 w-56 flex-col gap-1 overflow-y-auto rounded-none border border-border bg-background p-3 shadow-lg">
+                <button
+                  v-for="option in yearOptions"
+                  :key="option.value"
+                  type="button"
+                  class="flex min-h-11 w-full items-center gap-3 rounded-none px-2 text-left font-sans text-sm text-foreground transition-colors hover:bg-muted/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+                  :aria-pressed="yearFilter === option.value"
+                  @click="pickYear(option.value)"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="flex size-5 shrink-0 items-center justify-center rounded-none border border-border bg-card text-primary-foreground"
+                    :class="yearFilter === option.value && 'border-primary bg-primary'"
+                  >
+                    <UiAppIcon v-if="yearFilter === option.value" icon="lucide:check" class="size-3.5" />
+                  </span>
+                  <span class="flex-1">{{ option.label }}</span>
+                  <span class="font-mono text-xs text-muted-foreground">{{ option.count }}</span>
+                </button>
+              </div>
+            </details>
           </div>
 
           <div class="flex items-center gap-1.5">
