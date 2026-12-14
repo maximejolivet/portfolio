@@ -65,6 +65,12 @@ function iconStyle(itemId: string) {
   return color ? { color } : undefined
 }
 
+// Icons are referenced from public/tech-sprite.svg (scripts/generate-tech-sprite.mjs) instead of
+// inlined, so the home DOM keeps one <svg> per icon and no path data. Keep the id format in sync.
+function spriteHref(ref: string) {
+  return `/tech-sprite.svg#tech-${ref.replace(':', '-')}`
+}
+
 const caption = computed(() =>
   [t('techSection.titleStart'), t('techSection.titleHighlight'), t('techSection.titleEnd')]
     .join(' ')
@@ -91,11 +97,15 @@ const caption = computed(() =>
         :key="category.id"
         class="group grid gap-x-5 gap-y-2 border-b border-border px-3 py-6 transition-colors hover:bg-stripe/50 sm:grid-cols-[2.5rem_190px_1fr] sm:items-start"
       >
-        <UiAppIcon
-          :icon="CATEGORY_ICONS[category.id]"
+        <svg
           class="size-5 sm:pt-0.5"
           :class="labelColor(index)"
-        />
+          fill="currentColor"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <use :href="spriteHref(CATEGORY_ICONS[category.id])" />
+        </svg>
 
         <div class="flex flex-col gap-1">
           <div class="font-mono text-sm font-bold tracking-[1.5px]" :class="labelColor(index)">
@@ -126,7 +136,15 @@ const caption = computed(() =>
                 : undefined
             "
           >
-            <UiAppIcon :icon="item.icon" class="size-4 shrink-0" :style="iconStyle(item.id)" />
+            <svg
+              class="size-4 shrink-0"
+              fill="currentColor"
+              aria-hidden="true"
+              focusable="false"
+              :style="iconStyle(item.id)"
+            >
+              <use :href="spriteHref(item.icon)" />
+            </svg>
             {{ item.name }}
             <span
               v-if="matchCounts[item.id]"
