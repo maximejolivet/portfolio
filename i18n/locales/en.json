@@ -511,7 +511,7 @@
       },
       "methodology": {
         "title": "Methodology",
-        "intro": "This assessment relies on automated testing tools (Lighthouse/axe-core) run against the site's main pages, complemented by a manual code review. It is not a full RGAA audit conducted under the official methodology (page sample, 106 criteria, accredited tester) - automated tools only cover part of the RGAA/WCAG criteria, and most manual checks (keyboard navigation, screen readers) still need deeper testing."
+        "intro": "This assessment relies on automated testing tools (Lighthouse, axe-core, Kastor) run against the site's main pages, complemented by a manual code review. It is not a full RGAA audit conducted under the official methodology (page sample, 106 criteria, accredited tester) - automated tools only cover part of the RGAA/WCAG criteria, and most manual checks (keyboard navigation, screen readers) still need deeper testing."
       },
       "preferences": {
         "title": "Display preferences",
@@ -520,6 +520,7 @@
       "results": {
         "title": "Automated test results",
         "items": [
+          "Kastor pre-audit (automated tool) on 14/12/2026 at 17:44 GMT, homepage: score 100/100 across 43 automated checks (ARIA, contrast, forms, headings, language, images). An automated score does not equal RGAA conformity.",
           "Text contrast: passes on the homepage, the accessibility page, the projects list and the display preferences panel, in day and night modes (November 2026 check).",
           "HTML structure, ARIA attributes, page language, viewport: pass",
           "Home: text contrast re-checked in November 2026, no gaps found. The other automated checks are still to be re-run.",

@@ -79,7 +79,7 @@ const dotClass = computed(() => (props.project.dot === 'mint' ? 'bg-mint' : 'bg-
       </p>
       <div v-if="project.tags.length" class="flex flex-wrap gap-2">
         <UiBadge v-for="tag in project.tags.slice(0, 4)" :key="tag" class="tag-surface">
-          {{ tag }}
+          {{ tag.charAt(0).toUpperCase() + tag.slice(1) }}
         </UiBadge>
       </div>
       <span
