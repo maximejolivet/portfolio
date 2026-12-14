@@ -221,7 +221,8 @@ function onGlobalKeydown(e: KeyboardEvent) {
 
 onMounted(() => {
   isMac.value = navigator.platform.toLowerCase().includes('mac')
-  if (window.matchMedia('(min-width: 1460px)').matches) {
+  // Below 1300px only: from 1300px the palette is hidden, so its shortcut is off too.
+  if (window.matchMedia('(max-width: 1299px)').matches) {
     window.addEventListener('keydown', onGlobalKeydown)
   }
 })
@@ -235,7 +236,7 @@ onUnmounted(() => {
   <button
     type="button"
     :aria-label="t('commandPalette.toggle')"
-    class="lowercase fixed bottom-5 left-5 z-40 flex min-h-11 items-center gap-1.5 rounded-full border border-border bg-card px-3 py-2 font-mono text-xs text-muted-foreground opacity-40 transition-opacity hover:text-accent-text hover:opacity-100 focus-visible:opacity-100 max-md:size-11 max-md:justify-center max-md:p-0 max-md:opacity-100"
+    class="lowercase fixed bottom-5 left-5 z-40 flex min-h-11 items-center gap-1.5 rounded-full border border-border bg-card px-3 py-2 font-mono text-xs text-muted-foreground opacity-40 transition-opacity hover:text-accent-text hover:opacity-100 focus-visible:opacity-100 max-md:size-11 max-md:justify-center max-md:p-0 max-md:opacity-100 min-[1300px]:hidden"
     @click="show"
   >
     <UiAppIcon icon="lucide:search" class="size-3.5" />
