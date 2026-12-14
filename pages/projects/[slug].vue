@@ -206,7 +206,7 @@ useSeoMeta({
 
           <div v-if="project.tags.length" class="flex flex-wrap gap-2 pb-16">
             <UiBadge v-for="tag in project.tags" :key="tag" class="tag-surface">
-              {{ tag }}
+              {{ tag.charAt(0).toUpperCase() + tag.slice(1) }}
             </UiBadge>
           </div>
 
