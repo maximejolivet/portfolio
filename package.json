@@ -2,7 +2,7 @@
   "name": "portfolio",
   "private": true,
   "type": "module",
-  "version": "1.2.67",
+  "version": "1.2.68",
   "repository": "git@github.com:maximejolivet/portfolio.git",
   "author": "Maxime JOLIVET <maximejolivet.pro@gmail.com>",
   "license": "MIT",
@@ -36,7 +36,7 @@
     "jsdom": "26.1.0",
     "@intlify/shared": "11.5.0",
     "@intlify/core-base": "11.5.0",
-    "@intlify/unplugin-vue-i18n": "11.2.8",
+    "@intlify/unplugin-vue-i18n": "11.2.9",
     "readdir-glob": "^4.0.0"
   },
   "devDependencies": {
@@ -46,7 +46,7 @@
     "@iconify-json/lucide": "^1.2.166",
     "@iconify-json/material-icon-theme": "^1.2.78",
     "@iconify-json/ri": "^1.2.10",
-    "@iconify-json/selfhst": "^1.2.35",
+    "@iconify-json/selfhst": "^1.2.39",
     "@iconify-json/skill-icons": "^1.2.4",
     "@nuxt/devtools": "^4.3.0",
     "@nuxt/eslint": "^1.17.0",
