@@ -14,7 +14,7 @@ const OPTIONS = [
       v-for="option in OPTIONS"
       :key="option.value"
       type="button"
-      class="lowercase rounded-full relative flex w-11 items-center justify-center transition-colors not-first:border-l not-first:border-border focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+      class="lowercase rounded-full relative flex w-11 items-center justify-center transition-colors not-first:shadow-[inset_1px_0_0_var(--line)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
       :class="theme === option.value ? 'bg-foreground text-background' : 'text-muted-foreground hover:text-foreground'"
       :aria-label="$t(option.labelKey)"
       :aria-pressed="theme === option.value"

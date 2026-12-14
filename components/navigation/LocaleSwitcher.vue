@@ -19,7 +19,7 @@ const LOCALES = [
       :hreflang="item.code"
       :aria-label="`${item.label} — ${item.name}`"
       :aria-current="item.code === locale ? 'true' : undefined"
-      class="relative flex min-w-11 items-center justify-center px-3 transition-colors not-first:border-l not-first:border-border focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+      class="relative flex min-w-11 items-center justify-center px-3 transition-colors not-first:shadow-[inset_1px_0_0_var(--line)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
       :class="item.code === locale ? 'bg-foreground font-bold text-background' : 'text-muted-foreground hover:text-foreground'"
     >
       {{ item.label }}
