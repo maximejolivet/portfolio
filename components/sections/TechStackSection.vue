@@ -117,7 +117,7 @@ const caption = computed(() =>
                 : undefined
             "
             :rel="matchCounts[item.id] ? 'nofollow' : undefined"
-            class="inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-sm transition-transform"
+            class="inline-flex min-h-11 items-center gap-1.5 rounded-none border tag-surface px-3 py-1.5 font-mono text-sm transition-transform"
             :class="matchCounts[item.id] && 'cursor-pointer hover:scale-105'"
             :style="tagStyle(index)"
             :title="
@@ -130,7 +130,7 @@ const caption = computed(() =>
             {{ item.name }}
             <span
               v-if="matchCounts[item.id]"
-              class="flex size-4 shrink-0 items-center justify-center rounded-full bg-card text-foreground text-[0.6875rem] leading-none"
+              class="flex size-4 shrink-0 items-center justify-center rounded-none bg-card text-foreground text-[0.6875rem] leading-none"
             >{{ matchCounts[item.id] }}</span>
           </component>
         </div>

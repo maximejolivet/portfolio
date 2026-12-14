@@ -7,13 +7,6 @@ const STORAGE_KEY = 'mj_preferences'
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     sessionStorage.setItem('mj_intro_shown', '1')
-    // The cookie banner sits over the footer on a first visit and intercepts clicks on the
-    // footer button. Hiding it keeps these tests about the preferences, not the consent flow.
-    document.addEventListener('DOMContentLoaded', () => {
-      const style = document.createElement('style')
-      style.textContent = '#tarteaucitronRoot { display: none !important; }'
-      document.head.appendChild(style)
-    })
   })
 })
 
@@ -26,7 +19,13 @@ async function openPanel(page: Page) {
 }
 
 function option(page: Page, label: string): Locator {
-  return page.getByRole('dialog').getByRole('button', { name: label, exact: true })
+  return page.getByRole('dialog').getByRole('radio', { name: label, exact: true })
+}
+
+// The radio itself is visually hidden and covered by its label, so the test clicks the label text
+// (what a visitor does) and asserts on the radio.
+async function choose(page: Page, label: string) {
+  await page.getByRole('dialog').getByText(label, { exact: true }).first().click()
 }
 
 async function htmlAttr(page: Page, name: 'textScale' | 'motion' | 'contrast') {
@@ -34,17 +33,17 @@ async function htmlAttr(page: Page, name: 'textScale' | 'motion' | 'contrast') {
 }
 
 test.describe('display preferences', () => {
-  test('choices are applied to <html> and reflected as pressed buttons', async ({ page }) => {
+  test('choices are applied to <html> and reflected as checked options', async ({ page }) => {
     await openPanel(page)
 
-    await option(page, 'Très grand').click()
-    await option(page, 'Réduites').click()
-    await option(page, 'Renforcé').click()
+    await choose(page, 'Très grand')
+    await choose(page, 'Réduites')
+    await choose(page, 'Renforcé')
 
-    await expect(option(page, 'Très grand')).toHaveAttribute('aria-pressed', 'true')
-    await expect(option(page, 'Réduites')).toHaveAttribute('aria-pressed', 'true')
-    await expect(option(page, 'Renforcé')).toHaveAttribute('aria-pressed', 'true')
-    await expect(option(page, 'Standard').first()).toHaveAttribute('aria-pressed', 'false')
+    await expect(option(page, 'Très grand')).toBeChecked()
+    await expect(option(page, 'Réduites')).toBeChecked()
+    await expect(option(page, 'Renforcé')).toBeChecked()
+    await expect(option(page, 'Standard').first()).not.toBeChecked()
 
     expect(await htmlAttr(page, 'textScale')).toBe('xlarge')
     expect(await htmlAttr(page, 'motion')).toBe('reduce')
@@ -57,8 +56,8 @@ test.describe('display preferences', () => {
 
   test('choices survive a reload, and reset clears them', async ({ page }) => {
     await openPanel(page)
-    await option(page, 'Grand').click()
-    await option(page, 'Renforcé').click()
+    await choose(page, 'Grand')
+    await choose(page, 'Renforcé')
 
     await page.reload()
     expect(await htmlAttr(page, 'textScale')).toBe('large')
@@ -96,7 +95,7 @@ test.describe('forced motion preference', () => {
   test('"Réduites" stops the hero marquee even when the system asks for motion', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await openPanel(page)
-    await option(page, 'Réduites').click()
+    await choose(page, 'Réduites')
     await page.keyboard.press('Escape')
 
     await page.goto('/fr')
@@ -111,7 +110,7 @@ test.describe('forced motion preference', () => {
   test('"Complètes" keeps the marquee running when the system asks to reduce motion', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await openPanel(page)
-    await option(page, 'Complètes').click()
+    await choose(page, 'Complètes')
     await page.keyboard.press('Escape')
 
     await page.goto('/fr')

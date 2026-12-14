@@ -36,13 +36,19 @@ watch(paletteRequest, () => show())
 
 const shortcutKeys = computed(() => (isMac.value ? ['⇧', '⌘', 'P'] : ['Ctrl', 'Shift', 'P']))
 
+// Element focused before the palette opened: focus goes back there on close.
+let returnFocusEl: HTMLElement | null = null
+
 function close() {
   open.value = false
   query.value = ''
   activeIndex.value = 0
+  returnFocusEl?.focus()
+  returnFocusEl = null
 }
 
 function show() {
+  returnFocusEl = document.activeElement instanceof HTMLElement ? document.activeElement : null
   open.value = true
   nextTick(() => inputRef.value?.focus())
 }
@@ -229,7 +235,7 @@ onUnmounted(() => {
   <button
     type="button"
     :aria-label="t('commandPalette.toggle')"
-    class="fixed bottom-5 left-5 z-40 flex min-h-11 items-center gap-1.5 rounded-full border border-border bg-card px-3 py-2 font-mono text-xs text-muted-foreground opacity-40 transition-opacity hover:text-accent-text hover:opacity-100 focus-visible:opacity-100"
+    class="lowercase fixed bottom-5 left-5 z-40 flex min-h-11 items-center gap-1.5 rounded-full border border-border bg-card px-3 py-2 font-mono text-xs text-muted-foreground opacity-40 transition-opacity hover:text-accent-text hover:opacity-100 focus-visible:opacity-100"
     @click="show"
   >
     <UiAppIcon icon="lucide:search" class="size-3.5" />
@@ -237,7 +243,7 @@ onUnmounted(() => {
       <kbd
         v-for="key in shortcutKeys"
         :key="key"
-        class="rounded border border-current/25 bg-current/5 px-1 py-px text-[0.65rem] font-semibold leading-tight"
+        class="rounded-none border border-current/25 bg-current/5 px-1 py-px text-[0.65rem] font-semibold leading-tight"
         >{{ key }}</kbd>
     </span>
   </button>
@@ -267,7 +273,7 @@ onUnmounted(() => {
           @keydown.esc="close"
         />
         <kbd
-          class="rounded border border-panel-foreground/15 px-1.5 py-0.5 text-[0.65rem] text-panel-foreground/60"
+          class="rounded-none border border-panel-foreground/15 px-1.5 py-0.5 text-[0.65rem] text-panel-foreground/60"
           >esc</kbd>
       </div>
 
@@ -283,7 +289,7 @@ onUnmounted(() => {
             v-for="cmd in navCommands"
             :key="cmd.id"
             type="button"
-            class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition-colors"
+            class="lowercase flex w-full items-center gap-3 rounded-full px-3 py-2 text-left transition-colors"
             :class="
               filteredCommands[activeIndex]?.id === cmd.id
                 ? 'bg-panel-foreground/10 text-mint'
@@ -306,7 +312,7 @@ onUnmounted(() => {
             v-for="cmd in actionCommands"
             :key="cmd.id"
             type="button"
-            class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition-colors"
+            class="lowercase flex w-full items-center gap-3 rounded-full px-3 py-2 text-left transition-colors"
             :class="
               filteredCommands[activeIndex]?.id === cmd.id
                 ? 'bg-panel-foreground/10 text-mint'

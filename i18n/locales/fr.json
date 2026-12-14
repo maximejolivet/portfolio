@@ -55,10 +55,8 @@
     "backToTop": "Retour en haut",
     "legalMentions": "Mentions légales",
     "accessibility": "Accessibilité",
-    "manageCookies": "Gérer les cookies",
     "displayPreferences": "Préférences d'affichage",
     "changelog": "Nouveautés",
-    "status": "Statut",
     "navLabel": "Liens du pied de page"
   },
   "social": {
@@ -480,8 +478,8 @@
       },
       "cookies": {
         "title": "Cookies",
-        "intro": "Ce site utilise Google Tag Manager, susceptible de déposer des cookies, uniquement après votre consentement.",
-        "body": "Un bandeau vous permet d'accepter, de refuser ou de personnaliser ces cookies dès votre première visite. Vous pouvez modifier vos choix à tout moment via le lien « Gérer les cookies » en bas de page. Seuls des cookies strictement nécessaires au fonctionnement du site (mémorisation de votre langue et de votre consentement) sont déposés sans consentement préalable."
+        "intro": "Ce site ne dépose aucun cookie. Son audience est mesurée avec Matomo, en mode anonyme et sans cookie.",
+        "body": "Aucune donnée personnelle n'est collectée par le biais de la navigation. Matomo respecte le signal « Ne pas suivre » (Do Not Track) de votre navigateur : lorsqu'il est activé, aucune mesure n'est effectuée. Aucun bandeau de consentement n'est donc nécessaire."
       },
       "ip": {
         "title": "Propriété intellectuelle",
@@ -553,13 +551,7 @@
       "fix": "Corrigé",
       "perf": "Amélioré",
       "security": "Sécurité"
-    }
-  },
-  "statusPage": {
-    "eyebrow": "STATUT",
-    "title": "État du site",
-    "subtitle": "Informations de build et de déploiement, générées automatiquement à chaque mise en ligne.",
-    "error": "Impossible de charger les informations de statut.",
+    },
     "version": "Version",
     "commit": "Commit",
     "buildDate": "Date de build",
@@ -572,5 +564,15 @@
     "page_not_found_random_page": "Page au hasard 🎲",
     "page_not_found_description": "On a cherché partout. Même sous le canapé.",
     "generic": "Une erreur est survenue"
+  },
+  "idePanel": {
+    "strengths": {
+      "title": "Atouts",
+      "items": [
+        "9 ans de développement web, du back-end aux interfaces : PHP, JavaScript, Drupal et WordPress.",
+        "Lead dev et tech lead : cadrage, revue de code et encadrement sur plus de 50 projets clients.",
+        "Qualité dès le départ : accessibilité RGAA, sécurité et performance pensées avant le déploiement."
+      ]
+    }
   }
 }

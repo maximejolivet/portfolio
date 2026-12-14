@@ -16,7 +16,7 @@ withDefaults(
 <template>
   <div class="mb-10 flex items-center gap-4">
     <!-- A linked icon uses the accent colour, so it reads differently from the plain section icons. -->
-    <NuxtLink v-if="iconTo" :to="iconTo" :aria-label="iconLabel" class="shrink-0 rounded-full">
+    <NuxtLink v-if="iconTo" :to="iconTo" :aria-label="iconLabel" class="shrink-0 rounded-none">
       <UiAppIcon :icon="icon" class="size-8 text-accent-text" />
     </NuxtLink>
     <UiAppIcon

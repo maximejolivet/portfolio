@@ -25,10 +25,10 @@ import { SOCIAL_LINKS } from '~/constants/social'
       {{ $t('home.contact.subtitleTertiary') }}
     </p>
     <div class="mt-2 flex flex-wrap items-center justify-center gap-6">
-      <UiButton :href="`mailto:${CONTACT_EMAIL}`">
+      <UiButton :href="`mailto:${CONTACT_EMAIL}`" variant="cta" size="cta">
         {{ CONTACT_EMAIL }}
       </UiButton>
-      <UiButton :href="BOOKING_URL" variant="pill-outline" icon="lucide:external-link">
+      <UiButton :href="BOOKING_URL" variant="cta-outline" size="cta" icon="lucide:external-link">
         {{ $t('home.contact.bookCall') }}
       </UiButton>
     </div>

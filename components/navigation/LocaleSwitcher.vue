@@ -1,30 +1,33 @@
 <script setup lang="ts">
 const { locale } = useI18n()
 const switchLocalePath = useSwitchLocalePath()
+const localePath = useLocalePath()
 
+// Each language is named in its own language (endonym), so the labels need no translation.
 const LOCALES = [
-  // Noms de langue dans leur propre langue (endonymes), pas de traduction nécessaire
-  { code: 'fr', name: 'Français', flag: '/flag-fr.svg' },
-  { code: 'en', name: 'English', flag: '/flag-us.svg' },
+  { code: 'fr', name: 'Français', label: 'fr' },
+  { code: 'en', name: 'English', label: 'en' },
 ] as const
 </script>
 
 <template>
-  <div class="flex h-12 items-center gap-0.5 rounded-full border border-border bg-white">
+  <div class="flex h-9 items-stretch border border-border font-mono text-sm">
     <NuxtLink
       v-for="item in LOCALES"
       :key="item.code"
-      :to="switchLocalePath(item.code)"
-      :aria-label="item.name"
+      :to="switchLocalePath(item.code) || localePath('/', item.code)"
+      :hreflang="item.code"
+      :aria-label="`${item.label} — ${item.name}`"
       :aria-current="item.code === locale ? 'true' : undefined"
-      class="flex size-11 items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-      :class="
-        item.code === locale
-          ? 'bg-primary text-primary-foreground'
-          : 'text-primary-foreground/60 hover:text-accent-text'
-      "
+      class="relative flex min-w-11 items-center justify-center px-3 transition-colors not-first:border-l not-first:border-border focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+      :class="item.code === locale ? 'font-bold text-foreground' : 'text-muted-foreground hover:text-foreground'"
     >
-      <img :src="item.flag" alt="" class="h-4 w-6 object-contain" />
+      {{ item.label }}
+      <span
+        aria-hidden="true"
+        class="absolute inset-x-0 top-0 h-[3px] origin-left bg-foreground transition-transform duration-300 ease-out"
+        :class="item.code === locale ? 'scale-x-100' : 'scale-x-0'"
+      />
     </NuxtLink>
   </div>
 </template>

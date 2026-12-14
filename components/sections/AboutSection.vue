@@ -52,7 +52,7 @@ const tagKeys = [
           <span
             v-for="key in tagKeys"
             :key="key"
-            class="rounded-full border border-border px-3 py-1 font-mono text-[0.7812rem] text-muted-foreground"
+            class="rounded-none border border-border px-3 py-1 font-mono text-[0.7812rem] text-muted-foreground"
           >
             {{ $t(`aboutSection.tags.${key}`) }}
           </span>
@@ -60,9 +60,9 @@ const tagKeys = [
       </div>
 
       <div class="relative w-full min-w-0 max-w-full">
-        <div class="absolute -right-3.5 -top-3.5 z-10 size-[52px] rounded-full bg-mint" />
-        <div class="absolute -bottom-3 -left-3 z-10 size-10 rounded-full bg-primary" />
-        <div class="relative h-[420px] w-full overflow-hidden rounded-[18px]">
+        <div class="absolute -right-3.5 -top-3.5 z-10 size-[52px] rounded-none bg-mint" />
+        <div class="absolute -bottom-3 -left-3 z-10 size-10 rounded-none bg-primary" />
+        <div class="relative h-[420px] w-full overflow-hidden rounded-none">
           <NuxtImg
             src="/maximejolivet.jpg"
             :alt="$t('aboutSection.imageAlt')"
@@ -75,9 +75,9 @@ const tagKeys = [
           <NuxtLink
             :to="{ path: $localePath('mentions-legales'), hash: '#ai' }"
             rel="nofollow"
-            class="absolute bottom-3 right-3 z-10 flex w-fit items-center gap-2 rounded-full bg-foreground py-1.5 pl-1.5 pr-4 text-background shadow-lg transition-colors hover:bg-foreground/85"
+            class="absolute bottom-3 right-3 z-10 flex w-fit items-center gap-2 rounded-none bg-foreground py-1.5 pl-1.5 pr-4 text-background shadow-lg transition-colors hover:bg-foreground/85"
           >
-            <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-white">
+            <span class="flex size-8 shrink-0 items-center justify-center rounded-none bg-white">
               <UiAppIcon icon="ri:sparkling-2-line" class="size-5 text-accent-text" />
             </span>
             <span class="font-mono text-base font-bold leading-none tracking-wide">

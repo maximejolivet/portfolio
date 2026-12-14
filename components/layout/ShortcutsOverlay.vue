@@ -39,7 +39,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
     class="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 px-4 backdrop-blur-sm"
     @click.self="open = false"
   >
-    <div class="flex w-full max-w-sm flex-col gap-4 rounded-2xl border border-panel-foreground/10 bg-panel-2 p-6 font-mono text-panel-foreground shadow-2xl">
+    <div class="flex w-full max-w-sm flex-col gap-4 rounded-none border border-panel-foreground/10 bg-panel-2 p-6 font-mono text-panel-foreground shadow-2xl">
       <div class="flex items-center justify-between">
         <h2 class="text-sm font-bold">
           {{ t('shortcuts.title') }}
@@ -47,7 +47,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
         <button
           type="button"
           :aria-label="t('shortcuts.close')"
-          class="flex size-7 items-center justify-center rounded-full text-panel-foreground/60 transition-colors hover:text-mint"
+          class="lowercase flex size-7 items-center justify-center rounded-full text-panel-foreground/60 transition-colors hover:text-mint"
           @click="open = false"
         >
           <UiAppIcon icon="lucide:x" class="size-4" />
@@ -61,7 +61,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
             <kbd
               v-for="key in keys"
               :key="key"
-              class="rounded border border-panel-foreground/20 bg-panel-foreground/5 px-1.5 py-0.5 text-[0.6875rem]"
+              class="rounded-none border border-panel-foreground/20 bg-panel-foreground/5 px-1.5 py-0.5 text-[0.6875rem]"
             >{{ key }}</kbd>
           </span>
         </li>

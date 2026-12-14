@@ -41,7 +41,7 @@ onUnmounted(stop)
       <div ref="rootEl" class="overflow-x-auto px-5 py-6 font-mono text-[0.8125rem] leading-[1.9]">
         <div v-for="(entry, index) in entries" :key="entry.item.id" class="group mb-5 last:mb-0">
           <div
-            class="-mx-2 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md px-2 transition-colors group-hover:bg-panel-foreground/5"
+            class="-mx-2 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-none px-2 transition-colors group-hover:bg-panel-foreground/5"
             :class="index === 0 ? 'mb-1' : 'cursor-pointer'"
             @click="onToggle(entry)"
           >
@@ -92,7 +92,7 @@ onUnmounted(stop)
               :aria-expanded="isOpen(entry.item.id)"
               :aria-controls="`experience-${entry.item.id}`"
               :aria-label="t('experienceSection.toggleDetails', { organization: t(entry.item.organizationKey) })"
-              class="ml-auto flex size-11 -my-2 shrink-0 cursor-pointer items-center justify-center rounded-md text-panel-foreground/60 transition-colors hover:text-panel-foreground"
+              class="lowercase ml-auto flex size-11 -my-2 shrink-0 cursor-pointer items-center justify-center rounded-full text-panel-foreground/60 transition-colors hover:text-panel-foreground"
               @click.stop="onToggle(entry)"
             >
               <UiAppIcon

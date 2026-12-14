@@ -15,7 +15,7 @@ const dotClass = computed(() => (props.project.dot === 'mint' ? 'bg-mint' : 'bg-
     :to="localePath({ name: 'projects-slug', params: { slug: project.slug } })"
     :rel="project.category === 'pro' ? 'nofollow' : undefined"
     :style="{ viewTransitionName: `project-${project.id}` }"
-    class="card-hover-gradient group flex flex-col overflow-hidden rounded-2xl border border-border sm:flex-row"
+    class="card-hover-gradient group flex flex-col overflow-hidden rounded-none border border-border bg-card sm:flex-row"
   >
     <div class="relative w-full shrink-0 overflow-hidden sm:w-64 md:w-80">
       <NuxtImg
@@ -42,7 +42,7 @@ const dotClass = computed(() => (props.project.dot === 'mint' ? 'bg-mint' : 'bg-
         class="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-300 group-hover:bg-black/35"
       >
         <span
-          class="flex size-12 scale-75 items-center justify-center rounded-full bg-background/90 opacity-0 transition-all duration-300 group-hover:scale-100 group-hover:opacity-100"
+          class="flex size-12 scale-75 items-center justify-center rounded-none bg-background/90 opacity-0 transition-all duration-300 group-hover:scale-100 group-hover:opacity-100"
         >
           <UiAppIcon icon="lucide:eye" class="size-5 text-foreground" />
         </span>
@@ -57,7 +57,7 @@ const dotClass = computed(() => (props.project.dot === 'mint' ? 'bg-mint' : 'bg-
         </span>
         <UiBadge
           :class="
-            project.category === 'pro' ? 'bg-primary/8 text-primary-text' : 'bg-mint/8 text-accent-text'
+            project.category === 'pro' ? 'tag-surface text-primary-text' : 'tag-surface text-accent-text'
           "
         >
           {{
@@ -78,7 +78,7 @@ const dotClass = computed(() => (props.project.dot === 'mint' ? 'bg-mint' : 'bg-
         {{ project.tagline }}
       </p>
       <div v-if="project.tags.length" class="flex flex-wrap gap-2">
-        <UiBadge v-for="tag in project.tags.slice(0, 4)" :key="tag" class="bg-mint/16">
+        <UiBadge v-for="tag in project.tags.slice(0, 4)" :key="tag" class="tag-surface">
           {{ tag }}
         </UiBadge>
       </div>

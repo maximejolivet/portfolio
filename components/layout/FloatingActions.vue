@@ -24,14 +24,14 @@ onUnmounted(() => {
   <div class="fixed bottom-4 right-0 md:right-6 z-50 flex flex-col items-end gap-3">
     <div class="group relative flex items-center">
       <span
-        class="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-full bg-foreground px-3 py-1.5 font-sans text-xs font-semibold text-background opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-active:opacity-100"
+        class="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-none bg-foreground px-3 py-1.5 font-sans text-xs font-semibold text-background opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-active:opacity-100"
       >
         {{ $t('home.contact.chat') }}
       </span>
       <button
         id="ia-chat-trigger"
         type="button"
-        class="relative flex size-11 items-center justify-center rounded-l-full border-y border-l-0 border-r border-primary bg-primary text-primary-foreground shadow-lg transition-transform duration-300 hover:scale-105 hover:bg-accent hover:border-accent md:size-14 md:rounded-full md:border cursor-pointer"
+        class="lowercase relative flex size-11 items-center justify-center rounded-full border-y border-l-0 border-r border-primary bg-primary text-primary-foreground shadow-lg transition-transform duration-300 hover:scale-105 hover:bg-accent hover:border-accent md:size-14 md:rounded-full md:border cursor-pointer"
         :aria-label="$t('home.contact.chat')"
       >
         <UiAppIcon icon="lucide:message-circle" class="pointer-events-none size-4 md:size-5" />
@@ -41,7 +41,7 @@ onUnmounted(() => {
           class="pointer-events-none absolute -top-0.5 -right-0.5 flex size-3 overflow-hidden rounded-full"
         >
           <span
-            class="absolute inline-flex size-full animate-ping motion-reduce:hidden rounded-full bg-accent opacity-75"
+            class="absolute inline-flex size-full animate-ping motion-reduce:hidden rounded-none bg-accent opacity-75"
           />
           <span class="relative inline-flex size-3 rounded-full border border-primary bg-accent" />
         </span>
@@ -59,7 +59,7 @@ onUnmounted(() => {
       <button
         v-if="showBackToTop"
         type="button"
-        class="hidden size-14 items-center justify-center rounded-full border border-black bg-background text-foreground shadow-md transition-colors hover:text-accent-text md:flex cursor-pointer [[data-theme=night]_&]:border-border [[data-theme=night]_&]:bg-black"
+        class="lowercase hidden size-14 items-center justify-center rounded-full border border-black bg-background text-foreground shadow-md transition-colors hover:text-accent-text md:flex cursor-pointer [[data-theme=night]_&]:border-border [[data-theme=night]_&]:bg-black"
         :aria-label="$t('footer.backToTop')"
         @click="scrollToTop"
       >

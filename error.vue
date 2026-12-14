@@ -39,6 +39,9 @@
 
 <script setup lang="ts">
 const router = useRouter()
+// error.vue replaces app.vue on 404, so the locale lang attribute must be set here too.
+const i18nHead = useLocaleHead()
+useHead({ htmlAttrs: computed(() => i18nHead.value.htmlAttrs) })
 
 const randomPage = () => {
   const pages = ['', 'blog', 'projects']

@@ -39,14 +39,14 @@ function onClick(event: MouseEvent) {
     :is="href ? 'a' : NuxtLink"
     :to="href ? undefined : resolvedTo"
     :href="href"
-    :target="href ? '_blank' : undefined"
+    :target="href && !openChat ? '_blank' : undefined"
     :rel="href ? 'noopener noreferrer' : rel"
     class="relative inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 transition-colors"
     :class="[
       large ? 'text-sm' : 'text-xs',
       isActive ? 'font-bold text-accent-text' : 'text-muted-foreground hover:text-accent-text',
       !iconOnly && [
-        'after:absolute after:inset-x-0 after:bottom-[0.6875rem] after:h-0.5 after:origin-left',
+        'after:absolute after:inset-x-0 after:top-0 after:h-[3px] after:origin-left',
         'after:bg-foreground after:transition-transform after:content-[\'\'] hover:after:scale-x-100',
         isActive ? 'after:scale-x-100' : 'after:scale-x-0',
       ],
@@ -57,12 +57,12 @@ function onClick(event: MouseEvent) {
       <template v-if="sparkle">
         <span
           aria-hidden="true"
-          class="absolute -left-1 -top-1 size-1.5 animate-pulse-dot bg-mint"
+          class="absolute -left-1 -top-1 size-1.5 animate-pulse-dot rounded-full bg-mint"
           :style="{ clipPath: STAR_CLIP, animationDelay: '0.3s' }"
         />
         <span
           aria-hidden="true"
-          class="absolute -right-1.5 -bottom-0.5 size-1 animate-pulse-dot bg-accent"
+          class="absolute -right-1.5 -bottom-0.5 size-1 animate-pulse-dot rounded-full bg-accent"
           :style="{ clipPath: STAR_CLIP, animationDelay: '0.9s' }"
         />
       </template>

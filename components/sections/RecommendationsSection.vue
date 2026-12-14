@@ -81,7 +81,7 @@ function onTabKeydown(event: KeyboardEvent) {
             :aria-controls="`rec-${item.key}`"
             :aria-label="shortName(t(`recommendationsSection.items.${item.key}.name`))"
             :tabindex="active === i ? 0 : -1"
-            class="-mb-px flex min-h-11 items-end border-b-2 pb-3 text-base font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            class="lowercase rounded-full -mb-px flex min-h-11 items-end border-b-2 pb-3 text-base font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             :class="active === i ? 'border-accent text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'"
             @click="active = i"
             @keydown="onTabKeydown"

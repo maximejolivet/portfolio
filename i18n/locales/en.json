@@ -55,10 +55,8 @@
     "backToTop": "Back to top",
     "legalMentions": "Legal notice",
     "accessibility": "Accessibility",
-    "manageCookies": "Manage cookies",
     "displayPreferences": "Display preferences",
     "changelog": "Changelog",
-    "status": "Status",
     "navLabel": "Footer links"
   },
   "social": {
@@ -480,8 +478,8 @@
       },
       "cookies": {
         "title": "Cookies",
-        "intro": "This site uses Google Tag Manager, which may set cookies, only after you give consent.",
-        "body": "A banner lets you accept, decline, or customize these cookies on your first visit. You can change your choices at any time via the \"Manage cookies\" link at the bottom of the page. Only cookies strictly necessary for the site to function (remembering your language and consent choice) are set without prior consent."
+        "intro": "This site sets no cookies. Its audience is measured with Matomo, in anonymous mode and without cookies.",
+        "body": "No personal data is collected through browsing. Matomo respects your browser's Do Not Track signal: when it is enabled, no measurement is made. No consent banner is therefore needed."
       },
       "ip": {
         "title": "Intellectual property",
@@ -553,13 +551,7 @@
       "fix": "Fixed",
       "perf": "Improved",
       "security": "Security"
-    }
-  },
-  "statusPage": {
-    "eyebrow": "STATUS",
-    "title": "Site status",
-    "subtitle": "Build and deployment info, generated automatically on every release.",
-    "error": "Couldn't load the status information.",
+    },
     "version": "Version",
     "commit": "Commit",
     "buildDate": "Build date",
@@ -572,5 +564,15 @@
     "page_not_found_random_page": "Random page 🎲",
     "page_not_found_description": "We looked everywhere. Even under the couch.",
     "generic": "Something went wrong"
+  },
+  "idePanel": {
+    "strengths": {
+      "title": "Strengths",
+      "items": [
+        "9 years of web development, from back end to interfaces: PHP, JavaScript, Drupal and WordPress.",
+        "Lead dev and tech lead: scoping, code review and team leadership across more than 50 client projects.",
+        "Quality from the start: RGAA accessibility, security and performance designed before release."
+      ]
+    }
   }
 }

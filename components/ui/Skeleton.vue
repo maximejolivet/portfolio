@@ -1,3 +1,3 @@
 <template>
-  <div class="animate-pulse rounded-md bg-stripe" />
+  <div class="animate-pulse rounded-none bg-stripe" />
 </template>

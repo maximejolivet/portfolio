@@ -19,7 +19,7 @@ const plateStyle = computed(() => ({
   <div
     :class="
       cn(
-        'relative flex items-center justify-center overflow-hidden rounded-2xl border border-border p-7 sm:p-9',
+        'relative flex items-center justify-center overflow-hidden rounded-none border border-border p-7 sm:p-9',
         props.class,
       )
     "

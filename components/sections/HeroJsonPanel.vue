@@ -10,7 +10,7 @@ import { readableOnSurface } from '~/utils/techColor'
 import { TECH_BRAND_COLORS } from '~/constants/techColors'
 
 // Editor tabs that open from the explorer. The terminal is always open and cannot be closed.
-type FileTab = 'profile.json' | 'about.md' | 'experience.log' | 'projects/index.ts' | 'contact.ts'
+type FileTab = 'profile.json' | 'about.md' | 'experience.log' | 'strengths.log' | 'projects/index.ts' | 'contact.ts'
 type Tab = FileTab | 'terminal'
 
 export interface JsonToken {
@@ -45,6 +45,7 @@ const EXPLORER_TREE: ExplorerEntry[] = [
   { depth: 0, type: 'folder', label: 'portfolio' },
   { depth: 1, type: 'file', label: 'about.md', icon: 'material-icon-theme:markdown', id: 'about.md' },
   { depth: 1, type: 'file', label: 'experience.log', icon: 'material-icon-theme:log', id: 'experience.log' },
+  { depth: 1, type: 'file', label: 'strengths.log', icon: 'material-icon-theme:log', id: 'strengths.log' },
   { depth: 1, type: 'folder', label: 'projects' },
   { depth: 2, type: 'file', label: 'index.ts', icon: 'material-icon-theme:typescript', id: 'projects/index.ts' },
   { depth: 1, type: 'file', label: 'contact.ts', icon: 'material-icon-theme:typescript', id: 'contact.ts' },
@@ -73,6 +74,7 @@ const TAB_ICONS: Record<Tab, string> = {
   'profile.json': 'material-icon-theme:json',
   'about.md': 'material-icon-theme:markdown',
   'experience.log': 'material-icon-theme:log',
+  'strengths.log': 'material-icon-theme:log',
   'projects/index.ts': 'material-icon-theme:typescript',
   'contact.ts': 'material-icon-theme:typescript',
   'terminal': 'lucide:terminal',
@@ -85,7 +87,8 @@ function tabLabel(tab: Tab): string {
 
 // File icon colour by extension, like an editor's file-icon theme. Uses the panel's own label tokens.
 const FILE_ICON_COLORS: Record<string, string> = {
-  json: 'text-label-1',
+  // label-1 is the light-theme gold (1.82:1 on the panel); this light gold clears 4.5:1 on both themes.
+  json: 'text-[#e0b867]',
   ts: 'text-label-2',
   md: 'text-accent-on-panel',
   log: 'text-panel-foreground/60',
@@ -165,6 +168,13 @@ const aboutLines = computed(() => [
   `- ${t('aboutSection.highlight3')}`,
 ])
 
+// The three strengths of the profile, as a log file (like the experience log).
+const strengthsLines = computed(() => [
+  `# ${t('idePanel.strengths.title')}`,
+  '',
+  ...[0, 1, 2].map((i) => `- ${t(`idePanel.strengths.items.${i}`)}`),
+])
+
 // Personal projects only: client (pro) work may be confidential, so its names stay out.
 const projectsFileLines = computed(() =>
   renderProjectsFile(
@@ -189,6 +199,7 @@ const activeFileLines = computed<string[]>(() => {
   switch (activeTab.value) {
     case 'about.md': return aboutLines.value
     case 'experience.log': return experienceLines.value
+    case 'strengths.log': return strengthsLines.value
     case 'projects/index.ts': return projectsFileLines.value
     case 'contact.ts': return contactFileLines.value
     default: return []
@@ -346,12 +357,6 @@ const renderLines = computed(() => {
 // Set by the command palette while it or the site inspector window is open: the typing waits.
 const overlayOpen = useState<boolean>('overlay-window-open', () => false)
 
-// The activity bar's search icon asks the command palette to open (it listens to this counter).
-const paletteRequest = useState<number>('command-palette-request', () => 0)
-function openCommandPalette() {
-  paletteRequest.value++
-}
-
 let rafId = 0
 
 function animateTyping() {
@@ -403,7 +408,7 @@ function highlightTs(code: string): FileToken[] {
     const text = m[0]
     if (m[1]) return { text, class: 'text-panel-foreground/40' }
     if (m[2]) return { text, class: 'text-primary' }
-    if (m[3]) return { text, class: 'text-highlight-on-panel' }
+    if (m[3]) return { text, class: undefined }
     if (m[4]) return { text, class: TS_KEYWORDS.has(text) ? 'text-accent-on-panel' : undefined }
     if (m[5]) return { text }
     return { text, class: 'text-panel-foreground/60' }
@@ -413,15 +418,15 @@ function highlightTs(code: string): FileToken[] {
 function highlightMd(code: string): FileToken[] {
   if (code.startsWith('#')) return [{ text: code, class: 'text-accent-on-panel font-bold' }]
   const bullet = code.match(/^[-*] /)
-  if (bullet) return [{ text: bullet[0], class: 'text-highlight-on-panel' }, { text: code.slice(bullet[0].length) }]
+  if (bullet) return [{ text: bullet[0], class: 'text-accent-on-panel' }, { text: code.slice(bullet[0].length) }]
   return [{ text: code }]
 }
 
 function highlightLog(code: string): FileToken[] {
   // split with a capture group keeps the numbers at odd indexes.
-  return code.split(/(\d[\d.:/-]*\d|\d)/).map((text, i) => ({
+  return code.split(/(\d[\d.:/-]*\d|\d)/).map((text) => ({
     text,
-    class: i % 2 === 1 ? 'text-highlight-on-panel' : undefined,
+    class: undefined,
   })).filter((t) => t.text !== '')
 }
 
@@ -429,7 +434,7 @@ function highlightLine(line: string, tab: Tab): FileToken[] {
   // Leading spaces are the indentation: shown as dots, like the JSON view.
   const indent = leadingSpaces(line)
   const rest = line.slice(indent.length)
-  const indentTokens: FileToken[] = indent ? [{ text: indent, class: 'text-panel-foreground/20', dots: true }] : []
+  const indentTokens: FileToken[] = indent ? [{ text: indent, class: 'text-panel-foreground/60', dots: true }] : []
   const ext = tab.split('.').pop()
   const body = ext === 'md' ? highlightMd(rest) : ext === 'log' ? highlightLog(rest) : highlightTs(rest)
   return [...indentTokens, ...body]
@@ -505,51 +510,10 @@ onUnmounted(() => {
   <div class="flex h-full min-w-0 flex-col bg-panel text-panel-foreground">
     <!-- window title bar -->
     <div class="flex shrink-0 items-center gap-2 border-b border-panel-foreground/10 px-4 py-2.5">
-      <span class="size-2.5 rounded-full bg-red-400/70" />
-      <span class="size-2.5 rounded-full bg-yellow-400/70" />
-      <span class="size-2.5 rounded-full bg-green-400/70" />
-      <span class="ml-2 truncate font-mono text-xs text-panel-foreground/60">portfolio — <span :class="fileIconColor(activeTab)">{{ activeTab }}</span></span>
+      <span class="truncate font-mono text-xs text-panel-foreground/60">portfolio — <span :class="fileIconColor(activeTab)">{{ activeTab }}</span></span>
     </div>
 
     <div class="flex min-h-0 flex-1">
-      <!-- activity bar -->
-      <div
-        class="hidden h-full w-11 shrink-0 flex-col items-center justify-between border-r border-panel-foreground/10 bg-panel-2 py-4 md:flex"
-      >
-        <div class="flex flex-col items-center gap-5">
-          <UiAppIcon icon="lucide:files" class="size-4.5 text-panel-foreground" />
-          <button
-            type="button"
-            class="flex items-center justify-center text-accent-on-panel hover:text-panel-foreground"
-            :aria-label="t('commandPalette.toggle')"
-            @click="openCommandPalette"
-          >
-            <UiAppIcon icon="lucide:search" class="size-4.5" />
-          </button>
-          <UiAppIcon icon="lucide:git-branch" class="size-4.5 text-panel-foreground/60" />
-          <UiAppIcon icon="logos:claude-icon" class="size-4.5 opacity-35 brightness-0 invert" />
-          <UiAppIcon icon="logos:docker-icon" class="size-4.5 opacity-35 brightness-0 invert" />
-          <UiAppIcon icon="logos:figma" class="size-4.5 opacity-35 brightness-0 invert" />
-        </div>
-        <div class="flex flex-col items-center gap-5">
-          <button
-            type="button"
-            class="flex items-center justify-center text-accent-on-panel hover:text-panel-foreground"
-            :aria-label="$t('explorer.openProfile')"
-            @click="openFile('profile.json')"
-          >
-            <UiAppIcon icon="lucide:user-round" class="size-4.5" />
-          </button>
-          <NuxtLink
-            :to="{ path: localePath('/'), hash: '#tech' }"
-            class="flex items-center justify-center text-accent-on-panel hover:text-panel-foreground"
-            :aria-label="$t('aboutSection.toStack')"
-          >
-            <UiAppIcon icon="lucide:settings" class="size-4.5" />
-          </NuxtLink>
-        </div>
-      </div>
-
       <!-- file explorer -->
       <div
         class="hidden w-44 shrink-0 flex-col overflow-y-auto border-r border-panel-foreground/10 bg-panel-2 px-1 py-1.5 font-mono text-xs lg:flex"
@@ -558,7 +522,7 @@ onUnmounted(() => {
           <button
             v-if="entry.type === 'file' && entry.id"
             type="button"
-            class="flex w-full items-center gap-1.5 rounded px-1 py-0.5 text-left leading-5 transition-colors hover:text-panel-foreground"
+            class="lowercase flex w-full items-center gap-1.5 rounded-full px-1 py-0.5 text-left leading-5 transition-colors hover:text-panel-foreground"
             :class="entry.id === activeTab ? 'bg-panel-foreground/10 text-accent-on-panel' : 'text-panel-foreground/60'"
             :style="{ paddingLeft: `${entry.depth * 0.75 + 0.25}rem` }"
             :aria-current="entry.id === activeTab ? 'true' : undefined"
@@ -572,7 +536,7 @@ onUnmounted(() => {
           </button>
           <div
             v-else
-            class="flex items-center gap-1.5 rounded px-1 py-0.5 leading-5 text-panel-foreground/60"
+            class="flex items-center gap-1.5 rounded-none px-1 py-0.5 leading-5 text-panel-foreground/60"
             :style="{ paddingLeft: `${entry.depth * 0.75 + 0.25}rem` }"
           >
             <UiAppIcon icon="lucide:folder" class="size-3.5 shrink-0" />
@@ -588,11 +552,11 @@ onUnmounted(() => {
             v-for="tab in openTabs"
             :key="tab"
             class="flex min-h-11 shrink-0 items-center border-r border-t-2 border-panel-foreground/10"
-            :class="activeTab === tab ? 'border-t-mint bg-panel' : 'text-panel-foreground/60 hover:text-panel-foreground'"
+            :class="activeTab === tab ? 'border-t-panel-foreground bg-panel' : 'text-panel-foreground/60 hover:text-panel-foreground'"
           >
             <button
               type="button"
-              class="flex min-h-11 items-center gap-2 px-3.5 py-2 font-mono text-xs"
+              class="lowercase rounded-full flex min-h-11 items-center gap-2 px-3.5 py-2 font-mono text-xs"
               :aria-current="activeTab === tab ? 'true' : undefined"
               @click="selectTab(tab)"
             >
@@ -606,7 +570,7 @@ onUnmounted(() => {
             <button
               v-if="tab !== 'terminal'"
               type="button"
-              class="flex size-11 items-center justify-center pr-1 text-panel-foreground/60 hover:text-panel-foreground"
+              class="lowercase rounded-full flex size-11 items-center justify-center pr-1 text-panel-foreground/60 hover:text-panel-foreground"
               :aria-label="$t('explorer.close', { tab: tabLabel(tab) })"
               @click="closeTab(tab)"
             >
@@ -629,7 +593,7 @@ onUnmounted(() => {
               i + 1
             }}</span>
             <template v-for="(token, ti) in line.tokens" :key="ti">
-              <span v-if="isIndent(token)" class="text-panel-foreground/20">{{
+              <span v-if="isIndent(token)" class="text-panel-foreground/60">{{
                 asDots(token.text)
               }}</span>
               <a
@@ -651,7 +615,7 @@ onUnmounted(() => {
                 class="ml-2.5 inline-block size-2 animate-pulse-dot rounded-full bg-highlight align-middle"
               />
               <span v-if="line.cursor" class="animate-blink text-panel-foreground"> ▎</span>
-              <span class="ml-1 text-panel-foreground/15">¬</span>
+              <span class="ml-1 text-panel-foreground/60" aria-hidden="true">¬</span>
             </template>
           </div>
         </div>
@@ -666,8 +630,9 @@ onUnmounted(() => {
                 v-for="(token, ti) in line.tokens"
                 :key="ti"
                 :class="token.class"
+                :aria-hidden="token.dots ? 'true' : undefined"
                 >{{ token.dots ? asDots(token.text) : token.text }}</span></span>
-            <span v-if="line.done" class="ml-1 text-panel-foreground/15">¬</span>
+            <span v-if="line.done" class="ml-1 text-panel-foreground/60" aria-hidden="true">¬</span>
             <span v-if="line.started && !line.done" class="animate-blink text-panel-foreground">▎</span>
           </div>
         </div>
