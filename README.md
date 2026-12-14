@@ -21,22 +21,21 @@ Portfolio personnel de Maxime Jolivet, développeur web full-stack. Bilingue (FR
 [![CI](https://github.com/maximejolivet/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/maximejolivet/portfolio/actions/workflows/ci.yml)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=maximejolivet_portfolio&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=maximejolivet_portfolio)
 
-![Node.js version](https://img.shields.io/badge/Node-24-5FA04E?logo=nodedotjs&logoColor=white)
+![Node.js version](https://img.shields.io/badge/Node-26-5FA04E?logo=nodedotjs&logoColor=white)
 ![Nuxt version](https://img.shields.io/badge/Nuxt-4-00DC82?logo=nuxtdotjs&logoColor=white)
 ![Vue version](https://img.shields.io/badge/Vue-3-4FC08D?logo=vuedotjs&logoColor=white)
-![TypeScript version](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![TypeScript version](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)
 ![Vite version](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
 ![Tailwind version](https://img.shields.io/badge/Tailwind-4-06B6D4?logo=tailwindcss&logoColor=white)
-![Pinia version](https://img.shields.io/badge/Pinia-4-8c7731?logo=pinia&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Supabase-2-1f7a54?logo=supabase&logoColor=white)
 ![ESLint](https://img.shields.io/badge/ESLint-10-4B32C3?logo=eslint&logoColor=white)
-![Vitest](https://img.shields.io/badge/Vitest-4-6E9F18?logo=vitest&logoColor=white)
-![i18n](https://img.shields.io/badge/i18n-FR%20%2F%20EN%20%2F%20BR-21759B?logo=googletranslate&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-5-6E9F18?logo=vitest&logoColor=white)
+![i18n](https://img.shields.io/badge/i18n-FR%20%2F%20EN-21759B?logo=googletranslate&logoColor=white)
 
 ## Démarrage rapide
 
 1. `npm install`
-2. Copier `.env.example` en `.env`, renseigner `supabaseUrl` et `supabaseKey`
+2. Copier `.env.example` en `.env`, renseigner `NUXT_PUBLIC_SUPABASE_URL` et `NUXT_PUBLIC_SUPABASE_KEY`
 3. `npm run dev` → http://localhost:8000 (port non standard, voir `nuxt.config.ts`)
 
 Autres gestionnaires : `pnpm install` / `yarn install` / `bun install`, puis `pnpm run dev` / `yarn dev` / `bun run dev`.
@@ -68,6 +67,7 @@ npm run lintfix        # ESLint --fix (+ auto-format via Prettier)
 npm run prettier       # Check format (fail on mismatch) — même chose que npx prettier --check .
 npm run prettier:fix   # Format files in-place
 npm run test           # Vitest
+npm run test:e2e       # Playwright (build puis e2e, dont axe-core)
 ```
 
 Conventions : pas de point-virgule, guillemets simples, indentation 2 espaces, largeur 100 (détail dans `CLAUDE.md`).
@@ -104,7 +104,6 @@ make clean         # Supprime .nuxt, .output, node_modules
 
 - **Framework** : [Nuxt 4](https://nuxt.com) (SSR en dev comme en prod, hébergé sur Vercel) — [doc](https://nuxt.com/docs/getting-started/introduction)
 - **UI** : Vue 3, composants par domaine (`components/sections`, `cards`, `layout`, `ui`, `navigation`)
-- **State** : Pinia
 - **Data** : Supabase (articles de blog, études de cas projets)
 
 **Transverse**
@@ -112,7 +111,7 @@ make clean         # Supprime .nuxt, .output, node_modules
 - **i18n** : `@nuxtjs/i18n`, deux locales (`fr` par défaut, `en-US`), préfixe d'URL (`/fr/...`, `/en/...`)
 - **Sécurité** : `nuxt-security` (CSP stricte avec nonce)
 - **SEO** : `@nuxtjs/sitemap`, `@nuxt/image`
-- **Icônes** : `@iconify-json/*` (devicon, devicon-plain, logos, lucide, material-icon-theme, selfhst, skill-icons), via `utils/resolveIcon.ts` et un sous-ensemble généré (voir [Icônes](#icônes))
+- **Icônes** : `@iconify-json/*` (devicon, devicon-plain, logos, lucide, material-icon-theme, ri, selfhst, skill-icons), via `utils/resolveIcon.ts` et un sous-ensemble généré (voir [Icônes](#icônes))
 
 ## Pages
 
@@ -213,6 +212,7 @@ flowchart TD
 - `scripts/generate-icon-subset.mjs` scanne le code (`icon="prefix:nom"`) et génère `utils/generated/icon-subset.json` avec les seules icônes utilisées.
 - Tourne tout seul avant `dev`, `build`, `generate`, `deploy` et après `install` (hooks `pre*`/`postinstall`).
 - `utils/generated/` est gitignoré, régénéré à chaque fois.
+- Les icônes techno (section stack) passent par un sprite committé : `public/tech-sprite.svg`, généré par `scripts/generate-tech-sprite.mjs` (`npm run tech-sprite:generate`). À relancer après une modification de `constants/techstack.ts`.
 - Pourquoi : les `icons.json` complets des paquets `@iconify-json/*` pèsent jusqu'à ~31 Mo cumulés et faisaient planter `nuxt build`/`nuxt generate` (mémoire). `utils/resolveIcon.ts` ne les lit donc jamais directement.
 
 ## CI & sécurité
@@ -236,6 +236,6 @@ flowchart TD
 
 <!-- releases:start -->
 
-![v1.2.78](https://img.shields.io/badge/v1.2.78-2026--12--14-F97316)
+![v1.2.79](https://img.shields.io/badge/v1.2.79-2026--12--14-F97316)
 
 <!-- releases:end -->

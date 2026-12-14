@@ -14,7 +14,7 @@ description: Design or review a GitHub Actions workflow for this repo — genera
 ## 2. Writing a CI (lint/test) workflow
 
 1. `actions/checkout`
-2. `actions/setup-node` — current major (check with `gh release view`), Node 24 (`engines.node: "24.x.x"`), `cache: npm`
+2. `actions/setup-node` — current major (check with `gh release view`), Node 26 (`engines.node: "26.x"`, as in `.github/workflows/ci.yml`), `cache: npm`
 3. `npm ci`
 4. `npm run lint` / `npm run test`
 

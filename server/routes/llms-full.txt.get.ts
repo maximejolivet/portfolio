@@ -91,8 +91,8 @@ async function buildDocument(locale: Locale): Promise<string> {
 
 > Full-detail companion to /llms.txt: same site, with the actual text of each
 > key section inlined instead of just links, so an agent can read everything
-> in one fetch. The structured/machine-readable alternatives (CV JSON, status
-> JSON) are still listed in /llms.txt rather than repeated here.
+> in one fetch. The machine-readable alternative (status JSON) is still listed
+> in /llms.txt rather than repeated here.
 
 ## About
 
