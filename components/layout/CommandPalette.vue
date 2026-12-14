@@ -235,7 +235,7 @@ onUnmounted(() => {
   <button
     type="button"
     :aria-label="t('commandPalette.toggle')"
-    class="lowercase fixed bottom-5 left-5 z-40 flex min-h-11 items-center gap-1.5 rounded-full border border-border bg-card px-3 py-2 font-mono text-xs text-muted-foreground opacity-40 transition-opacity hover:text-accent-text hover:opacity-100 focus-visible:opacity-100"
+    class="lowercase fixed bottom-5 left-5 z-40 flex min-h-11 items-center gap-1.5 rounded-full border border-border bg-card px-3 py-2 font-mono text-xs text-muted-foreground opacity-40 transition-opacity hover:text-accent-text hover:opacity-100 focus-visible:opacity-100 max-md:size-11 max-md:justify-center max-md:p-0 max-md:opacity-100"
     @click="show"
   >
     <UiAppIcon icon="lucide:search" class="size-3.5" />

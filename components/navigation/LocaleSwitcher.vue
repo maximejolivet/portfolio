@@ -11,7 +11,7 @@ const LOCALES = [
 </script>
 
 <template>
-  <div class="flex h-9 items-stretch border border-border font-mono text-sm">
+  <div class="flex h-9 items-stretch overflow-hidden rounded-full border border-border font-mono text-sm">
     <NuxtLink
       v-for="item in LOCALES"
       :key="item.code"

@@ -9,7 +9,7 @@ const OPTIONS = [
 </script>
 
 <template>
-  <div class="flex h-11 items-stretch border border-border">
+  <div class="flex h-11 items-stretch overflow-hidden rounded-full border border-border">
     <button
       v-for="option in OPTIONS"
       :key="option.value"
