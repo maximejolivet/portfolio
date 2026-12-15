@@ -1,11 +1,11 @@
 # Maxime Jolivet — Portfolio
 
-> Senior full-stack web developer (PHP, JavaScript, Drupal, WordPress, Vue/Nuxt), based in Nantes, France. This site documents his experience, projects, and technical choices — including AI-assisted content, transparently disclosed.
+> Senior full-stack web developer and tech lead (PHP, Symfony, Drupal, WordPress, JavaScript, Vue/Nuxt), based in Nantes, France. This site documents his experience, projects, and technical choices — including AI-assisted content, transparently disclosed.
 
 ## Structured data
 
-- [Status](https://www.maxime.bzh/api/status.json): Machine-readable build/deploy info (app version, commit sha and URL) for external monitoring or tooling.
-- [Full content](https://www.maxime.bzh/llms-full.txt): The same site with the actual text of every key section (experience, tech stack, project case studies) inlined in one file, for agents that want everything without following links. Add `?lang=en` for the English version.
+- [Status](https://www.maxime.bzh/api/status.json): Machine-readable build info (app version, build date, commit sha) for external monitoring or tooling.
+- [Full content](https://www.maxime.bzh/llms-full.txt): The same site with the actual text of every key section (experience, tech stack, personal project case studies) inlined in one file, for agents that want everything without following links. Add `?lang=en` for the English version.
 
 ## Pages
 
@@ -13,10 +13,10 @@
 - [Projects](https://www.maxime.bzh/fr/projets): Case studies (professional and personal).
 - [CV](https://www.maxime.bzh/fr/cv): Full CV as an embedded PDF.
 - [Blog](https://www.maxime.bzh/fr/blog): Technical articles.
+- [Accessibility statement](https://www.maxime.bzh/fr/accessibilite): Accessibility status, the automated audits run (Lighthouse, axe-core, Kastor) and their known limits.
 - [Legal notice / AI disclosure](https://www.maxime.bzh/fr/mentions-legales): Site editor info, and a transparency notice about which AI tools were used on this site, how, and why (Claude Code for development, Nano Banana for one photo retouch).
 
 ## Notes for AI agents
 
-- This site is indexable by traditional search engines by default; a few pages (client project case studies, CV, legal notice, and similar utility pages) carry their own `noindex, nofollow` for confidentiality or because they duplicate content available elsewhere. It welcomes AI agents and LLM-based tools throughout.
+- This site is indexable by traditional search engines by default; a few pages (professional project case studies, the projects list, CV, accessibility statement, legal notice, and similar utility pages) carry their own `noindex, nofollow` for confidentiality or because they duplicate content available elsewhere. It welcomes AI agents and LLM-based tools throughout.
 - French is the primary/default language. English is also available via the `/en/...` URL prefix.
-- The AI disclosure page follows the French government's Système de Design de l'État recommendation on labeling AI-assisted content: https://www.systeme-de-design.gouv.fr/version-courante/fr/a-propos/articles-et-actualites/presence-de-l-ia-dans-les-contenus
