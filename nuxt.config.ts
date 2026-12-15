@@ -300,7 +300,12 @@ export default defineNuxtConfig({
         // constructs its worker from a blob: URL rather than a same-origin file.
         'worker-src': ['\'self\'', 'blob:'],
         'object-src': ['\'none\''],
-        'script-src-attr': ['\'none\''],
+        // Only the hashed handler @nuxt/image injects on SSR images (its fallback
+        // logic); 'none' can't be combined with other sources, so it's replaced.
+        'script-src-attr': [
+          '\'unsafe-hashes\'',
+          '\'sha256-bwK6T5wZVTANitXbrTsel7kl/PyCjCd/Dq5Qoz3imjM=\'',
+        ],
         'frame-src': ['\'self\'', 'https://ia.maxime.bzh'],
         'frame-ancestors': ['\'self\''],
         'upgrade-insecure-requests': true,
