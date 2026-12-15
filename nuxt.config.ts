@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import tailwindcss from '@tailwindcss/vite'
 import type { Plugin } from 'vite'
 import routes from './routes.json'
+import { NUXT_IMAGE_ONERROR_HASH } from './constants/csp'
 
 // Matomo's script and beacon host, allowed in the CSP below. Empty while Matomo is not configured.
 const matomoSources = process.env.NUXT_PUBLIC_MATOMO_URL
@@ -304,7 +305,7 @@ export default defineNuxtConfig({
         // logic); 'none' can't be combined with other sources, so it's replaced.
         'script-src-attr': [
           '\'unsafe-hashes\'',
-          '\'sha256-bwK6T5wZVTANitXbrTsel7kl/PyCjCd/Dq5Qoz3imjM=\'',
+          NUXT_IMAGE_ONERROR_HASH,
         ],
         'frame-src': ['\'self\'', 'https://ia.maxime.bzh'],
         'frame-ancestors': ['\'self\''],
