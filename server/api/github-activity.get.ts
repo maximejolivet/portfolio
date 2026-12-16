@@ -1,3 +1,4 @@
+import type { H3Event } from 'h3'
 import { GITHUB_HEADERS, GITHUB_USERNAME } from '~/constants/github'
 
 interface GitHubEvent {
@@ -38,7 +39,7 @@ async function fetchCommitMessage(repo: string, sha: string): Promise<string | n
   }
 }
 
-async function fetchLatestPushes(): Promise<GitHubActivity[]> {
+async function fetchLatestPushes(event: H3Event): Promise<GitHubActivity[]> {
   if (!GITHUB_USERNAME) return []
 
   try {
@@ -72,11 +73,13 @@ async function fetchLatestPushes(): Promise<GitHubActivity[]> {
   }
   catch (error) {
     console.error('[github-activity] fetch failed', error)
+    // Nitro caches only statuses below 400: an empty list must not outlive the outage.
+    setResponseStatus(event, 502)
     return []
   }
 }
 
 export default defineCachedEventHandler(
-  async () => ({ activity: await fetchLatestPushes() }),
+  async (event) => ({ activity: await fetchLatestPushes(event) }),
   { maxAge: 60 * 30, swr: true },
 )

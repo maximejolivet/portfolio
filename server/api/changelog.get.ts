@@ -51,7 +51,7 @@ function parseCommit(commit: GitHubCommit): ChangelogEntry | null {
 }
 
 export default defineCachedEventHandler(
-  async () => {
+  async (event) => {
     try {
       const commits = await $fetch<GitHubCommit[]>(
         `https://api.github.com/repos/${GITHUB_PORTFOLIO_REPO}/commits`,
@@ -70,6 +70,8 @@ export default defineCachedEventHandler(
     }
     catch (error) {
       console.error('[changelog] fetch failed', error)
+      // Nitro caches only statuses below 400: an empty list must not outlive the outage.
+      setResponseStatus(event, 502)
       return { entries: [] }
     }
   },
