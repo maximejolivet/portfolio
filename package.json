@@ -36,7 +36,7 @@
     "html-encoding-sniffer": "4.0.0",
     "jsdom": "26.1.0",
     "@intlify/shared": "11.5.0",
-    "@intlify/core-base": "11.5.0",
+    "@intlify/core-base": "11.5.2",
     "@intlify/unplugin-vue-i18n": "11.2.9",
     "readdir-glob": "^4.0.0"
   },
