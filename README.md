@@ -236,6 +236,6 @@ flowchart TD
 
 <!-- releases:start -->
 
-![v1.2.92](https://img.shields.io/badge/v1.2.92-2026--12--19-F97316)
+![v1.2.93](https://img.shields.io/badge/v1.2.93-2026--12--19-F97316)
 
 <!-- releases:end -->
