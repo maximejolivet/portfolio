@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { projectsForTech, techKeyword } from '../utils/techProjectMatch'
+import { projectsForTech, techForTag, techKeyword } from '../utils/techProjectMatch'
 
 function project(tags: string[]): { tags: string[] } {
   return { tags }
@@ -38,5 +38,21 @@ describe('projectsForTech', () => {
     const projects = [project(['Revue de code']), project(['Vue'])]
 
     expect(projectsForTech('vue', projects)).toEqual([projects[1]])
+  })
+})
+
+describe('techForTag', () => {
+  it('returns the home-page chip a tag stands for', () => {
+    expect(techForTag('Drupal 10')?.id).toBe('drupal')
+    expect(techForTag('Modern CSS')?.id).toBe('modern-css')
+  })
+
+  it('prefers the earlier home-page category when a tag matches several chips', () => {
+    expect(techForTag('GitHub Copilot')?.id).toBe('github-copilot')
+    expect(techForTag('SEO technique')?.id).toBe('seo-technique')
+  })
+
+  it('returns undefined for a tag with no chip', () => {
+    expect(techForTag('Lando')).toBeUndefined()
   })
 })

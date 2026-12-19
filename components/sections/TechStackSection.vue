@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { NuxtLink } from '#components'
 import { TECH_CATEGORIES } from '~/constants/techstack'
+import { iconStyle, spriteHref } from '~/utils/techIcon'
 
-const { t } = useI18n()
+const { t, te } = useI18n()
 const localePath = useLocalePath()
 const { data: projects } = await useProjects()
 
@@ -39,15 +40,6 @@ const CATEGORY_ICONS: Record<string, string> = {
   watch: 'lucide:telescope',
 }
 
-// These logos ship with no brand color baked in (they rely on currentColor),
-// which renders them plain white/ink instead of a distinct color like their neighbors.
-const ICON_COLOR_OVERRIDES: Record<string, string> = {
-  'github-copilot': '#8957e5',
-  'openai-codex': '#10a37f',
-  'chatgpt': '#ef767a',
-  'vercel': '#e759b6',
-}
-
 // The chip text always uses the category label colour, so it stays readable on the page.
 function tagStyle(categoryIndex: number) {
   const color = LABEL_COLOR_HEX[categoryIndex % LABEL_COLOR_HEX.length]
@@ -57,18 +49,6 @@ function tagStyle(categoryIndex: number) {
     borderColor: `color-mix(in srgb, ${color} 35%, transparent)`,
     backgroundColor: `color-mix(in srgb, ${color} 6%, transparent)`,
   }
-}
-
-// Brand colours only tint the icon (decorative), never the text.
-function iconStyle(itemId: string) {
-  const color = ICON_COLOR_OVERRIDES[itemId]
-  return color ? { color } : undefined
-}
-
-// Icons are referenced from public/tech-sprite.svg (scripts/generate-tech-sprite.mjs) instead of
-// inlined, so the home DOM keeps one <svg> per icon and no path data. Keep the id format in sync.
-function spriteHref(ref: string) {
-  return `/tech-sprite.svg#tech-${ref.replace(':', '-')}`
 }
 
 const caption = computed(() =>
@@ -145,11 +125,11 @@ const caption = computed(() =>
             >
               <use :href="spriteHref(item.icon)" />
             </svg>
-            {{ item.name }}
+            {{ te(`techSection.items.${item.id}`) ? t(`techSection.items.${item.id}`) : item.name }}
             <span
               v-if="matchCounts[item.id]"
-              class="flex size-4 shrink-0 items-center justify-center rounded-full bg-card text-foreground text-xs leading-none"
-            >{{ matchCounts[item.id] }}</span>
+              class="ml-0.5 border-l border-current/35 pl-2 font-mono text-sm leading-none tabular-nums"
+              >{{ matchCounts[item.id] }}</span>
           </component>
         </div>
       </div>

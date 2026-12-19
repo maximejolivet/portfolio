@@ -138,16 +138,103 @@
         "label": "Self-training and skill growth",
         "description": "Learning and hands-on practice through personal projects"
       }
+    },
+    "items": {
+      "php": "PHP",
+      "javascript": "JavaScript",
+      "sql": "SQL",
+      "html": "HTML",
+      "modern-css": "Modern CSS",
+      "vue": "Vue.js",
+      "nuxt": "Nuxt",
+      "tailwind": "Tailwind",
+      "bootstrap": "Bootstrap",
+      "symfony": "Symfony",
+      "laravel": "Laravel",
+      "api-rest": "API REST",
+      "poo": "OOP",
+      "mvc": "MVC architecture",
+      "drupal": "Drupal",
+      "wordpress": "WordPress",
+      "webflow": "Webflow",
+      "mysql": "MySQL",
+      "postgresql": "PostgreSQL",
+      "redis": "Redis",
+      "elasticsearch": "Elasticsearch",
+      "agentic-ai": "Agentic AI",
+      "autoformation": "Self-training",
+      "genai": "Generative AI",
+      "llm": "LLM",
+      "coding-agents": "Coding agents",
+      "mcp": "MCP",
+      "rag": "RAG",
+      "tool-calling": "Tool-calling",
+      "skills": "Skills",
+      "prompt-engineering": "Prompt Engineering",
+      "vector-db": "Vector databases",
+      "github-copilot": "GitHub Copilot",
+      "claude-code": "Claude Code",
+      "cursor": "Cursor",
+      "openai-codex": "OpenAI Codex",
+      "ollama": "Ollama",
+      "chatgpt": "ChatGPT",
+      "claude-ai": "Claude.ai",
+      "docker": "Docker",
+      "cicd": "CI/CD Pipelines",
+      "vercel": "Vercel",
+      "supabase": "Supabase",
+      "firebase": "Firebase",
+      "sentry": "Sentry",
+      "renovate": "Renovate",
+      "owasp": "OWASP",
+      "ssl": "SSL/TLS",
+      "csp": "CSP",
+      "2fa": "2FA",
+      "rgpd": "RGPD",
+      "snyk": "Snyk",
+      "eslint": "ESLint",
+      "prettier": "Prettier",
+      "phpstan": "PHPStan",
+      "rgaa": "RGAA and WCAG accessibility",
+      "core-web-vitals": "Core Web Vitals",
+      "seo-technique": "Technical SEO",
+      "rgesn": "RGESN eco-design",
+      "postman": "Postman",
+      "bruno": "Bruno",
+      "phpunit": "PHPUnit",
+      "playwright": "Playwright",
+      "functional-tests": "Functional tests",
+      "uat": "Functional acceptance testing",
+      "phpstorm": "PhpStorm",
+      "vscode": "Visual Studio Code",
+      "git": "Git",
+      "github": "GitHub",
+      "gitlab": "GitLab",
+      "canva": "Canva",
+      "figma": "Figma",
+      "notion": "Notion",
+      "jira": "Jira",
+      "mantis": "Mantis",
+      "matomo": "Matomo",
+      "google-analytics": "Google Analytics",
+      "seo": "Technical SEO",
+      "linux": "Linux",
+      "shell": "Shell",
+      "macos": "macOS",
+      "composer": "Composer",
+      "java": "Java",
+      "spring-boot": "Spring Boot",
+      "python": "Python",
+      "django": "Django",
+      "react": "React",
+      "angular": "Angular",
+      "typescript": "TypeScript"
     }
   },
   "profileSection": {
     "eyebrow": "Education & profile",
     "educationTitle": "Education",
-    "educationPeriods": [
-      "2020",
-      "2019",
-      "2016"
-    ],
+    "educationPeriods": ["2020", "2019", "2016"],
     "educationTitles": [
       "Drupal Back-End Developer",
       "Master's Expert in Digital Strategy",
@@ -164,12 +251,8 @@
       "Business application software solutions"
     ],
     "languagesTitle": "Languages",
-    "languageNames": [
-      "English"
-    ],
-    "languageDetails": [
-      "Written: intermediate (B1) · Spoken: elementary (A2)"
-    ],
+    "languageNames": ["English"],
+    "languageDetails": ["Written: intermediate (B1) · Spoken: elementary (A2)"],
     "softSkillsTitle": "Soft skills",
     "softSkills": [
       "Autonomous",
@@ -424,10 +507,7 @@
       "editor": {
         "title": "Site publisher",
         "intro": "This site is published on a personal basis by Maxime Jolivet.",
-        "items": [
-          "Name: Maxime Jolivet",
-          "Email: {email}"
-        ]
+        "items": ["Name: Maxime Jolivet", "Email: {email}"]
       },
       "publication": {
         "title": "Publication director",
@@ -436,11 +516,7 @@
       "hosting": {
         "title": "Hosting",
         "intro": "This site is hosted by Vercel Inc., a SaaS hosting platform.",
-        "items": [
-          "340 S Lemon Ave #4133",
-          "Walnut, CA 91789",
-          "USA"
-        ],
+        "items": ["340 S Lemon Ave #4133", "Walnut, CA 91789", "USA"],
         "body": "Site deployment is automated via Vercel's Git integration."
       },
       "technologies": {

@@ -108,7 +108,7 @@ export function installNuxtGlobals() {
     }
   }
   vi.stubGlobal('useState', <T>(_key: string, init: () => T) => vue.ref(init()))
-  vi.stubGlobal('useI18n', () => ({ t: (key: string) => key, locale: vue.ref('fr') }))
+  vi.stubGlobal('useI18n', () => ({ t: (key: string) => key, te: () => false, locale: vue.ref('fr') }))
   vi.stubGlobal('useLocalePath', () => (path: string) => path)
   vi.stubGlobal('useSwitchLocalePath', () => (locale: string) => `/${locale}`)
   vi.stubGlobal('useRoute', () => testRoute)
