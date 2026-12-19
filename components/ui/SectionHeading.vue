@@ -16,7 +16,7 @@ withDefaults(
 <template>
   <div class="mb-10 flex items-center gap-4">
     <!-- A linked icon uses the accent colour, so it reads differently from the plain section icons. -->
-    <NuxtLink v-if="iconTo" :to="iconTo" :aria-label="iconLabel" class="shrink-0 rounded-none">
+    <NuxtLink v-if="iconTo" :to="iconTo" :aria-label="iconLabel" class="shrink-0 rounded-full">
       <UiAppIcon :icon="icon" class="size-8 text-accent-text" />
     </NuxtLink>
     <UiAppIcon
@@ -25,7 +25,7 @@ withDefaults(
       class="size-8 shrink-0"
       :class="diamond === 'mint' ? 'text-mint' : 'text-primary'"
     />
-    <h2 class="font-sans text-[2rem] font-bold leading-[1.1] tracking-tight text-foreground">
+    <h2 class="font-display text-[2rem] font-bold leading-[1.1] tracking-tight text-foreground">
       {{ title }}
     </h2>
     <div class="h-px flex-1 bg-border" />

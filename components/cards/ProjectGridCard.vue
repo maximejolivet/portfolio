@@ -43,7 +43,7 @@ const dotClass = computed(() => (props.project.dot === 'mint' ? 'bg-mint' : 'bg-
         <span class="font-sans text-lg font-bold tracking-[-0.4px] text-foreground">
           {{ project.title }}
         </span>
-        <span class="font-mono text-[0.7812rem] text-subtle">{{ project.year }}</span>
+        <span class="font-mono text-[0.8125rem] text-subtle">{{ project.year }}</span>
       </div>
       <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-muted-foreground">
         <span v-if="project.company">{{ project.company }}</span>

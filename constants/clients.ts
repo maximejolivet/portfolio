@@ -21,7 +21,7 @@ export const CLIENT_SECTORS: ClientSector[] = [
       'Abrisud',
       'Janneau',
       'Artibat',
-      'Groupe Ginger Travaux publics',
+      'Groupe Ginger',
     ],
   },
   {

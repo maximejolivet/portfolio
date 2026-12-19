@@ -20,7 +20,7 @@ const props = withDefaults(
 
 const BASE_CLASSES
   = 'inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap '
-    + 'rounded-full lowercase text-sm font-medium outline-none transition-all disabled:pointer-events-none '
+    + 'rounded-full text-sm font-medium outline-none transition-all disabled:pointer-events-none '
     + 'disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 '
     + '[&_svg:not([class*=\'size-\'])]:size-4 focus-visible:border-ring focus-visible:ring-3 '
     + 'focus-visible:ring-ring/50'

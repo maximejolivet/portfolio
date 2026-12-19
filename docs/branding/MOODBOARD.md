@@ -31,8 +31,8 @@ Palette complète : [COLOR_PALETTE.md](./COLOR_PALETTE.md).
 
 ### Typographies
 
-- **Space Grotesk** — géométrique, chaleureuse dans ses courbes : une signature nette et confiante.
-- **JetBrains Mono** — "outil de précision" : tampon numéroté, étiquette de dossier technique.
+- **Bricolage Grotesque** — grotesque à caractère pour les titres : une signature nette et confiante. **Karla** pour le texte courant.
+- **IBM Plex Mono** — "outil de précision" : tampon numéroté, étiquette de dossier technique.
 
 Échelle complète : [TYPOGRAPHY.md](./TYPOGRAPHY.md).
 
@@ -120,8 +120,8 @@ Full palette: [COLOR_PALETTE.md](./COLOR_PALETTE.md).
 
 ### Typography
 
-- **Space Grotesk** — geometric, warm in its curves: a clean, confident signature.
-- **JetBrains Mono** — "precision tool": numbered stamp, technical file label.
+- **Bricolage Grotesque** — a grotesque with character for headings: a clean, confident signature. **Karla** for running text.
+- **IBM Plex Mono** — "precision tool": numbered stamp, technical file label.
 
 Full scale: [TYPOGRAPHY.md](./TYPOGRAPHY.md).
 

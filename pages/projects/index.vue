@@ -263,7 +263,7 @@ const pageItems = computed(() => {
 
             <details ref="techMenu" class="group relative" @keydown.esc="closeTechMenu">
               <summary
-                class="flex h-11 cursor-pointer list-none items-center gap-2 rounded-none border py-0 pl-4 pr-3.5 font-mono text-xs font-semibold transition-colors [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+                class="flex h-11 cursor-pointer list-none items-center gap-2 rounded-full border py-0 pl-4 pr-3.5 font-mono text-xs font-semibold transition-colors [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
                 :class="
                   selectedTechs.length
                     ? 'border-primary bg-primary text-primary-foreground'
@@ -283,7 +283,7 @@ const pageItems = computed(() => {
                 <label
                   v-for="option in techOptions"
                   :key="option.id"
-                  class="relative flex min-h-11 cursor-pointer items-center gap-3 rounded-none px-2 font-sans text-sm text-foreground hover:bg-muted/40 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-foreground"
+                  class="relative flex min-h-11 cursor-pointer items-center gap-3 rounded-full px-2 font-sans text-sm text-foreground hover:bg-muted/40 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-foreground"
                 >
                   <input
                     type="checkbox"
@@ -294,7 +294,7 @@ const pageItems = computed(() => {
                   >
                   <span
                     aria-hidden="true"
-                    class="flex size-5 shrink-0 items-center justify-center rounded-none border border-border bg-card text-primary-foreground peer-checked:border-primary peer-checked:bg-primary"
+                    class="flex size-5 shrink-0 items-center justify-center rounded-full border border-border bg-card text-primary-foreground peer-checked:border-primary peer-checked:bg-primary"
                   >
                     <UiAppIcon v-if="selectedTechs.includes(option.id)" icon="lucide:check" class="size-3.5" />
                   </span>
@@ -306,7 +306,7 @@ const pageItems = computed(() => {
 
             <details ref="yearMenu" class="group relative" @keydown.esc="closeYearMenu">
               <summary
-                class="flex h-11 cursor-pointer list-none items-center gap-2 rounded-none border py-0 pl-4 pr-3.5 font-mono text-xs font-semibold transition-colors [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+                class="flex h-11 cursor-pointer list-none items-center gap-2 rounded-full border py-0 pl-4 pr-3.5 font-mono text-xs font-semibold transition-colors [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
                 :class="
                   yearFilter === 'all'
                     ? 'border-border text-foreground hover:border-accent hover:text-accent-text'
@@ -325,13 +325,13 @@ const pageItems = computed(() => {
                   v-for="option in yearOptions"
                   :key="option.value"
                   type="button"
-                  class="flex min-h-11 w-full items-center gap-3 rounded-none px-2 text-left font-sans text-sm text-foreground transition-colors hover:bg-muted/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+                  class="flex min-h-11 w-full items-center gap-3 rounded-full px-2 text-left font-sans text-sm text-foreground transition-colors hover:bg-muted/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
                   :aria-pressed="yearFilter === option.value"
                   @click="pickYear(option.value)"
                 >
                   <span
                     aria-hidden="true"
-                    class="flex size-5 shrink-0 items-center justify-center rounded-none border border-border bg-card text-primary-foreground"
+                    class="flex size-5 shrink-0 items-center justify-center rounded-full border border-border bg-card text-primary-foreground"
                     :class="yearFilter === option.value && 'border-primary bg-primary'"
                   >
                     <UiAppIcon v-if="yearFilter === option.value" icon="lucide:check" class="size-3.5" />
@@ -347,7 +347,7 @@ const pageItems = computed(() => {
             <button
               type="button"
               :aria-label="$t('projectsPage.viewList')"
-              class="lowercase flex size-11 items-center justify-center rounded-full border border-border transition-colors cursor-pointer"
+              class="flex size-11 items-center justify-center rounded-full border border-border transition-colors cursor-pointer"
               :class="
                 viewMode === 'list'
                   ? 'border-accent text-accent-text'
@@ -360,7 +360,7 @@ const pageItems = computed(() => {
             <button
               type="button"
               :aria-label="$t('projectsPage.viewGrid')"
-              class="lowercase flex size-11 items-center justify-center rounded-full border border-border transition-colors cursor-pointer"
+              class="flex size-11 items-center justify-center rounded-full border border-border transition-colors cursor-pointer"
               :class="
                 viewMode === 'grid'
                   ? 'border-accent text-accent-text'
@@ -379,7 +379,7 @@ const pageItems = computed(() => {
             v-for="tech in selectedTechItems"
             :key="tech.id"
             type="button"
-            class="lowercase flex min-h-11 items-center gap-1.5 rounded-full border border-border px-3 text-foreground transition-colors hover:border-accent hover:text-accent-text"
+            class="flex min-h-11 items-center gap-1.5 rounded-full border border-border px-3 text-foreground transition-colors hover:border-accent hover:text-accent-text"
             :aria-label="$t('projectsPage.removeTechFilter', { tech: tech.name })"
             @click="removeTech(tech.id)"
           >
@@ -389,7 +389,7 @@ const pageItems = computed(() => {
           <button
             v-if="selectedTechItems.length > 1"
             type="button"
-            class="lowercase rounded-full flex min-h-11 items-center px-2 underline underline-offset-4 hover:text-accent-text"
+            class="rounded-full flex min-h-11 items-center px-2 underline underline-offset-4 hover:text-accent-text"
             @click="setSelectedTechs([])"
           >
             {{ $t('projectsPage.clearAllTechFilters') }}
@@ -419,7 +419,7 @@ const pageItems = computed(() => {
           <button
             type="button"
             :disabled="currentPage === 1"
-            class="lowercase flex size-11 items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors hover:text-accent-text disabled:pointer-events-none disabled:opacity-40"
+            class="flex size-11 items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors hover:text-accent-text disabled:pointer-events-none disabled:opacity-40"
             :aria-label="$t('projectDetail.prev')"
             @click="goToPage(currentPage - 1)"
           >
@@ -431,7 +431,7 @@ const pageItems = computed(() => {
             <button
               v-else
               type="button"
-              class="lowercase flex size-11 items-center justify-center rounded-full border bg-background font-mono text-xs transition-colors"
+              class="flex size-11 items-center justify-center rounded-full border bg-background font-mono text-xs transition-colors"
               :class="
                 item === currentPage
                   ? 'border-accent text-accent-text'
@@ -448,7 +448,7 @@ const pageItems = computed(() => {
           <button
             type="button"
             :disabled="currentPage === totalPages"
-            class="lowercase flex size-11 items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors hover:text-accent-text disabled:pointer-events-none disabled:opacity-40"
+            class="flex size-11 items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors hover:text-accent-text disabled:pointer-events-none disabled:opacity-40"
             :aria-label="$t('projectDetail.next')"
             @click="goToPage(currentPage + 1)"
           >
@@ -462,7 +462,7 @@ const pageItems = computed(() => {
       <UiContainer>
         <section class="flex flex-col items-center gap-4 py-20 text-center">
           <h2
-            class="font-sans text-[2.125rem] font-bold leading-[1.1] tracking-[-1px] text-foreground"
+            class="font-display text-[2.125rem] font-bold leading-[1.1] tracking-[-1px] text-foreground"
           >
             {{ $t('projectsPage.ctaTitle') }}<span class="text-accent-text"> ?</span>
           </h2>

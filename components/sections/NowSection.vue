@@ -42,7 +42,7 @@ const currentMonth = computed(() =>
       <div class="mb-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
         <div class="flex items-center gap-4">
           <UiAppIcon icon="lucide:radio" class="size-8 shrink-0 text-accent-on-panel" />
-          <h2 class="font-sans text-[2rem] font-bold leading-[1.1] tracking-tight">
+          <h2 class="font-display text-[2rem] font-bold leading-[1.1] tracking-tight">
             {{ $t('home.now.sectionTitle') }}
           </h2>
         </div>

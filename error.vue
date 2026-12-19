@@ -13,7 +13,7 @@
     >
       <span class="font-mono text-sm font-bold text-accent-text">404</span>
       <h1
-        class="text-balance font-sans text-[clamp(1.75rem,4vw,2.75rem)] font-bold tracking-[-1px] text-foreground"
+        class="text-balance font-display text-[clamp(1.75rem,4vw,2.75rem)] font-bold tracking-[-1px] text-foreground"
       >
         {{ message }}
       </h1>

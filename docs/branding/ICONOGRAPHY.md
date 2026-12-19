@@ -62,7 +62,7 @@ Usages : navigation (flèches, burger), réseaux sociaux (collection `logos`), s
 ### Emoji
 
 - Un seul en production : 🚧 (`hero.underConstructionNote` : "site toujours en construction 🚧"). Usage ponctuel et fonctionnel (statut honnête, ton décontracté), pas une charte emoji.
-- **Ne pas généraliser.** JetBrains Mono ([TYPOGRAPHY.md](./TYPOGRAPHY.md)) + Lucide couvrent déjà la signalétique légère ; un emoji de plus casse la cohérence vectorielle.
+- **Ne pas généraliser.** IBM Plex Mono ([TYPOGRAPHY.md](./TYPOGRAPHY.md)) + Lucide couvrent déjà la signalétique légère ; un emoji de plus casse la cohérence vectorielle.
 - Besoin d'un marqueur de statut ailleurs → 🚧 ou les pictos `pulse-dot` existants.
 
 ---
@@ -123,5 +123,5 @@ Used for: navigation (arrows, burger), social networks (`logos` collection), sta
 ### Emoji
 
 - Only one ships: 🚧 (`hero.underConstructionNote`: "site toujours en construction 🚧" / "site still under construction 🚧"). One-off, functional use (honest status, casual tone), not an emoji system.
-- **Don't generalize.** JetBrains Mono ([TYPOGRAPHY.md](./TYPOGRAPHY.md)) + Lucide already cover lightweight signaling; another emoji breaks vector consistency.
+- **Don't generalize.** IBM Plex Mono ([TYPOGRAPHY.md](./TYPOGRAPHY.md)) + Lucide already cover lightweight signaling; another emoji breaks vector consistency.
 - Need a status marker elsewhere → 🚧 or the existing `pulse-dot` pictograms.

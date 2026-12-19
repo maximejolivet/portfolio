@@ -146,7 +146,7 @@ useHead({
           <button
             v-if="article"
             type="button"
-            class="lowercase rounded-full inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-muted-foreground transition-colors hover:text-accent-text"
+            class="rounded-full inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-muted-foreground transition-colors hover:text-accent-text"
             :aria-label="$t('blog.share')"
             @click="share"
           >
@@ -166,11 +166,11 @@ useHead({
         <UiEmptyState v-else-if="error" icon="lucide:wifi-off" :message="$t('blog.error')" />
 
         <template v-else-if="article">
-          <span class="font-mono text-[0.7812rem] text-subtle">
+          <span class="font-mono text-[0.8125rem] text-subtle">
             {{ formattedDate }} · {{ $t('blog.readingTime', { minutes: readingTime }) }}
           </span>
           <h1
-            class="mt-3 text-balance font-sans text-[clamp(2.125rem,4.2vw,3.125rem)] font-bold leading-[1.1] tracking-[-1px] text-foreground"
+            class="mt-3 text-balance font-display text-[clamp(2.125rem,4.2vw,3.125rem)] font-bold leading-[1.1] tracking-[-1px] text-foreground"
           >
             {{ title }}
           </h1>

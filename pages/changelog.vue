@@ -105,7 +105,7 @@ const formattedDate = (value: string) =>
             class="group flex flex-col gap-2 border-b border-border py-6 sm:flex-row sm:items-baseline sm:gap-4"
           >
             <div
-              class="flex shrink-0 items-center gap-2 font-mono text-[0.7812rem] text-subtle sm:w-40"
+              class="flex shrink-0 items-center gap-2 font-mono text-[0.8125rem] text-subtle sm:w-40"
             >
               {{ formattedDate(entry.date) }}
             </div>
@@ -113,9 +113,9 @@ const formattedDate = (value: string) =>
               <UiBadge :variant="BADGE_VARIANTS[entry.type]">
                 {{ $t(`changelogPage.types.${entry.type}`) }}
               </UiBadge>
-              <span class="font-mono text-[0.75rem] text-subtle">{{ entry.scope }}</span>
+              <span class="font-mono text-xs text-subtle">{{ entry.scope }}</span>
               <span
-                class="text-pretty font-sans text-[0.9375rem] text-foreground group-hover:text-accent-text"
+                class="text-pretty font-sans text-base text-foreground group-hover:text-accent-text"
               >
                 {{ entry.description }}
               </span>

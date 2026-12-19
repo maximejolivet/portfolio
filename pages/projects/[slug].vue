@@ -97,7 +97,7 @@ useSeoMeta({
 
         <template v-else-if="project">
           <div class="flex flex-wrap items-start justify-between gap-3">
-            <span class="flex flex-wrap items-center gap-2.5 font-mono text-[0.7812rem] text-subtle">
+            <span class="flex flex-wrap items-center gap-2.5 font-mono text-[0.8125rem] text-subtle">
               {{ project.year }} · {{ project.type
               }}<template v-if="project.company"> · {{ project.company }}</template>
             </span>
@@ -115,7 +115,7 @@ useSeoMeta({
           </div>
 
           <h1
-            class="mt-3 text-balance font-sans text-[clamp(2.125rem,4.2vw,3.125rem)] font-bold leading-[1.1] tracking-[-1px] text-foreground"
+            class="mt-3 text-balance font-display text-[clamp(2.125rem,4.2vw,3.125rem)] font-bold leading-[1.1] tracking-[-1px] text-foreground"
           >
             {{ project.title }}
           </h1>
@@ -151,7 +151,7 @@ useSeoMeta({
             :href="project.websiteUrl"
             target="_blank"
             rel="noopener noreferrer nofollow"
-            class="mt-6 inline-flex min-h-11 w-fit items-center gap-1.5 font-mono text-xs font-semibold text-accent-text transition-colors hover:text-primary-text"
+            class="mt-6 inline-flex min-h-11 w-fit items-center gap-1.5 rounded-full border border-accent-text px-4 font-mono text-xs font-semibold text-accent-text transition-colors hover:text-primary-text"
           >
             {{ $t('projectsPage.viewProject') }}
             <UiAppIcon icon="lucide:external-link" class="size-3.5 shrink-0" />
@@ -160,7 +160,7 @@ useSeoMeta({
           <!-- eslint-disable vue/no-v-html -- content is passed through sanitizeHtml() before rendering -->
           <div v-if="hasCaseStudy" class="mt-10 flex flex-col gap-10 pb-16">
             <div v-if="project.contexte" class="flex flex-col gap-2">
-              <h2 class="font-sans text-lg font-bold text-foreground">
+              <h2 class="font-display text-lg font-bold text-foreground">
                 {{ $t('projectDetail.context') }}
               </h2>
               <div
@@ -170,7 +170,7 @@ useSeoMeta({
             </div>
 
             <div v-if="project.solution || project.points.length" class="flex flex-col gap-2">
-              <h2 class="font-sans text-lg font-bold text-foreground">
+              <h2 class="font-display text-lg font-bold text-foreground">
                 {{ $t('projectDetail.solution') }}
               </h2>
               <div
@@ -180,14 +180,14 @@ useSeoMeta({
               />
               <ul
                 v-if="project.points.length"
-                class="mt-2 flex list-disc flex-col gap-1.5 pl-5 font-sans text-[0.9375rem] leading-[1.7] text-muted-foreground"
+                class="mt-2 flex list-disc flex-col gap-1.5 pl-5 font-sans text-base leading-[1.7] text-muted-foreground"
               >
                 <li v-for="point in project.points" :key="point" v-html="sanitizeHtml(point)" />
               </ul>
             </div>
 
             <div v-if="project.resultat" class="flex flex-col gap-2">
-              <h2 class="font-sans text-lg font-bold text-foreground">
+              <h2 class="font-display text-lg font-bold text-foreground">
                 {{ $t('projectDetail.result') }}
               </h2>
               <div
@@ -242,7 +242,7 @@ useSeoMeta({
     <LayoutPageSection v-if="project" bare>
       <UiContainer>
         <section class="flex flex-col items-center gap-4 py-20 text-center">
-          <h2 class="font-sans text-[2.125rem] font-bold leading-[1.1] tracking-[-1px] text-foreground">
+          <h2 class="font-display text-[2.125rem] font-bold leading-[1.1] tracking-[-1px] text-foreground">
             {{ $t('projectsPage.ctaTitle') }}<span class="text-accent-text"> ?</span>
           </h2>
           <div class="flex flex-wrap items-center justify-center gap-6">

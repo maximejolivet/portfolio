@@ -23,7 +23,7 @@
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
 | **Logo**          | Monogramme "M" en chevrons de code, inscrit dans un cercle organique, monochrome (`currentColor`)                          | [LOGO.md](./LOGO.md)                   |
 | **Couleurs**      | Fond neutre chaud (papier jour / ardoise nuit) + cinq couleurs de charte à rôles fixes : **or pâle `#efc78a`** (principal), **menthe `#4fb39c`** (accent décoratif), **terracotta `#e08a5c`** (emphase), **papier `#f3f4f0`**, **encre bleutée `#1d3540`** | [COLOR_PALETTE.md](./COLOR_PALETTE.md) |
-| **Typographie**   | **Space Grotesk** (titres, corps de texte) + **JetBrains Mono** (badges, métadonnées, données)                             | [TYPOGRAPHY.md](./TYPOGRAPHY.md)       |
+| **Typographie**   | **Bricolage Grotesque** (titres, corps de texte) + **IBM Plex Mono** (badges, métadonnées, données)                             | [TYPOGRAPHY.md](./TYPOGRAPHY.md)       |
 | **Formes**        | `rounded-full` pour les actions, `rounded-2xl` pour le contenu, bordures fines plutôt qu'ombres                            | [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md) |
 | **Ton éditorial** | Direct, factuel, anti-jargon marketing, preuve plutôt que promesse                                                         | [BRAND_VOICE.md](./BRAND_VOICE.md)     |
 
@@ -96,7 +96,7 @@
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
 | **Logo**           | "M" monogram built from code chevrons, set inside an organic circle, monochrome (`currentColor`)                          | [LOGO.md](./LOGO.md)                   |
 | **Colors**         | Warm neutral background (paper day / slate night) + five charter colors with fixed roles: **pale gold `#efc78a`** (primary), **mint `#4fb39c`** (decorative accent), **terracotta `#e08a5c`** (emphasis), **paper `#f3f4f0`**, **blue ink `#1d3540`** | [COLOR_PALETTE.md](./COLOR_PALETTE.md) |
-| **Typography**     | **Space Grotesk** (headings, body copy) + **JetBrains Mono** (badges, metadata, data)                                     | [TYPOGRAPHY.md](./TYPOGRAPHY.md)       |
+| **Typography**     | **Bricolage Grotesque** (headings, body copy) + **IBM Plex Mono** (badges, metadata, data)                                     | [TYPOGRAPHY.md](./TYPOGRAPHY.md)       |
 | **Shapes**         | `rounded-full` for actions, `rounded-2xl` for content, thin borders over shadows                                          | [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md) |
 | **Editorial tone** | Direct, factual, anti marketing-jargon, proof over promise                                                                | [BRAND_VOICE.md](./BRAND_VOICE.md)     |
 

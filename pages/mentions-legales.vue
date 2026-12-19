@@ -42,18 +42,18 @@ const ITEM_COUNTS: Partial<Record<(typeof SECTIONS)[number], number>> = {
     <LayoutPageSection bare>
       <UiContainer class="flex max-w-[780px] flex-col gap-10 pb-24">
         <div v-for="section in SECTIONS" :id="section" :key="section" class="scroll-mt-24">
-          <h2 class="mb-2 font-sans text-lg font-bold text-foreground">
+          <h2 class="mb-2 font-display text-lg font-bold text-foreground">
             {{ $t(`legalPage.sections.${section}.title`) }}
           </h2>
 
           <p
 v-if="$te(`legalPage.sections.${section}.intro`)"
-            class="text-pretty font-sans text-[0.9375rem] leading-[1.7] text-muted-foreground"
+            class="text-pretty font-sans text-base leading-[1.7] text-muted-foreground"
 >
             {{ $t(`legalPage.sections.${section}.intro`) }}
           </p>
 
-          <ul v-if="ITEM_COUNTS[section]" class="mt-2 font-sans text-[0.9375rem] leading-[1.7] text-muted-foreground">
+          <ul v-if="ITEM_COUNTS[section]" class="mt-2 font-sans text-base leading-[1.7] text-muted-foreground">
             <li v-for="i in ITEM_COUNTS[section]" :key="i">
               {{ $t(`legalPage.sections.${section}.items.${i - 1}`, { email: CONTACT_EMAIL }) }}
             </li>
@@ -61,14 +61,14 @@ v-if="$te(`legalPage.sections.${section}.intro`)"
 
           <p
 v-if="$te(`legalPage.sections.${section}.body`)"
-            class="mt-2 text-pretty font-sans text-[0.9375rem] leading-[1.7] text-muted-foreground"
+            class="mt-2 text-pretty font-sans text-base leading-[1.7] text-muted-foreground"
 >
             {{ $t(`legalPage.sections.${section}.body`, { email: CONTACT_EMAIL }) }}
           </p>
 
           <p
 v-if="$te(`legalPage.sections.${section}.closing`)"
-            class="mt-2 text-pretty font-sans text-[0.9375rem] leading-[1.7] text-muted-foreground"
+            class="mt-2 text-pretty font-sans text-base leading-[1.7] text-muted-foreground"
 >
             {{ $t(`legalPage.sections.${section}.closing`, { email: CONTACT_EMAIL }) }}
           </p>

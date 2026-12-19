@@ -43,7 +43,7 @@ function onClick(event: MouseEvent) {
     :rel="href ? 'noopener noreferrer' : rel"
     class="relative inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 transition-colors"
     :class="[
-      large ? 'text-sm' : 'text-xs',
+      large ? 'text-base' : 'text-xs',
       isActive ? 'font-bold text-accent-text' : 'text-muted-foreground hover:text-accent-text',
       !iconOnly && [
         'after:absolute after:inset-x-0 after:top-0 after:h-[3px] after:origin-left',

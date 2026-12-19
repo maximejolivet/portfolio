@@ -22,16 +22,6 @@ test.describe('homepage (fr)', () => {
     await expect(page.locator('#projects-list')).toBeAttached()
     expect(errors).toEqual([])
   })
-
-  test('recommendations show both quotes with their signatures', async ({ page }) => {
-    await page.goto('/fr')
-
-    const articles = page.locator('#recommendations article')
-    await articles.first().scrollIntoViewIfNeeded()
-    await expect(articles).toHaveCount(2)
-    await expect(articles.nth(1).locator('img')).toHaveAttribute('src', /id=m3x9/)
-    await expect(articles.nth(0).getByRole('link', { name: /LinkedIn/ })).toBeVisible()
-  })
 })
 
 test.describe('locales', () => {
@@ -39,7 +29,6 @@ test.describe('locales', () => {
     const response = await page.goto('/en')
 
     expect(response?.status()).toBe(200)
-    await expect(page.locator('#recommendations')).toBeAttached()
   })
 })
 

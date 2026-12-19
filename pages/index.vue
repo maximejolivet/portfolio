@@ -55,9 +55,9 @@ useSeoMeta({
     <SectionsHeroSection />
     <SectionsAboutSection />
     <SectionsExperienceSection />
+    <SectionsProfileSection />
     <SectionsTechStackSection />
     <SectionsProjectsSection />
-    <SectionsRecommendationsSection />
     <SectionsNowSection />
     <SectionsSocialLinksSection />
     <SectionsContactSection />

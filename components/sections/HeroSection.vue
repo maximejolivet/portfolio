@@ -164,14 +164,14 @@ const jsonLines = computed<JsonLine[]>(() => {
     <div class="grid md:min-h-[620px] md:grid-cols-[2fr_3fr]">
       <div class="flex flex-col justify-center gap-6 px-4 py-16 md:px-6 lg:px-18">
         <h1
-          class="text-balance font-sans text-[clamp(2.5rem,4.4vw,3.875rem)] font-bold leading-[1.1] tracking-[-1.8px] text-foreground"
+          class="text-balance font-display text-[clamp(2.5rem,4.4vw,3.875rem)] font-bold leading-[1.1] tracking-[-1.8px] text-foreground"
         >
           {{ $t('hero.greeting') }}<span class="text-accent-text">.</span>
         </h1>
         <button
           v-if="chatIntroReady"
           type="button"
-          class="inline-flex min-h-11 w-fit items-center gap-1.5 rounded-none border border-accent/30 tag-surface px-3 py-1.5 font-sans text-xs font-semibold text-accent-text transition-colors hover:bg-accent/20 min-h-10 cursor-pointer"
+          class="inline-flex min-h-11 w-fit items-center gap-1.5 rounded-full border border-accent/30 tag-surface px-3 py-1.5 font-sans text-xs font-semibold text-accent-text transition-colors hover:bg-accent/20 min-h-10 cursor-pointer"
           @click="openChat"
         >
           <UiAppIcon icon="lucide:sparkles" class="size-3.5" />
@@ -208,14 +208,14 @@ const jsonLines = computed<JsonLine[]>(() => {
           <span
             v-for="name in MARQUEE_STACK"
             :key="`${rep}-${name}`"
-            class="whitespace-nowrap pl-8 font-mono text-[0.7812rem] font-semibold tracking-[2px] text-panel-foreground/75"
+            class="whitespace-nowrap pl-8 font-mono text-[0.8125rem] font-semibold tracking-[2px] text-panel-foreground/75"
             >{{ name.toUpperCase() }}</span>
         </div>
       </div>
       </div>
       <button
         type="button"
-        class="lowercase absolute right-4 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-panel-foreground/20 bg-panel-2 text-panel-foreground transition-colors hover:text-accent-on-panel"
+        class="absolute right-4 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-panel-foreground/20 bg-panel-2 text-panel-foreground transition-colors hover:text-accent-on-panel"
         :aria-label="marqueePlaying ? $t('a11y.pauseMarquee') : $t('a11y.playMarquee')"
         :aria-pressed="!marqueePlaying"
         @click="toggleMarquee"

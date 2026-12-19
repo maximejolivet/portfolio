@@ -22,7 +22,7 @@ const detail = computed(() => props.detailOverride || t(`home.now.items.${props.
 
 <template>
   <div class="flex min-w-0 flex-col gap-2.5">
-    <div class="font-mono text-[0.7188rem] font-bold tracking-[1.5px] text-panel-foreground/60">
+    <div class="font-mono text-xs font-bold tracking-[1.5px] text-panel-foreground/60">
       {{ $t(`home.now.items.${item}.label`) }}
     </div>
 
