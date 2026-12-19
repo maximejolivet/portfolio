@@ -120,14 +120,14 @@ const terminalInputRef = ref<HTMLInputElement | null>(null)
 const terminalScrollRef = ref<HTMLDivElement | null>(null)
 
 function scrollTerminalToBottom() {
-  nextTick(() => {
+  void nextTick(() => {
     terminalScrollRef.value?.scrollTo({ top: terminalScrollRef.value.scrollHeight })
   })
 }
 
 function selectTab(tab: Tab) {
   activeTab.value = tab
-  if (tab === 'terminal') nextTick(() => terminalInputRef.value?.focus())
+  if (tab === 'terminal') void nextTick(() => terminalInputRef.value?.focus())
 }
 
 // Clicking a file in the explorer opens it in a tab (once) and shows it.
@@ -218,10 +218,10 @@ function runTerminalCommand(raw: string) {
       terminalLines.value.push({ text: t('terminal.whoami', { role: t('hero.role') }) })
       break
     case 'cv':
-      navigateTo(localePath('/cv'))
+      void navigateTo(localePath('/cv'))
       break
     case 'projects':
-      navigateTo(localePath('projects'))
+      void navigateTo(localePath('projects'))
       break
     case 'skills':
       // One bar per technology used on at least one project. All bars share one scale,
@@ -254,7 +254,7 @@ function runTerminalCommand(raw: string) {
       ).forEach((text) => terminalLines.value.push({ text }))
       break
     case 'contact':
-      navigateTo({ path: localePath('/'), hash: '#contact' })
+      void navigateTo({ path: localePath('/'), hash: '#contact' })
       break
     case 'ia':
       terminalLines.value.push({ text: t('terminal.ia') })
@@ -297,7 +297,7 @@ onMounted(() => {
   if (typeof cmd !== 'string' || !TERMINAL_COMMANDS.includes(cmd as (typeof TERMINAL_COMMANDS)[number])) return
 
   selectTab('terminal')
-  nextTick(() => runTerminalCommand(cmd))
+  void nextTick(() => runTerminalCommand(cmd))
 })
 
 function isIndent(token: JsonToken) {

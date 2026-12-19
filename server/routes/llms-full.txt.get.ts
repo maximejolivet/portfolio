@@ -10,7 +10,7 @@ function stripHtml(html: string | null): string {
   if (!html) return ''
   return html
     .replace(/<\/(p|li)>/g, '\n')
-    .replace(/<[^>]+>/g, '')
+    .replace(/<[^<>]*>/g, '')
     .replace(/&nbsp;/g, ' ')
     .replace(/&amp;/g, '&')
     .replace(/&lt;/g, '<')

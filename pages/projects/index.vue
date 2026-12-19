@@ -27,7 +27,7 @@ function updateQuery(patch: Record<string, string | undefined>) {
   const query = Object.fromEntries(
     Object.entries(merged).filter(([, value]) => value !== undefined),
   )
-  router.push({ query })
+  void router.push({ query })
 }
 
 const categoryFilter = computed<'all' | 'pro' | 'personal'>({
@@ -179,7 +179,7 @@ const resultsAnchor = ref<HTMLElement | null>(null)
 function goToPage(page: number) {
   if (page < 1 || page > totalPages.value || page === currentPage.value) return
   currentPage.value = page
-  nextTick(() => {
+  void nextTick(() => {
     resultsAnchor.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   })
 }

@@ -27,7 +27,7 @@ export default defineNuxtPlugin(() => {
   const track = (path: string) => {
     if (path === lastPath) return
     lastPath = path
-    nextTick(() => {
+    void nextTick(() => {
       _paq.push(['setCustomUrl', `${location.origin}${path}`])
       _paq.push(['setDocumentTitle', document.title])
       _paq.push(['trackPageView'])
@@ -36,5 +36,5 @@ export default defineNuxtPlugin(() => {
 
   const router = useRouter()
   router.afterEach((to) => track(to.fullPath))
-  router.isReady().then(() => track(router.currentRoute.value.fullPath))
+  void router.isReady().then(() => track(router.currentRoute.value.fullPath))
 })

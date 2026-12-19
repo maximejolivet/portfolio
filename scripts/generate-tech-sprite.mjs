@@ -16,7 +16,7 @@ const refs = new Set([
   ...[...section.matchAll(/'(lucide:[a-z0-9-]+)'/g)].map((m) => m[1]),
 ])
 
-const symbols = [...refs].sort().map((ref) => {
+const symbols = [...refs].sort((a, b) => (a < b ? -1 : Number(a > b))).map((ref) => {
   const [prefix, name] = ref.split(':')
   const collection = subset[prefix]
   const icon = collection?.icons?.[name]
