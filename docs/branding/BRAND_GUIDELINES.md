@@ -11,7 +11,7 @@
 ### Les 5 principes graphiques
 
 1. **Cinq couleurs de charte, rôles fixes** : or pâle (principal), menthe (accent décoratif), terracotta (emphase rare), papier (fond), encre bleutée (texte). Les rôles ne changent pas entre jour et nuit ; seules les valeurs s'éclaircissent pour rester lisibles en sombre.
-2. **Deux polices, pas trois** — Space Grotesk = propos, JetBrains Mono = données, jamais interchangeables.
+2. **Trois polices, pas quatre** — Bricolage Grotesque = titres, Karla = texte, IBM Plex Mono = données, jamais interchangeables.
 3. **Actions rondes, contenus arrondis** — `rounded-full` pour ce qui s'actionne, `rounded-2xl` pour ce qui se lit.
 4. **Bordures plutôt qu'ombres** — l'ombre est réservée à l'élévation réelle (éléments flottants).
 5. **Honnêteté visuelle** — un placeholder dit qu'il est un placeholder ; un site en construction le dit.
@@ -75,19 +75,19 @@ Le site ne tranche pas : il documente honnêtement un parcours, chaque visiteur 
 | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
 | **Rigoureux**                 | Code de qualité, palette et typo cohérentes partout, accessibilité pensée (contrastes, focus visibles)                                                                                                   | Rigidité visuelle, absence de personnalité          |
 | **Chaleureux**                | or pâle et terracotta, portrait souriant sur fond or pâle, formulations directes et personnelles ("Bonjour, moi c'est Maxime")                                                                           | Familiarité excessive, ton "startup fun" artificiel |
-| **Technique sans être froid** | JetBrains Mono sur les métadonnées (clin d'œil constant au métier), logo en chevrons de code                                                                                                             | Jargon technique imposé au visiteur non-dev         |
+| **Technique sans être froid** | IBM Plex Mono sur les métadonnées (clin d'œil constant au métier), logo en chevrons de code                                                                                                             | Jargon technique imposé au visiteur non-dev         |
 | **Honnête**                   | Placeholders explicites ("capture - bientôt"), badge "site en construction 🚧", captures brutes sans mockup                                                                                              | Sur-promesse, mise en scène artificielle du travail |
 | **Discret**                   | Site indexable, mais travail client confidentiel : projets `pro`, `/projets`, `/cv` en `noindex, nofollow`, logos clients hors recherche d'images — un support de conversation plutôt qu'une vitrine SEO | Recherche d'audience large                          |
 
 ### Univers graphique
 
 - **Style** — minimalisme fonctionnel à touches chaleureuses. Fond neutre et discret ; le contenu porte le message ; les couleurs de marque guident l'œil (action, focus, statut), jamais décoratives.
-- **Ambiance** — studio de dev senior, pas vitrine d'agence : sobre, net, un peu "terminal chic" (JetBrains Mono, curseur clignotant, points de statut) sans le cliché "hacker" noir/vert néon.
+- **Ambiance** — studio de dev senior, pas vitrine d'agence : sobre, net, un peu "terminal chic" (IBM Plex Mono, curseur clignotant, points de statut) sans le cliché "hacker" noir/vert néon.
 - **Palette** — fond papier / encre bleutée selon le thème, avec les couleurs de marque comme accents ciblés, jamais mélangées décorativement ([COLOR_PALETTE.md](./COLOR_PALETTE.md)).
 - **Formes** — cercles organiques (logo), radius généreux et cohérents (`rounded-2xl` cartes, `rounded-full` actions) — rien d'anguleux.
 - **Densité** — sections aérées (`py-16`/`py-24`) ; la rigueur passe par la clarté, pas l'exhaustivité.
 
-Typographie : duo Space Grotesk / JetBrains Mono, voir [TYPOGRAPHY.md](./TYPOGRAPHY.md).
+Typographie : trio Bricolage Grotesque / Karla / IBM Plex Mono, voir [TYPOGRAPHY.md](./TYPOGRAPHY.md).
 
 ---
 
@@ -96,7 +96,7 @@ Typographie : duo Space Grotesk / JetBrains Mono, voir [TYPOGRAPHY.md](./TYPOGRA
 ### The 5 graphic principles
 
 1. **Five charter colours, fixed roles**: pale gold (primary), mint (decorative accent), terracotta (rare emphasis), paper (background), blue ink (text). Roles never change between day and night; only the values lighten to stay readable on dark.
-2. **Two fonts, not three** — Space Grotesk = prose, JetBrains Mono = data, never interchangeable.
+2. **Three fonts, not four** — Bricolage Grotesque = headings, Karla = text, IBM Plex Mono = data, never interchangeable.
 3. **Round actions, rounded content** — `rounded-full` for anything actionable, `rounded-2xl` for anything readable.
 4. **Borders over shadows** — shadow is reserved for genuine elevation (floating elements).
 5. **Visual honesty** — a placeholder says it's a placeholder; a site under construction says so.
@@ -160,16 +160,16 @@ The site doesn't pick a side: it honestly documents a career, each visitor proje
 | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
 | **Rigorous**                     | Quality code, palette and type consistent everywhere, accessibility built in (contrasts, visible focus)                                                                                                   | Visual rigidity, lack of personality                 |
 | **Warm**                         | pale gold and terracotta, smiling portrait on an pale gold background, direct and personal phrasing ("Hi, I'm Maxime")                                                                                                  | Excessive familiarity, artificial "startup fun" tone |
-| **Technical without being cold** | JetBrains Mono on metadata (a constant nod to the trade), logo built from code chevrons                                                                                                                   | Technical jargon imposed on non-dev visitors         |
+| **Technical without being cold** | IBM Plex Mono on metadata (a constant nod to the trade), logo built from code chevrons                                                                                                                   | Technical jargon imposed on non-dev visitors         |
 | **Honest**                       | Explicit placeholders ("capture coming soon"), "site under construction 🚧" badge, raw captures with no mockup staging                                                                                    | Overpromising, artificially staging the work         |
 | **Discreet**                     | Site indexable, but client work stays confidential: `pro` projects, `/projects`, `/cv` set to `noindex, nofollow`, client logos kept out of image search — a conversation aid rather than an SEO showcase | Chasing broad reach                                  |
 
 ### Visual world
 
 - **Style** — functional minimalism with warm touches. Neutral, discreet background; content carries the message; brand colours guide the eye (action, focus, status), never decorate.
-- **Mood** — a senior dev's studio, not an agency showcase: sober, clean, a touch "terminal chic" (JetBrains Mono, blinking cursor, status dots) without the black/neon-green "hacker" cliché.
+- **Mood** — a senior dev's studio, not an agency showcase: sober, clean, a touch "terminal chic" (IBM Plex Mono, blinking cursor, status dots) without the black/neon-green "hacker" cliché.
 - **Palette** — paper / blue ink background depending on the theme, with the brand colours as targeted accents, never mixed decoratively ([COLOR_PALETTE.md](./COLOR_PALETTE.md)).
 - **Shapes** — organic circles (logo), generous consistent radii (`rounded-2xl` cards, `rounded-full` actions) — nothing angular.
 - **Density** — airy sections (`py-16`/`py-24`); rigor through clarity, not exhaustiveness.
 
-Typography: the Space Grotesk / JetBrains Mono duo, see [TYPOGRAPHY.md](./TYPOGRAPHY.md).
+Typography: the Bricolage Grotesque / Karla / IBM Plex Mono trio, see [TYPOGRAPHY.md](./TYPOGRAPHY.md).

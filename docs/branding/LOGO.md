@@ -47,7 +47,7 @@
 
 | Variante                  | Description                                              | Statut                                                                                                      |
 | ------------------------- | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| **Wordmark (logo + nom)** | "Maxime Jolivet" à côté du monogramme, Space Grotesk 600 | ⚠️ À produire — le monogramme est seul dans la nav, le nom complet est un texte séparé (hero)               |
+| **Wordmark (logo + nom)** | "Maxime Jolivet" à côté du monogramme, Bricolage Grotesque 600 | ⚠️ À produire — le monogramme est seul dans la nav, le nom complet est un texte séparé (hero)               |
 | **Favicon**               | Version simplifiée 16-32px                               | ✅ `public/favicon.ico`, `public/favicon.png`, `public/maxime.svg` — vérifier que le M reste lisible à 16px |
 
 ### Où il apparaît
@@ -88,7 +88,7 @@ downward chevron shapes suggesting code brackets < >, enclosed in a
 slightly organic hand-drawn circle (not a perfect geometric circle),
 flat vector, no gradient, no stroke outline, solid fill only,
 currentColor / single ink color, on white background, professional
-tech-personal-brand aesthetic, warm minimal, Space Grotesk typography
+tech-personal-brand aesthetic, warm minimal, Bricolage Grotesque typography
 family influence, --v 6 --style raw
 ```
 
@@ -152,7 +152,7 @@ flat design, developer personal brand, minimal and confident
 
 | Variant                    | Description                                              | Status                                                                                                  |
 | -------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| **Wordmark (logo + name)** | "Maxime Jolivet" next to the monogram, Space Grotesk 600 | ⚠️ To produce — the monogram stands alone in nav, the full name is separate text (hero)                 |
+| **Wordmark (logo + name)** | "Maxime Jolivet" next to the monogram, Bricolage Grotesque 600 | ⚠️ To produce — the monogram stands alone in nav, the full name is separate text (hero)                 |
 | **Favicon**                | Simplified 16-32px version                               | ✅ `public/favicon.ico`, `public/favicon.png`, `public/maxime.svg` — verify the M stays legible at 16px |
 
 ### Where it appears

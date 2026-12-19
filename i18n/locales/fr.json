@@ -21,7 +21,6 @@
     "home": "Accueil",
     "blog": "Blog",
     "projects": "Projets",
-    "recommendations": "Recommandations",
     "ia": "IA",
     "contact": "Contact",
     "openMenu": "Ouvrir le menu",
@@ -31,19 +30,6 @@
   "theme": {
     "day": "Mode jour",
     "night": "Mode nuit"
-  },
-  "commandPalette": {
-    "toggle": "Ouvrir la palette de commandes",
-    "placeholder": "Tapez une commande ou recherchez...",
-    "noResults": "Aucun résultat",
-    "groupNavigation": "NAVIGATION",
-    "groupActions": "ACTIONS",
-    "ide": "IDE & terminal",
-    "toggleTheme": "Basculer le thème",
-    "switchLanguage": "Changer de langue",
-    "askIa": "Demander à l'IA",
-    "inspect": "Inspecter l'accessibilité",
-    "preferences": "Préférences d'affichage"
   },
   "footer": {
     "taglineRole": "Développeur web full-stack senior",
@@ -154,21 +140,56 @@
       }
     }
   },
-  "recommendationsSection": {
-    "eyebrow": "Recommandations",
-    "imageAlt": "Témoignage (image)",
-    "items": {
-      "thibaut": {
-        "quote": "« J'ai managé Maxime pendant 5 ans chez GINGERMINDS et c'est avec plaisir que je prends le temps de cette recommandation. Maxime, c'est avant tout une énergie positive dans une équipe. Quelqu'un sur qui on peut compter, qui s'implique sincèrement dans les projets et qui crée autour de lui un climat de travail sain et collaboratif. Il a cette capacité assez rare de fédérer sans forcer, d'embarquer les gens naturellement. Techniquement, il sait faire, il a contribué à de nombreux projets clients qui tournent encore aujourd'hui en production (Akena, Vygon, Boralex, PiLeJe, SAUR, Samoa Nantes, LNA Santé…) sur des technos variées. Mais sa vraie valeur ajoutée, c'est sa posture : toujours curieux, toujours dans l'envie de progresser, et surtout toujours attentif aux autres. En 5 ans, je l'ai vu évoluer, gagner en assurance et prendre une vraie place dans la dynamique d'équipe. Maxime rend les projets meilleurs parce qu'il rend les équipes meilleures. Je le recommande chaleureusement. »",
-        "name": "Thibaut Monier",
-        "role": "Directeur des opérations et de production"
-      },
-      "lucie": {
-        "quote": "« J'ai eu le plaisir de travailler aux côtés de Maxime sur plusieurs projets, et je ne peux que recommander sa collaboration. Au-delà de ses compétences techniques solides en tant que développeur web senior, Maxime est un collègue avec qui il est particulièrement agréable de travailler : toujours souriant, fiable, impliqué et sur qui l'on peut réellement compter. Son professionnalisme et son engagement font de lui un membre important dans les équipes projets. Nous avons collaboré sur plusieurs projets, notamment pour PiLeJe, Malakoff Humanis Courtage et Intuis. Maxime a toujours fait preuve de proactivité, n'hésitant pas à prendre contact directement avec les clients pour fluidifier les échanges et faire avancer les sujets plus efficacement. Membre important de la Team Happiness, il a activement contribué au bien-être et à la cohésion interne, et je ne peux que l'en remercier. Maxime est un professionnel complet, engagé et humain, que je recommande sans hésitation. »",
-        "name": "Lucie Magadur",
-        "role": "Directrice des opérations et des projets / Product Owner senior"
-      }
-    }
+  "profileSection": {
+    "eyebrow": "Formation & profil",
+    "educationTitle": "Formations",
+    "educationPeriods": [
+      "2020",
+      "2019",
+      "2016"
+    ],
+    "educationTitles": [
+      "Drupal Développeur Back-End",
+      "Mastère Expert en Stratégie Digitale",
+      "BTS Services informatiques aux organisations"
+    ],
+    "educationOrganizations": [
+      "Trained People",
+      "Digital Campus, Rennes",
+      "Pôle Supérieur La Salle, Rennes"
+    ],
+    "educationDetails": [
+      "",
+      "Conception UI/UX Design et développement web",
+      "Solutions logicielles d'applications métiers"
+    ],
+    "languagesTitle": "Langues",
+    "languageNames": [
+      "Anglais"
+    ],
+    "languageDetails": [
+      "Écrit : intermédiaire (B1) · Oral : élémentaire (A2)"
+    ],
+    "softSkillsTitle": "Savoir-être",
+    "softSkills": [
+      "Autonome",
+      "Méthodique",
+      "Polyvalent",
+      "Curieux",
+      "Créatif",
+      "Esprit d'équipe",
+      "À l'écoute",
+      "Engagé"
+    ],
+    "interestsTitle": "Centres d'intérêt",
+    "interests": [
+      "Badminton",
+      "Vélo",
+      "Voyages culturels, road trips",
+      "Jeux de société",
+      "Musique électronique",
+      "Retrogaming"
+    ]
   },
   "experienceSection": {
     "eyebrow": "Parcours",
@@ -308,6 +329,7 @@
       "subtitleSecondary": "Prompt Engineering · Développeur IA agentique",
       "subtitleTertiary": "AI Engineer · AI Product Engineer",
       "bookCall": "Prendre rendez-vous",
+      "availability": "Ouvert aux opportunités à Rennes",
       "chat": "Discuter avec l'assistant IA",
       "subtitleQuaternary": "PHP, JavaScript · Expert Drupal & WordPress"
     }
@@ -321,16 +343,7 @@
   },
   "cv": {
     "read": "Curriculum vitæ",
-    "download": "Télécharger le PDF",
-    "quickView": {
-      "trigger": "Aperçu 30s",
-      "close": "Fermer",
-      "previously": "Auparavant :",
-      "currentlyAt": "Actuellement :",
-      "jobSearch": "en recherche d'emploi",
-      "qrAlt": "QR code vers ce CV",
-      "qrCaption": "Scannez pour ouvrir ce CV sur votre téléphone"
-    }
+    "download": "Télécharger le PDF"
   },
   "explorer": {
     "close": "Fermer {tab}",
@@ -349,26 +362,6 @@
     "themeDay": "jour",
     "themeNight": "nuit",
     "sudo": "Permission refusée : même en sudo, on ne déploie pas en prod un vendredi soir. 😏"
-  },
-  "inspector": {
-    "title": "Inspecteur d'accessibilité",
-    "intro": "Analyse cette page et signale les problèmes détectables automatiquement. Les contrastes sur fond en image ou en dégradé ne sont pas évalués.",
-    "close": "Fermer l'inspecteur",
-    "rescan": "Relancer l'analyse",
-    "summary": "{fail} échec(s) · {warn} avertissement(s)",
-    "none": "Aucun problème détecté par les contrôles automatiques.",
-    "scrollTo": "aller à l'élément",
-    "categories": {
-      "target": "Cible trop petite",
-      "image": "Image sans alt",
-      "name": "Nom accessible manquant",
-      "contrast": "Contraste insuffisant"
-    },
-    "severity": {
-      "fail": "échec",
-      "warn": "avertissement"
-    },
-    "limits": "Contrôles automatiques, limités à {count} éléments. Ils ne remplacent pas un test manuel au clavier ou avec un lecteur d'écran."
   },
   "preferences": {
     "title": "Préférences d'affichage",
@@ -399,16 +392,6 @@
     },
     "reset": "Réinitialiser",
     "storageNote": "Enregistré dans ce navigateur uniquement."
-  },
-  "shortcuts": {
-    "title": "Raccourcis clavier",
-    "close": "Fermer",
-    "items": [
-      "Afficher cette aide",
-      "Palette de commandes",
-      "Fermer une fenêtre"
-    ],
-    "terminalHint": "Dans le terminal du panneau ci-dessus : help, whoami, cv, projects, contact, ia, theme, sudo, clear, exit"
   },
   "konami": {
     "title": "Code Konami détecté",
@@ -575,5 +558,9 @@
         "Qualité dès le départ : accessibilité RGAA, sécurité et performance pensées avant le déploiement."
       ]
     }
+  },
+  "localeSwitcher": {
+    "france": "France",
+    "unitedStates": "États-Unis"
   }
 }

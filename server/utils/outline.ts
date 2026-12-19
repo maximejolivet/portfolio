@@ -9,9 +9,11 @@ import opentype from 'opentype.js'
 // the outlines at their final coordinates makes opentype.js emit NaN for some glyphs, so we don't.
 export type OutlineWeight = 'medium' | 'semibold'
 
+// medium: body prose (Karla 500). semibold: display text such as names and titles (Bricolage Grotesque 600).
+// Static instances cut from the OFL variable fonts (google/fonts); opentype.js cannot read WOFF2 or variable axes.
 const FONT_FILES: Record<OutlineWeight, string> = {
-  medium: 'fonts/SpaceGrotesk-Medium.ttf',
-  semibold: 'fonts/SpaceGrotesk-SemiBold.ttf',
+  medium: 'fonts/Karla-Medium.ttf',
+  semibold: 'fonts/BricolageGrotesque-SemiBold.ttf',
 }
 
 const cache = new Map<OutlineWeight, Promise<opentype.Font>>()

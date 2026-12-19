@@ -42,7 +42,7 @@ const dotClass = computed(() => (props.project.dot === 'mint' ? 'bg-mint' : 'bg-
         class="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-300 group-hover:bg-black/35"
       >
         <span
-          class="flex size-12 scale-75 items-center justify-center rounded-none bg-background/90 opacity-0 transition-all duration-300 group-hover:scale-100 group-hover:opacity-100"
+          class="flex size-12 scale-75 items-center justify-center rounded-full bg-background/90 opacity-0 transition-all duration-300 group-hover:scale-100 group-hover:opacity-100"
         >
           <UiAppIcon icon="lucide:eye" class="size-5 text-foreground" />
         </span>
@@ -51,7 +51,7 @@ const dotClass = computed(() => (props.project.dot === 'mint' ? 'bg-mint' : 'bg-
 
     <div class="flex min-w-0 flex-1 flex-col gap-2.5 p-5">
       <div class="flex flex-wrap items-start justify-between gap-2">
-        <span class="flex flex-wrap items-center gap-2.5 font-mono text-[0.7812rem] text-subtle">
+        <span class="flex flex-wrap items-center gap-2.5 font-mono text-[0.8125rem] text-subtle">
           {{ project.year }} · {{ project.type
           }}<template v-if="project.company"> · {{ project.company }} </template>
         </span>
@@ -69,7 +69,7 @@ const dotClass = computed(() => (props.project.dot === 'mint' ? 'bg-mint' : 'bg-
       </div>
 
       <h2
-        class="text-balance font-sans text-xl font-bold leading-[1.25] tracking-[-0.4px] text-foreground"
+        class="text-balance font-display text-xl font-bold leading-[1.25] tracking-[-0.4px] text-foreground"
       >
         {{ project.title }}
       </h2>
@@ -83,7 +83,7 @@ const dotClass = computed(() => (props.project.dot === 'mint' ? 'bg-mint' : 'bg-
         </UiBadge>
       </div>
       <span
-        class="mt-1 flex w-fit items-center gap-1.5 font-mono text-xs font-semibold text-accent-text transition-colors group-hover:text-primary-text"
+        class="mt-1 flex w-fit items-center gap-1.5 rounded-full border border-accent-text px-3 py-1.5 font-mono text-xs font-semibold text-accent-text transition-colors group-hover:text-primary-text"
       >
         {{ $t('projectsPage.viewProject') }}
         <UiAppIcon

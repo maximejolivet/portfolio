@@ -21,7 +21,6 @@
     "home": "Home",
     "blog": "Blog",
     "projects": "Projects",
-    "recommendations": "Recommendations",
     "ia": "AI",
     "contact": "Contact",
     "openMenu": "Open menu",
@@ -31,19 +30,6 @@
   "theme": {
     "day": "Day mode",
     "night": "Night mode"
-  },
-  "commandPalette": {
-    "toggle": "Open command palette",
-    "placeholder": "Type a command or search...",
-    "noResults": "No results",
-    "groupNavigation": "NAVIGATION",
-    "groupActions": "ACTIONS",
-    "ide": "IDE & terminal",
-    "toggleTheme": "Toggle theme",
-    "switchLanguage": "Switch language",
-    "askIa": "Ask the AI",
-    "inspect": "Inspect accessibility",
-    "preferences": "Display preferences"
   },
   "footer": {
     "taglineRole": "Senior full-stack web developer",
@@ -154,21 +140,56 @@
       }
     }
   },
-  "recommendationsSection": {
-    "eyebrow": "Recommendations",
-    "imageAlt": "Testimonial (image)",
-    "items": {
-      "thibaut": {
-        "quote": "« I managed Maxime for 5 years at GINGERMINDS and I'm glad to take the time to write this recommendation. Maxime is first and foremost a source of positive energy in a team. Someone you can count on, who genuinely invests in projects and creates a healthy, collaborative working atmosphere around him. He has a rare ability to rally people without forcing it, to bring them along naturally. Technically, he knows his stuff: he contributed to many client projects that are still running in production today (Akena, Vygon, Boralex, PiLeJe, SAUR, Samoa Nantes, LNA Santé…) across varied technologies. But his real added value is his attitude: always curious, always eager to improve, and above all, always attentive to others. Over 5 years, I watched him grow, gain confidence and take a real place in the team dynamic. Maxime makes projects better because he makes teams better. I warmly recommend him. »",
-        "name": "Thibaut Monier",
-        "role": "Director of Operations and Production"
-      },
-      "lucie": {
-        "quote": "« I had the pleasure of working alongside Maxime on several projects, and I can only recommend his collaboration. Beyond his solid technical skills as a senior web developer, Maxime is a colleague who is particularly pleasant to work with: always smiling, reliable, involved, and someone you can truly count on. His professionalism and commitment make him an important member of project teams. We collaborated on several projects, notably for PiLeJe, Malakoff Humanis Courtage and Intuis. Maxime has always shown initiative, not hesitating to contact clients directly to smooth exchanges and move topics forward more efficiently. An important member of the Team Happiness, he actively contributed to well-being and internal cohesion, and I can only thank him for it. Maxime is a complete, committed and human professional, whom I recommend without hesitation. »",
-        "name": "Lucie Magadur",
-        "role": "Director of Operations and Projects / Senior Product Owner"
-      }
-    }
+  "profileSection": {
+    "eyebrow": "Education & profile",
+    "educationTitle": "Education",
+    "educationPeriods": [
+      "2020",
+      "2019",
+      "2016"
+    ],
+    "educationTitles": [
+      "Drupal Back-End Developer",
+      "Master's Expert in Digital Strategy",
+      "BTS Computer Services for Organisations"
+    ],
+    "educationOrganizations": [
+      "Trained People",
+      "Digital Campus, Rennes",
+      "Pôle Supérieur La Salle, Rennes"
+    ],
+    "educationDetails": [
+      "",
+      "UI/UX design and web development",
+      "Business application software solutions"
+    ],
+    "languagesTitle": "Languages",
+    "languageNames": [
+      "English"
+    ],
+    "languageDetails": [
+      "Written: intermediate (B1) · Spoken: elementary (A2)"
+    ],
+    "softSkillsTitle": "Soft skills",
+    "softSkills": [
+      "Autonomous",
+      "Methodical",
+      "Versatile",
+      "Curious",
+      "Creative",
+      "Team spirit",
+      "Good listener",
+      "Committed"
+    ],
+    "interestsTitle": "Interests",
+    "interests": [
+      "Badminton",
+      "Cycling",
+      "Cultural travel, road trips",
+      "Board games",
+      "Electronic music",
+      "Retrogaming"
+    ]
   },
   "experienceSection": {
     "eyebrow": "Career",
@@ -308,6 +329,7 @@
       "subtitleSecondary": "Prompt Engineering · AI Engineer · AI Product Engineer",
       "subtitleTertiary": "PHP, JavaScript · Drupal & WordPress Expert",
       "bookCall": "Book a meeting",
+      "availability": "Open to opportunities in Rennes",
       "subtitleQuaternary": "PHP, JavaScript · Expert Drupal & WordPress",
       "chat": "Chat with the AI assistant"
     }
@@ -321,16 +343,7 @@
   },
   "cv": {
     "read": "Curriculum vitae",
-    "download": "Download PDF",
-    "quickView": {
-      "trigger": "30s overview",
-      "close": "Close",
-      "previously": "Previously:",
-      "currentlyAt": "Currently:",
-      "jobSearch": "looking for a new opportunity",
-      "qrAlt": "QR code to this CV",
-      "qrCaption": "Scan to open this CV on your phone"
-    }
+    "download": "Download PDF"
   },
   "explorer": {
     "close": "Close {tab}",
@@ -349,26 +362,6 @@
     "themeDay": "day",
     "themeNight": "night",
     "sudo": "Permission denied: not even sudo lets you deploy to prod on a Friday night. 😏"
-  },
-  "inspector": {
-    "title": "Accessibility inspector",
-    "intro": "Scans this page and flags problems that can be detected automatically. Contrast over background images or gradients is not evaluated.",
-    "close": "Close the inspector",
-    "rescan": "Run the scan again",
-    "summary": "{fail} failure(s) · {warn} warning(s)",
-    "none": "No problem found by the automatic checks.",
-    "scrollTo": "go to the element",
-    "categories": {
-      "target": "Target too small",
-      "image": "Image without alt",
-      "name": "Missing accessible name",
-      "contrast": "Insufficient contrast"
-    },
-    "severity": {
-      "fail": "failure",
-      "warn": "warning"
-    },
-    "limits": "Automatic checks, limited to {count} elements. They do not replace a manual keyboard or screen reader test."
   },
   "preferences": {
     "title": "Display preferences",
@@ -399,16 +392,6 @@
     },
     "reset": "Reset",
     "storageNote": "Saved in this browser only."
-  },
-  "shortcuts": {
-    "title": "Keyboard shortcuts",
-    "close": "Close",
-    "items": [
-      "Show this help",
-      "Command palette",
-      "Close a dialog"
-    ],
-    "terminalHint": "In the panel's terminal above: help, whoami, cv, projects, contact, ia, theme, sudo, clear, exit"
   },
   "konami": {
     "title": "Konami code detected",
@@ -575,5 +558,9 @@
         "Quality from the start: RGAA accessibility, security and performance designed before release."
       ]
     }
+  },
+  "localeSwitcher": {
+    "france": "France",
+    "unitedStates": "United States"
   }
 }

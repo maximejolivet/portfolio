@@ -1,7 +1,9 @@
 import { fileURLToPath } from 'node:url'
+import vue from '@vitejs/plugin-vue'
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
+  plugins: [vue()],
   test: {
     environment: 'node',
     include: ['test/**/*.spec.ts'],
@@ -14,6 +16,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '~': fileURLToPath(new URL('.', import.meta.url)),
+      '#components': fileURLToPath(new URL('./test/components/nuxt-components.ts', import.meta.url)),
     },
   },
 })

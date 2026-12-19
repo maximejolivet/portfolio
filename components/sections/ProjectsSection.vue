@@ -101,7 +101,7 @@ function titleImageSrc(id: string) {
               class="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-300 group-hover:bg-black/35"
             >
               <span
-                class="flex size-12 scale-75 items-center justify-center rounded-none bg-background/90 opacity-0 transition-all duration-300 group-hover:scale-100 group-hover:opacity-100"
+                class="flex size-12 scale-75 items-center justify-center rounded-full bg-background/90 opacity-0 transition-all duration-300 group-hover:scale-100 group-hover:opacity-100"
               >
                 <UiAppIcon icon="lucide:eye" class="size-5 text-foreground" />
               </span>
@@ -116,13 +116,13 @@ function titleImageSrc(id: string) {
                 height="28"
                 class="project-title-img h-7 min-w-0 max-w-full"
               >
-              <span class="shrink-0 font-mono text-[0.7812rem] text-subtle">{{ project.year }}</span>
+              <span class="shrink-0 font-mono text-[0.8125rem] text-subtle">{{ project.year }}</span>
             </div>
             <div v-if="project.tags.length" class="font-mono text-xs text-muted-foreground">
               {{ project.tags.slice(0, 2).join(' · ') }}
             </div>
             <span
-              class="mt-1 flex w-fit items-center gap-1.5 font-mono text-xs font-semibold text-accent-text transition-colors group-hover:text-primary-text"
+              class="mt-1 flex w-fit items-center gap-1.5 rounded-full border border-accent-text px-3 py-1.5 font-mono text-xs font-semibold text-accent-text transition-colors group-hover:text-primary-text"
             >
               {{ $t('projectsPage.viewProject') }}
               <UiAppIcon

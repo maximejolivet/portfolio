@@ -43,7 +43,7 @@
 | Logo PNG                   | Export du SVG à 512px, 256px, 128px (fond transparent)                              |
 | Logo PDF (vectoriel print) | Supports imprimés (cartes de visite, etc.)                                          |
 | Cartes de visite           | Prompts dans [AI_PROMPTS.md](./AI_PROMPTS.md)                                       |
-| Signature mail             | Nom en Space Grotesk 600, rôle en JetBrains Mono, logo 24px, lien vers le portfolio |
+| Signature mail             | Nom en Bricolage Grotesque 600, rôle en IBM Plex Mono, logo 24px, lien vers le portfolio |
 
 **Réseaux & marketing**
 
@@ -118,7 +118,7 @@ Pattern de `public/` : `[nom-du-fichier]-maximejolivet[-descripteur].{ext}` — 
 | Logo PNG                | SVG export at 512px, 256px, 128px (transparent background)                   |
 | Logo PDF (print vector) | Printed materials (business cards, etc.)                                     |
 | Business cards          | Prompts in [AI_PROMPTS.md](./AI_PROMPTS.md)                                  |
-| Email signature         | Name in Space Grotesk 600, role in JetBrains Mono, 24px logo, portfolio link |
+| Email signature         | Name in Bricolage Grotesque 600, role in IBM Plex Mono, 24px logo, portfolio link |
 
 **Social & marketing**
 

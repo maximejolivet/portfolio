@@ -14,7 +14,7 @@ describe('resolveIcon', () => {
   })
 
   it('resolves a known icon from the generated subset', () => {
-    const icon = resolveIcon('lucide:quote')
+    const icon = resolveIcon('lucide:arrow-right')
     expect(icon.body).not.toBe('')
     expect(icon.width).toBeGreaterThan(0)
     expect(icon.height).toBeGreaterThan(0)

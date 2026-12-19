@@ -15,26 +15,26 @@ function close() {
   preferencesOpen.value = false
 }
 
-const textScaleOptions = TEXT_SCALES
-const motionOptions = MOTION_PREFERENCES
-const contrastOptions = CONTRAST_PREFERENCES
+// Each setting is one line of settings.json: the key is the technical name, the value is a
+// radio group, so the browser handles arrow keys and the single selection.
+const settings = [
+  { key: 'textScale', legend: 'preferences.textScale.label', options: TEXT_SCALES, labels: 'preferences.textScale.options' },
+  { key: 'motion', legend: 'preferences.motion.label', options: MOTION_PREFERENCES, labels: 'preferences.motion.options' },
+  { key: 'contrast', legend: 'preferences.contrast.label', options: CONTRAST_PREFERENCES, labels: 'preferences.contrast.options' },
+] as const
 
-// Each setting is a radio group: the browser handles arrow keys and the single selection.
-const fieldsetClass = 'flex flex-col gap-3 border-t border-panel-foreground/10 pt-5'
-const legendClass = 'text-sm font-semibold text-panel-foreground'
-const optionsClass = 'flex flex-wrap gap-2'
-const optionClass
-  = 'lowercase flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-full border border-panel-foreground/50 px-4 text-sm font-semibold text-panel-foreground transition-colors peer-not-checked:hover:border-accent-on-panel peer-not-checked:hover:text-accent-on-panel whitespace-nowrap peer-checked:border-accent-on-panel peer-checked:bg-accent-on-panel peer-checked:text-panel peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-on-panel'
+const valueClass
+  = 'flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-panel-foreground/40 px-4 font-mono text-sm font-semibold text-panel-foreground transition-colors peer-not-checked:hover:border-accent-on-panel peer-not-checked:hover:text-accent-on-panel peer-checked:border-accent-on-panel peer-checked:bg-accent-on-panel peer-checked:text-panel peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-on-panel whitespace-nowrap'
 </script>
 
 <template>
   <dialog
     ref="dialogRef"
     aria-labelledby="preferences-title"
-    class="m-auto w-[min(92vw,32rem)] border border-panel-foreground/15 bg-panel p-0 font-sans text-panel-foreground shadow-2xl backdrop:bg-black/60"
+    class="m-auto w-[min(92vw,34rem)] border border-panel-foreground/15 bg-panel p-0 font-sans text-panel-foreground shadow-2xl backdrop:bg-black/60"
     @close="close"
   >
-    <!-- Window bar, like the hero editor: the file tab is the panel's identity, not content. -->
+    <!-- Window bar: the file name is the panel's identity, as in the hero editor. -->
     <div class="flex items-center gap-2 border-b border-panel-foreground/10 bg-panel-2 py-1.5 pl-4 pr-1.5">
       <span aria-hidden="true" class="size-2.5 rounded-full bg-red-400/70" />
       <span aria-hidden="true" class="size-2.5 rounded-full bg-yellow-400/70" />
@@ -51,79 +51,49 @@ const optionClass
     </div>
 
     <div class="flex flex-col gap-6 p-6">
-      <div class="flex flex-col gap-1">
-        <h2 id="preferences-title" class="text-xl font-bold tracking-tight">
+      <div class="flex flex-col gap-2">
+        <h2 id="preferences-title" class="font-display text-2xl font-bold tracking-tight">
           {{ t('preferences.title') }}
         </h2>
-        <p class="text-sm text-panel-foreground/80">
+        <p class="text-sm leading-[1.6] text-panel-foreground/80">
           {{ t('preferences.description') }}
         </p>
       </div>
 
-      <fieldset :class="fieldsetClass">
-        <legend :class="legendClass">
-          {{ t('preferences.textScale.label') }}
-        </legend>
-        <div :class="optionsClass">
-          <label v-for="option in textScaleOptions" :key="option" class="contents">
-            <input
-              type="radio"
-              name="textScale"
-              class="peer sr-only"
-              :value="option"
-              :checked="preferences.textScale === option"
-              @change="set('textScale', option)"
-            >
-            <span :class="optionClass">{{ t(`preferences.textScale.options.${option}`) }}</span>
-          </label>
-        </div>
-      </fieldset>
+      <div class="border border-panel-foreground/10 bg-panel-2/50 py-3 font-mono text-sm">
+        <p aria-hidden="true" class="px-4 text-panel-foreground/60">{</p>
 
-      <fieldset :class="fieldsetClass">
-        <legend :class="legendClass">
-          {{ t('preferences.motion.label') }}
-        </legend>
-        <div :class="optionsClass">
-          <label v-for="option in motionOptions" :key="option" class="contents">
-            <input
-              type="radio"
-              name="motion"
-              class="peer sr-only"
-              :value="option"
-              :checked="preferences.motion === option"
-              @change="set('motion', option)"
-            >
-            <span :class="optionClass">{{ t(`preferences.motion.options.${option}`) }}</span>
-          </label>
-        </div>
-      </fieldset>
+        <fieldset v-for="(setting, index) in settings" :key="setting.key" class="flex flex-col gap-2 px-4 py-2">
+          <legend class="flex items-baseline gap-3">
+            <span aria-hidden="true" class="w-6 shrink-0 text-right text-panel-foreground/40">{{ index + 2 }}</span>
+            <span class="text-panel-foreground/80">"{{ setting.key }}":</span>
+            <span class="sr-only">{{ t(setting.legend) }}</span>
+          </legend>
+          <div class="flex flex-wrap gap-2 pl-9">
+            <label v-for="option in setting.options" :key="option" class="contents">
+              <input
+                type="radio"
+                :name="setting.key"
+                class="peer sr-only"
+                :value="option"
+                :checked="preferences[setting.key] === option"
+                @change="set(setting.key, option)"
+              >
+              <span :class="valueClass">"{{ t(`${setting.labels}.${option}`) }}"</span>
+            </label>
+          </div>
+        </fieldset>
 
-      <fieldset :class="fieldsetClass">
-        <legend :class="legendClass">
-          {{ t('preferences.contrast.label') }}
-        </legend>
-        <div :class="optionsClass">
-          <label v-for="option in contrastOptions" :key="option" class="contents">
-            <input
-              type="radio"
-              name="contrast"
-              class="peer sr-only"
-              :value="option"
-              :checked="preferences.contrast === option"
-              @change="set('contrast', option)"
-            >
-            <span :class="optionClass">{{ t(`preferences.contrast.options.${option}`) }}</span>
-          </label>
-        </div>
-      </fieldset>
+        <p aria-hidden="true" class="px-4 text-panel-foreground/60">}</p>
+      </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-panel-foreground/10 pt-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
         <p class="text-xs text-panel-foreground/80">
           {{ t('preferences.storageNote') }}
         </p>
         <button
           type="button"
-          class="lowercase min-h-11 px-2 text-sm font-semibold text-accent-on-panel underline underline-offset-4 decoration-2 transition-colors hover:text-panel-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-on-panel"
+          class="min-h-11 px-2 text-sm font-semibold text-accent-on-panel underline underline-offset-4 decoration-2 transition-colors hover:text-panel-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-on-panel"
           @click="reset"
         >
           {{ t('preferences.reset') }}

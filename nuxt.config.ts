@@ -1,7 +1,6 @@
 import { execSync } from 'node:child_process'
-import { readdirSync, readFileSync } from 'node:fs'
 import tailwindcss from '@tailwindcss/vite'
-import type { Plugin } from 'vite'
+import { pdfjsViewerData } from '@missing-elements/pdfjs-viewer/vite'
 import routes from './routes.json'
 import { NUXT_IMAGE_ONERROR_HASH } from './constants/csp'
 
@@ -9,63 +8,6 @@ import { NUXT_IMAGE_ONERROR_HASH } from './constants/csp'
 const matomoSources = process.env.NUXT_PUBLIC_MATOMO_URL
   ? [new URL(process.env.NUXT_PUBLIC_MATOMO_URL).origin]
   : []
-
-// pdfjs-viewer-element resolves its own pdf.js core module, viewer module
-// and both theme stylesheets with `new URL("./file", "" + import.meta.url)`.
-// The string concatenation is deliberate upstream (it avoids bundlers that
-// don't support import.meta.url at all), but it defeats Vite's static
-// analysis, which only recognizes the literal `new URL(<string>,
-// import.meta.url)` form - so these four never get bundled/hashed/copied,
-// and 404 in production (dev works because the package isn't pre-bundled,
-// see vite.optimizeDeps.exclude below, so import.meta.url still points at
-// the real node_modules files). Rewriting the concatenation away lets Vite
-// recognize the pattern and treat these exactly like any other bundled
-// asset - copying them into the output with a normal content hash - same
-// as everything else in the app. The worker file has its own explicit
-// worker-src override for an unrelated Safari issue (see pages/cv.vue) and
-// isn't affected by this either way.
-function fixPdfjsViewerElementAssetUrls(): Plugin {
-  return {
-    name: 'fix-pdfjs-viewer-element-asset-urls',
-    transform(code, id) {
-      if (!id.includes('pdfjs-viewer-element') || !code.includes('+import.meta.url)')) return
-      return code.replace(
-        /new URL\("\.\/([^"]+)",\s*""\s*\+\s*import\.meta\.url\)/g,
-        'new URL("./$1", import.meta.url)',
-      )
-    },
-  }
-}
-
-// viewer.css (bundled by the plugin above) references its toolbar icons
-// with plain relative `url(images/foo.svg)`, resolved by the browser
-// against viewer.css's own served location - so those icons need to exist,
-// unhashed, in an images/ folder next to it. Vite's CSS asset pipeline only
-// rewrites url() in CSS it imports as a module; a CSS file only reached via
-// new URL() (as this one is) is copied as an opaque blob, so those
-// references are never seen or rewritten. Emitting the source images
-// directly as build assets is the one mechanism guaranteed to land them in
-// the real output next to every other bundled asset. Build-only (`apply:
-// 'build'`): this.emitFile() isn't supported in dev/serve mode, and isn't
-// needed there either - the package is excluded from optimizeDeps (see
-// vite.optimizeDeps.exclude below), so dev serves it straight from
-// node_modules, images included.
-function copyPdfjsViewerImages(): Plugin {
-  return {
-    name: 'copy-pdfjs-viewer-images',
-    apply: 'build',
-    buildStart() {
-      const dir = 'node_modules/pdfjs-viewer-element/dist/images'
-      for (const file of readdirSync(dir)) {
-        this.emitFile({
-          type: 'asset',
-          fileName: `_nuxt/images/${file}`,
-          source: readFileSync(`${dir}/${file}`),
-        })
-      }
-    },
-  }
-}
 
 function resolveCommitSha(): string {
   if (process.env.VERCEL_GIT_COMMIT_SHA) return process.env.VERCEL_GIT_COMMIT_SHA
@@ -92,7 +34,8 @@ export default defineNuxtConfig({
     '@nuxtjs/i18n',
     '@nuxtjs/sitemap',
     '@nuxt/image',
-    '@nuxtjs/google-fonts',
+    '@nuxt/fonts',
+    '@pinia/nuxt',
   ],
 
   devtools: {
@@ -140,7 +83,7 @@ export default defineNuxtConfig({
   },
 
   routeRules: {
-    // pdfjs-viewer-element bootstraps its viewer by injecting unnonced inline
+    // @missing-elements/pdfjs-viewer bootstraps its viewer by injecting unnonced inline
     // <script> tags into an internal srcdoc iframe. Chrome/Firefox allow this
     // via 'strict-dynamic' (script-inserted scripts inherit trust), but Safari
     // doesn't implement 'strict-dynamic' at all, and the global nonce disables
@@ -157,6 +100,9 @@ export default defineNuxtConfig({
             'script-src': [
               '\'self\'',
               '\'unsafe-inline\'',
+              // pdf.js compiles its WASM decoders (ICC, JBIG2, JPX) from the viewer: allows
+              // WebAssembly compilation only, not eval. Limited to the two CV routes.
+              '\'wasm-unsafe-eval\'',
               'https://ia.maxime.bzh',
               ...matomoSources,
             ],
@@ -171,6 +117,9 @@ export default defineNuxtConfig({
             'script-src': [
               '\'self\'',
               '\'unsafe-inline\'',
+              // pdf.js compiles its WASM decoders (ICC, JBIG2, JPX) from the viewer: allows
+              // WebAssembly compilation only, not eval. Limited to the two CV routes.
+              '\'wasm-unsafe-eval\'',
               'https://ia.maxime.bzh',
               ...matomoSources,
             ],
@@ -187,12 +136,12 @@ export default defineNuxtConfig({
   experimental: {
     viewTransition: true,
   },
-  compatibilityDate: '2026-12-14',
+  compatibilityDate: '2026-12-19',
 
   vite: {
-    plugins: [tailwindcss(), fixPdfjsViewerElementAssetUrls(), copyPdfjsViewerImages()],
+    plugins: [tailwindcss(), pdfjsViewerData()],
     optimizeDeps: {
-      exclude: ['pdfjs-viewer-element'],
+      exclude: ['@missing-elements/pdfjs-viewer'],
     },
   },
 
@@ -218,16 +167,12 @@ export default defineNuxtConfig({
     },
   },
 
-  googleFonts: {
-    download: true,
-    display: 'swap',
-    families: {
-      'Space Grotesk': [500, 600, 700],
-      'JetBrains Mono': {
-        wght: [400, 500, 700],
-        ital: [400],
-      },
-    },
+  fonts: {
+    families: [
+      { name: 'Bricolage Grotesque', provider: 'google', weights: [600, 700], display: 'swap' },
+      { name: 'Karla', provider: 'google', weights: [400, 500, 600], display: 'swap' },
+      { name: 'IBM Plex Mono', provider: 'google', weights: [400, 500], display: 'swap' },
+    ],
   },
   i18n: {
     baseUrl: 'https://www.maxime.bzh',
@@ -297,7 +242,7 @@ export default defineNuxtConfig({
         'font-src': ['\'self\'', 'data:'],
         // worker-src => explicit, since Safari/WebKit doesn't reliably fall back
         // to script-src for Worker construction when this is left unset -
-        // needed for pdf.js's worker on /cv (pdfjs-viewer-element), which
+        // needed for pdf.js's worker on /cv (@missing-elements/pdfjs-viewer), which
         // constructs its worker from a blob: URL rather than a same-origin file.
         'worker-src': ['\'self\'', 'blob:'],
         'object-src': ['\'none\''],

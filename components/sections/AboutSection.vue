@@ -24,7 +24,7 @@ const tagKeys = [
     <div class="grid items-start gap-14 md:grid-cols-[1.15fr_.85fr]">
       <div class="flex flex-col gap-5">
         <h3
-          class="text-balance font-sans text-[1.5rem] font-bold leading-[1.35] tracking-[-0.4px] text-foreground"
+          class="text-balance font-display text-[1.5rem] font-bold leading-[1.35] tracking-[-0.4px] text-foreground"
         >
           {{ $t('aboutSection.titleStart') }}
           <span class="text-primary-text">{{ $t('aboutSection.titleHighlight') }}</span>{{ $t('aboutSection.titleEnd') }}
@@ -52,7 +52,7 @@ const tagKeys = [
           <span
             v-for="key in tagKeys"
             :key="key"
-            class="rounded-none border border-border px-3 py-1 font-mono text-[0.7812rem] text-muted-foreground"
+            class="rounded-full border border-border px-3 py-1 font-mono text-[0.8125rem] text-muted-foreground"
           >
             {{ $t(`aboutSection.tags.${key}`) }}
           </span>
@@ -75,9 +75,9 @@ const tagKeys = [
           <NuxtLink
             :to="{ path: $localePath('mentions-legales'), hash: '#ai' }"
             rel="nofollow"
-            class="absolute bottom-3 right-3 z-10 flex w-fit items-center gap-2 rounded-none bg-foreground py-1.5 pl-1.5 pr-4 text-background shadow-lg transition-colors hover:bg-foreground/85"
+            class="absolute bottom-3 right-3 z-10 flex w-fit items-center gap-2 rounded-full bg-foreground py-1.5 pl-1.5 pr-4 text-background shadow-lg transition-colors hover:bg-foreground/85"
           >
-            <span class="flex size-8 shrink-0 items-center justify-center rounded-none bg-white">
+            <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-white">
               <UiAppIcon icon="ri:sparkling-2-line" class="size-5 text-accent-text" />
             </span>
             <span class="font-mono text-base font-bold leading-none tracking-wide">

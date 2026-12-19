@@ -354,9 +354,6 @@ const renderLines = computed(() => {
   })
 })
 
-// Set by the command palette while it or the site inspector window is open: the typing waits.
-const overlayOpen = useState<boolean>('overlay-window-open', () => false)
-
 let rafId = 0
 
 function animateTyping() {
@@ -365,10 +362,6 @@ function animateTyping() {
   let lastTick = 0
 
   function step(now: number) {
-    if (overlayOpen.value) {
-      rafId = requestAnimationFrame(step)
-      return
-    }
     if (now - lastTick >= TICK_MS) {
       visibleChars.value = Math.min(visibleChars.value + CHARS_PER_TICK, totalLength.value)
       lastTick = now
@@ -474,10 +467,6 @@ function animateFile() {
   fileVisibleChars.value = 0
   let lastTick = 0
   const step = (now: number) => {
-    if (overlayOpen.value) {
-      fileRafId = requestAnimationFrame(step)
-      return
-    }
     if (now - lastTick >= TICK_MS) {
       fileVisibleChars.value = Math.min(fileVisibleChars.value + CHARS_PER_TICK, fileTotalLength.value)
       lastTick = now
@@ -522,7 +511,7 @@ onUnmounted(() => {
           <button
             v-if="entry.type === 'file' && entry.id"
             type="button"
-            class="lowercase flex w-full items-center gap-1.5 rounded-full px-1 py-0.5 text-left leading-5 transition-colors hover:text-panel-foreground"
+            class="flex w-full items-center gap-1.5 rounded-full px-1 py-0.5 text-left leading-5 transition-colors hover:text-panel-foreground"
             :class="entry.id === activeTab ? 'bg-panel-foreground/10 text-accent-on-panel' : 'text-panel-foreground/60'"
             :style="{ paddingLeft: `${entry.depth * 0.75 + 0.25}rem` }"
             :aria-current="entry.id === activeTab ? 'true' : undefined"
@@ -536,7 +525,7 @@ onUnmounted(() => {
           </button>
           <div
             v-else
-            class="flex items-center gap-1.5 rounded-none px-1 py-0.5 leading-5 text-panel-foreground/60"
+            class="flex items-center gap-1.5 rounded-full px-1 py-0.5 leading-5 text-panel-foreground/60"
             :style="{ paddingLeft: `${entry.depth * 0.75 + 0.25}rem` }"
           >
             <UiAppIcon icon="lucide:folder" class="size-3.5 shrink-0" />
@@ -556,7 +545,7 @@ onUnmounted(() => {
           >
             <button
               type="button"
-              class="lowercase rounded-full flex min-h-11 items-center gap-2 px-3.5 py-2 font-mono text-xs"
+              class="rounded-full flex min-h-11 items-center gap-2 px-3.5 py-2 font-mono text-xs"
               :aria-current="activeTab === tab ? 'true' : undefined"
               @click="selectTab(tab)"
             >
@@ -570,7 +559,7 @@ onUnmounted(() => {
             <button
               v-if="tab !== 'terminal'"
               type="button"
-              class="lowercase rounded-full flex size-11 items-center justify-center pr-1 text-panel-foreground/60 hover:text-panel-foreground"
+              class="rounded-full flex size-11 items-center justify-center pr-1 text-panel-foreground/60 hover:text-panel-foreground"
               :aria-label="$t('explorer.close', { tab: tabLabel(tab) })"
               @click="closeTab(tab)"
             >
@@ -581,7 +570,7 @@ onUnmounted(() => {
 
         <div
           v-if="activeTab === 'profile.json'"
-          class="min-h-0 flex-1 overflow-auto py-8 pl-4 [contain:paint] font-mono text-[clamp(0.7812rem,1vw,0.9375rem)] leading-[2.05] md:pl-6"
+          class="min-h-0 flex-1 overflow-auto py-8 pl-4 [contain:paint] font-mono text-[clamp(0.8125rem,1vw,0.9375rem)] leading-[2.05] md:pl-6"
         >
           <div
             v-for="(line, i) in renderLines"
@@ -622,7 +611,7 @@ onUnmounted(() => {
 
         <div
           v-else-if="activeTab !== 'terminal'"
-          class="min-h-0 flex-1 overflow-auto py-8 pl-4 [contain:paint] font-mono text-[clamp(0.7812rem,1vw,0.9375rem)] leading-[2.05] md:pl-6"
+          class="min-h-0 flex-1 overflow-auto py-8 pl-4 [contain:paint] font-mono text-[clamp(0.8125rem,1vw,0.9375rem)] leading-[2.05] md:pl-6"
         >
           <div v-for="(line, i) in fileRenderLines" v-show="line.started" :key="i" class="flex">
             <span class="mr-5 inline-block w-6 shrink-0 text-right text-panel-foreground/60">{{ i + 1 }}</span>

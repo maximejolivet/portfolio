@@ -39,7 +39,7 @@ function onItemClick(item: NavItem, event: MouseEvent) {
     <button
       ref="toggleEl"
       type="button"
-      class="lowercase flex size-11 items-center justify-center rounded-full border border-border text-foreground"
+      class="flex size-11 items-center justify-center rounded-full border border-border text-foreground"
       :aria-label="isOpen ? $t('nav.closeMenu') : $t('nav.openMenu')"
       :aria-expanded="isOpen"
       :aria-controls="isOpen ? 'mobile-menu-panel' : undefined"
@@ -75,7 +75,7 @@ function onItemClick(item: NavItem, event: MouseEvent) {
           :href="item.href"
           :target="item.href && !item.openChat ? '_blank' : undefined"
           :rel="item.href ? 'noopener noreferrer' : item.rel"
-          class="flex min-h-11 items-center gap-2.5 rounded-none px-3.5 py-3 font-mono text-xs font-semibold transition-colors"
+          class="flex min-h-11 items-center gap-2.5 rounded-full px-3.5 py-3 font-mono text-xs font-semibold transition-colors"
           :class="
             isActive(item)
               ? 'bg-primary text-primary-foreground'

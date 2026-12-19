@@ -146,7 +146,7 @@ Tailles : `default` (36px), `xs` (24px), `sm` (32px), `lg` (40px), `icon`/`icon-
 
 #### Badges / Tags
 
-`Badge.vue` : `rounded-full border px-2 py-0.5`, forcé en `font-mono text-[0.7812rem] font-medium tracking-wide normal-case` — **toujours monospace, jamais de majuscules forcées** (déviation assumée du défaut shadcn). Variant par défaut : `outline`.
+`Badge.vue` : `rounded-full border px-2 py-0.5`, forcé en `font-mono text-[0.8125rem] font-medium tracking-wide normal-case` — **toujours monospace, jamais de majuscules forcées** (déviation assumée du défaut shadcn). Variant par défaut : `outline`.
 
 | Variant              | Usage                        |
 | -------------------- | ---------------------------- |
@@ -220,8 +220,9 @@ _(Pas de composant Alert dédié actuellement.)_ Recommandation basée sur `--co
 
 ```css
 @theme inline {
-  --font-sans: 'Space Grotesk', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-sans: 'Karla', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.4;
@@ -395,7 +396,7 @@ Sizes: `default` (36px), `xs` (24px), `sm` (32px), `lg` (40px), `icon`/`icon-xs`
 
 #### Badges / Tags
 
-`Badge.vue`: `rounded-full border px-2 py-0.5`, forced to `font-mono text-[0.7812rem] font-medium tracking-wide normal-case` — **always monospace, never forced uppercase** (a deliberate deviation from the shadcn default). Default variant: `outline`.
+`Badge.vue`: `rounded-full border px-2 py-0.5`, forced to `font-mono text-[0.8125rem] font-medium tracking-wide normal-case` — **always monospace, never forced uppercase** (a deliberate deviation from the shadcn default). Default variant: `outline`.
 
 | Variant               | Usage                       |
 | --------------------- | --------------------------- |

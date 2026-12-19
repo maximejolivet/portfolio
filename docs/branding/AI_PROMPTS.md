@@ -11,7 +11,7 @@
    - Midjourney : `--sref` (style de référence) une fois quelques rendus validés / once a few outputs are validated.
    - Flux/SD : concaténer directement au prompt / concatenate directly.
 2. **FR** Ajouter le prompt du livrable (sections ci-dessous). **EN** Add the deliverable's prompt (sections below).
-3. **FR** Remplacer tout texte généré par le vrai texte (Space Grotesk / JetBrains Mono) en post-production — l'IA gère mal la typo. **EN** Replace any generated text with real text (Space Grotesk / JetBrains Mono) in post — AI handles typography poorly.
+3. **FR** Remplacer tout texte généré par le vrai texte (Bricolage Grotesque / IBM Plex Mono) en post-production — l'IA gère mal la typo. **EN** Replace any generated text with real text (Bricolage Grotesque / IBM Plex Mono) in post — AI handles typography poorly.
 4. **FR** Comparer les couleurs aux HEX exacts ([COLOR_PALETTE.md](./COLOR_PALETTE.md)) et corriger — les moteurs dérivent presque toujours. **EN** Compare colors to exact HEX ([COLOR_PALETTE.md](./COLOR_PALETTE.md)) and correct — engines almost always drift.
 5. **FR** Vérifier contre [TYPOGRAPHY.md](./TYPOGRAPHY.md) et [BRAND_GUIDELINES.md](./BRAND_GUIDELINES.md). **EN** Check against [TYPOGRAPHY.md](./TYPOGRAPHY.md) and [BRAND_GUIDELINES.md](./BRAND_GUIDELINES.md).
 
@@ -22,8 +22,8 @@
 ```
 Brand color palette: warm paper background #f3f4f0 (or deep slate #152833 for dark mode), blue ink #1d3540 text, pale gold #efc78a primary
 accent, menthe blue #4fb39c secondary accent, terracotta #e08a5c
-alert only. Typography feel: geometric sans-serif (Space Grotesk-like)
-for headings, monospace (JetBrains Mono-like) for data/labels. Flat
+alert only. Typography feel: geometric sans-serif (Bricolage Grotesque-like)
+for headings, monospace (IBM Plex Mono-like) for data/labels. Flat
 design, no gradients, no drop shadows, generous rounded corners
 (16px+), thin 1px borders, organic circular logo motif. Warm,
 minimal, technical-but-approachable senior developer personal brand.
@@ -40,7 +40,7 @@ Minimalist single-color monogram logo, letter "M" abstracted into two
 downward chevron shapes suggesting code brackets < >, enclosed in a
 slightly organic hand-drawn circle, flat vector, solid fill only, no
 gradient, no stroke outline, currentColor single-tone, professional
-tech-personal-brand aesthetic, Space Grotesk typography influence
+tech-personal-brand aesthetic, Bricolage Grotesque typography influence
 ```
 
 _(Bibliothèque complète et variantes : [LOGO.md](./LOGO.md))_

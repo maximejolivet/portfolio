@@ -2,9 +2,8 @@
 import { NAV_ITEMS } from '~/constants/nav'
 import { AVAILABILITY_STATUS } from '~/constants/contact'
 
-// The header shows the main text links only. The logo already leads home, so the home icon and
-// the recommendations link (mobile menu only) are left out.
-const HEADER_ITEMS = NAV_ITEMS.filter((item) => item.id !== 'recommendations' && !item.iconOnly)
+// The header shows the main text links only. The logo already leads home, so the home icon is left out.
+const HEADER_ITEMS = NAV_ITEMS.filter((item) => !item.iconOnly)
 
 const localePath = useLocalePath()
 
@@ -55,7 +54,7 @@ onUnmounted(() => {
         </span>
       </div>
 
-      <div class="flex items-stretch gap-4 font-mono text-sm md:gap-0">
+      <div class="flex items-stretch gap-4 font-mono text-base md:gap-0">
         <nav class="hidden items-stretch md:flex">
           <NavigationNavLink
             v-for="item in HEADER_ITEMS"
@@ -83,12 +82,10 @@ onUnmounted(() => {
         <NuxtLink
           :to="localePath('/cv')"
           rel="nofollow"
-          class="my-auto hidden min-h-11 items-center rounded-full border border-primary bg-primary px-6 py-2 lowercase font-sans font-semibold text-primary-foreground transition-colors hover:bg-primary/90 md:flex"
+          class="my-auto hidden min-h-11 items-center rounded-full border border-primary bg-primary px-6 py-2 font-sans font-semibold text-primary-foreground transition-colors hover:bg-primary/90 md:flex"
         >
           {{ $t('cv.read') }}
         </NuxtLink>
-
-        <NavigationLocaleSwitcher class="my-auto hidden md:ml-6 md:flex" />
 
         <NavigationMobileMenu class="my-auto" />
       </div>

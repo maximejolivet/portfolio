@@ -13,7 +13,7 @@ import { SOCIAL_LINKS } from '~/constants/social'
       $t('home.contact.eyebrow')
     }}</span>
     <h2
-      class="text-balance font-sans text-[clamp(2.375rem,4.6vw,3.5rem)] font-bold leading-[1.05] tracking-[-1.8px] text-foreground"
+      class="text-balance font-display text-[clamp(2.375rem,4.6vw,3.5rem)] font-bold leading-[1.05] tracking-[-1.8px] text-foreground"
     >
       {{ $t('home.contact.title') }}<span class="text-accent-text">.</span>
     </h2>
@@ -39,7 +39,7 @@ import { SOCIAL_LINKS } from '~/constants/social'
         :href="social.href"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex min-h-11 items-center gap-1 font-mono text-[0.875rem] font-semibold text-muted-foreground hover:text-accent-text"
+        class="inline-flex min-h-11 items-center gap-1 font-mono text-base font-semibold text-muted-foreground hover:text-accent-text"
       >
         {{ social.label }}
         <UiAppIcon icon="lucide:external-link" class="size-3.5" />

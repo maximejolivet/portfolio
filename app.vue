@@ -24,14 +24,11 @@ useHead({
 </script>
 
 <template>
-  <div aria-hidden="true" class="column-grid" />
   <NuxtLayout>
     <NuxtPage />
   </NuxtLayout>
   <LayoutCustomCursor v-if="!preferencesOpen" />
-  <LayoutCommandPalette />
   <LayoutPreferencesPanel v-if="preferencesOpen" />
-  <LayoutShortcutsOverlay />
   <LayoutKonamiEasterEgg />
   <LayoutFloatingActions />
 </template>

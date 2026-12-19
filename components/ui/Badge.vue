@@ -28,7 +28,7 @@ const BASE_CLASSES
       cn(
         BASE_CLASSES,
         VARIANT_CLASSES[variant],
-        'font-mono text-[0.7812rem] font-medium tracking-wide normal-case',
+        'font-mono text-[0.8125rem] font-medium tracking-wide normal-case',
         props.class,
       )
     "
