@@ -74,7 +74,8 @@ function pickYear(value: string) {
 function closeYearMenu() {
   if (!yearMenu.value?.open) return
   yearMenu.value.open = false
-  yearMenu.value.querySelector('summary')?.focus()
+  // preventScroll: returning focus to the toggle must not move the page.
+  yearMenu.value.querySelector('summary')?.focus({ preventScroll: true })
 }
 
 // Selected technologies, stored in the URL as ?tech=php,drupal (a single ?tech=id still works).
@@ -97,8 +98,18 @@ const techMenu = ref<HTMLDetailsElement | null>(null)
 function closeTechMenu() {
   if (!techMenu.value?.open) return
   techMenu.value.open = false
-  techMenu.value.querySelector('summary')?.focus()
+  techMenu.value.querySelector('summary')?.focus({ preventScroll: true })
 }
+
+// A tap outside an open list closes it, so it cannot cover the results on a phone.
+function closeMenusOnOutsidePointer(event: PointerEvent) {
+  for (const menu of [yearMenu.value, techMenu.value]) {
+    if (menu?.open && !menu.contains(event.target as Node)) menu.open = false
+  }
+}
+
+onMounted(() => document.addEventListener('pointerdown', closeMenusOnOutsidePointer))
+onBeforeUnmount(() => document.removeEventListener('pointerdown', closeMenusOnOutsidePointer))
 
 // Technologies that appear on at least one project, in catalogue order.
 const techOptions = computed(() => {
