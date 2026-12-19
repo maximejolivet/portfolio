@@ -16,6 +16,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '~': fileURLToPath(new URL('.', import.meta.url)),
+      '#app': fileURLToPath(new URL('./test/stubs/nuxt-app.ts', import.meta.url)),
       '#components': fileURLToPath(new URL('./test/components/nuxt-components.ts', import.meta.url)),
     },
   },
