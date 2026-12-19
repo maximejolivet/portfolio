@@ -46,7 +46,7 @@ useHead({ htmlAttrs: computed(() => i18nHead.value.htmlAttrs) })
 const randomPage = () => {
   const pages = ['', 'blog', 'projects']
   const pick = pages[Math.floor(Math.random() * pages.length)] ?? '/'
-  router.push(pick)
+  void router.push(pick)
 }
 
 const message = computed(() => {

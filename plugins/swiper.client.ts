@@ -16,8 +16,8 @@ export default defineNuxtPlugin(() => {
   }
 
   const query = window.matchMedia(PHONE_QUERY)
-  if (query.matches) registerSwiper()
+  if (query.matches) void registerSwiper()
   else query.addEventListener('change', (event) => {
-    if (event.matches) registerSwiper()
+    if (event.matches) void registerSwiper()
   })
 })

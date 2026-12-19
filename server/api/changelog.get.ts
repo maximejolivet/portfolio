@@ -24,10 +24,10 @@ const MAX_ENTRIES = 40
 // Matches this repo's commit convention: `type(scope)!: emoji description`
 // (see .claude/skills/semantic-commit-messages). Older/merge commits that
 // don't follow it are silently skipped.
-const COMMIT_PATTERN = /^(\w+)\(([\w./-]+)\)!?:\s*(.*)$/
+const COMMIT_PATTERN = /^(\w+)\(([\w./-]+)\)!?:(.*)$/
 
 function stripLeadingEmoji(text: string): string {
-  return text.replace(/^\p{Extended_Pictographic}️?\s*/u, '').trim()
+  return text.trim().replace(/^\p{Extended_Pictographic}️?\s*/u, '').trim()
 }
 
 function parseCommit(commit: GitHubCommit): ChangelogEntry | null {
