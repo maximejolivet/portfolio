@@ -138,16 +138,103 @@
         "label": "Autoformation et montée en compétences",
         "description": "Apprentissage et mise en pratique à travers des projets personnels"
       }
+    },
+    "items": {
+      "php": "PHP",
+      "javascript": "JavaScript",
+      "sql": "SQL",
+      "html": "HTML",
+      "modern-css": "Modern CSS",
+      "vue": "Vue.js",
+      "nuxt": "Nuxt",
+      "tailwind": "Tailwind",
+      "bootstrap": "Bootstrap",
+      "symfony": "Symfony",
+      "laravel": "Laravel",
+      "api-rest": "API REST",
+      "poo": "POO",
+      "mvc": "Architecture MVC",
+      "drupal": "Drupal",
+      "wordpress": "WordPress",
+      "webflow": "Webflow",
+      "mysql": "MySQL",
+      "postgresql": "PostgreSQL",
+      "redis": "Redis",
+      "elasticsearch": "Elasticsearch",
+      "agentic-ai": "IA agentique",
+      "autoformation": "Auto-formation",
+      "genai": "IA générative",
+      "llm": "LLM",
+      "coding-agents": "Coding agents",
+      "mcp": "MCP",
+      "rag": "RAG",
+      "tool-calling": "Tool-calling",
+      "skills": "Skills",
+      "prompt-engineering": "Prompt Engineering",
+      "vector-db": "Bases vectorielles",
+      "github-copilot": "GitHub Copilot",
+      "claude-code": "Claude Code",
+      "cursor": "Cursor",
+      "openai-codex": "OpenAI Codex",
+      "ollama": "Ollama",
+      "chatgpt": "ChatGPT",
+      "claude-ai": "Claude.ai",
+      "docker": "Docker",
+      "cicd": "CI/CD Pipelines",
+      "vercel": "Vercel",
+      "supabase": "Supabase",
+      "firebase": "Firebase",
+      "sentry": "Sentry",
+      "renovate": "Renovate",
+      "owasp": "OWASP",
+      "ssl": "SSL/TLS",
+      "csp": "CSP",
+      "2fa": "2FA",
+      "rgpd": "RGPD",
+      "snyk": "Snyk",
+      "eslint": "ESLint",
+      "prettier": "Prettier",
+      "phpstan": "PHPStan",
+      "rgaa": "Accessibilité RGAA et WCAG",
+      "core-web-vitals": "Core Web Vitals",
+      "seo-technique": "SEO technique",
+      "rgesn": "Éco-conception RGESN",
+      "postman": "Postman",
+      "bruno": "Bruno",
+      "phpunit": "PHPUnit",
+      "playwright": "Playwright",
+      "functional-tests": "Tests fonctionnels",
+      "uat": "Recette fonctionnelle",
+      "phpstorm": "PhpStorm",
+      "vscode": "Visual Studio Code",
+      "git": "Git",
+      "github": "GitHub",
+      "gitlab": "GitLab",
+      "canva": "Canva",
+      "figma": "Figma",
+      "notion": "Notion",
+      "jira": "Jira",
+      "mantis": "Mantis",
+      "matomo": "Matomo",
+      "google-analytics": "Google Analytics",
+      "seo": "SEO technique",
+      "linux": "Linux",
+      "shell": "Shell",
+      "macos": "macOS",
+      "composer": "Composer",
+      "java": "Java",
+      "spring-boot": "Spring Boot",
+      "python": "Python",
+      "django": "Django",
+      "react": "React",
+      "angular": "Angular",
+      "typescript": "TypeScript"
     }
   },
   "profileSection": {
     "eyebrow": "Formation & profil",
     "educationTitle": "Formations",
-    "educationPeriods": [
-      "2020",
-      "2019",
-      "2016"
-    ],
+    "educationPeriods": ["2020", "2019", "2016"],
     "educationTitles": [
       "Drupal Développeur Back-End",
       "Mastère Expert en Stratégie Digitale",
@@ -164,12 +251,8 @@
       "Solutions logicielles d'applications métiers"
     ],
     "languagesTitle": "Langues",
-    "languageNames": [
-      "Anglais"
-    ],
-    "languageDetails": [
-      "Écrit : intermédiaire (B1) · Oral : élémentaire (A2)"
-    ],
+    "languageNames": ["Anglais"],
+    "languageDetails": ["Écrit : intermédiaire (B1) · Oral : élémentaire (A2)"],
     "softSkillsTitle": "Savoir-être",
     "softSkills": [
       "Autonome",
@@ -424,10 +507,7 @@
       "editor": {
         "title": "Éditeur du site",
         "intro": "Le présent site est édité à titre personnel par Maxime Jolivet.",
-        "items": [
-          "Nom : Maxime Jolivet",
-          "Email : {email}"
-        ]
+        "items": ["Nom : Maxime Jolivet", "Email : {email}"]
       },
       "publication": {
         "title": "Directeur de la publication",
@@ -436,11 +516,7 @@
       "hosting": {
         "title": "Hébergement",
         "intro": "Le site est hébergé par Vercel Inc., plateforme d'hébergement SaaS.",
-        "items": [
-          "340 S Lemon Ave #4133",
-          "Walnut, CA 91789",
-          "États-Unis"
-        ],
+        "items": ["340 S Lemon Ave #4133", "Walnut, CA 91789", "États-Unis"],
         "body": "Le déploiement du site est automatisé via l'intégration Git de Vercel."
       },
       "technologies": {

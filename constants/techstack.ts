@@ -13,6 +13,20 @@ export const TECH_CATEGORIES: TechCategory[] = [
     ],
   },
   {
+    id: 'watch',
+    labelKey: 'techSection.categories.watch.label',
+    descriptionKey: 'techSection.categories.watch.description',
+    items: [
+      { id: 'java', name: 'Java', icon: 'logos:java' },
+      { id: 'spring-boot', name: 'Spring Boot', icon: 'logos:spring-icon' },
+      { id: 'python', name: 'Python', icon: 'logos:python' },
+      { id: 'django', name: 'Django', icon: 'logos:django-icon' },
+      { id: 'react', name: 'React', icon: 'logos:react' },
+      { id: 'angular', name: 'Angular', icon: 'logos:angular-icon' },
+      { id: 'typescript', name: 'TypeScript', icon: 'logos:typescript-icon' },
+    ],
+  },
+  {
     id: 'frontend',
     labelKey: 'techSection.categories.frontend.label',
     descriptionKey: 'techSection.categories.frontend.description',
@@ -55,6 +69,7 @@ export const TECH_CATEGORIES: TechCategory[] = [
       { id: 'mysql', name: 'MySQL', icon: 'logos:mysql' },
       { id: 'postgresql', name: 'PostgreSQL', icon: 'logos:postgresql' },
       { id: 'redis', name: 'Redis', icon: 'logos:redis' },
+      { id: 'elasticsearch', name: 'Elasticsearch', icon: 'logos:elasticsearch' },
     ],
   },
   {
@@ -63,6 +78,7 @@ export const TECH_CATEGORIES: TechCategory[] = [
     descriptionKey: 'techSection.categories.ai.description',
     items: [
       { id: 'agentic-ai', name: 'IA agentique', icon: 'lucide:network' },
+      { id: 'autoformation', name: 'Auto-formation', icon: 'lucide:graduation-cap' },
       { id: 'genai', name: 'IA générative', icon: 'lucide:sparkles' },
       { id: 'llm', name: 'LLM', icon: 'lucide:brain-circuit' },
       { id: 'coding-agents', name: 'Coding agents', icon: 'lucide:code' },
@@ -94,7 +110,7 @@ export const TECH_CATEGORIES: TechCategory[] = [
     descriptionKey: 'techSection.categories.devops.description',
     items: [
       { id: 'docker', name: 'Docker', icon: 'logos:docker-icon' },
-      { id: 'cicd', name: 'CI/CD GitHub Actions', icon: 'lucide:workflow' },
+      { id: 'cicd', name: 'CI/CD Pipelines', icon: 'lucide:workflow' },
       { id: 'vercel', name: 'Vercel', icon: 'logos:vercel-icon' },
       { id: 'supabase', name: 'Supabase', icon: 'logos:supabase-icon' },
       { id: 'firebase', name: 'Firebase', icon: 'selfhst:firebase' },
@@ -153,20 +169,10 @@ export const TECH_CATEGORIES: TechCategory[] = [
       { id: 'matomo', name: 'Matomo', icon: 'selfhst:matomo' },
       { id: 'google-analytics', name: 'Google Analytics', icon: 'logos:google-analytics' },
       { id: 'seo', name: 'SEO technique', icon: 'ri:seo-line' },
-    ],
-  },
-  {
-    id: 'watch',
-    labelKey: 'techSection.categories.watch.label',
-    descriptionKey: 'techSection.categories.watch.description',
-    items: [
-      { id: 'java', name: 'Java', icon: 'logos:java' },
-      { id: 'spring-boot', name: 'Spring Boot', icon: 'logos:spring-icon' },
-      { id: 'python', name: 'Python', icon: 'logos:python' },
-      { id: 'django', name: 'Django', icon: 'logos:django-icon' },
-      { id: 'react', name: 'React', icon: 'logos:react' },
-      { id: 'angular', name: 'Angular', icon: 'logos:angular-icon' },
-      { id: 'typescript', name: 'TypeScript', icon: 'logos:typescript-icon' },
+      { id: 'linux', name: 'Linux', icon: 'logos:linux-tux' },
+      { id: 'shell', name: 'Shell', icon: 'logos:bash-icon' },
+      { id: 'macos', name: 'macOS', icon: 'logos:macos-icon' },
+      { id: 'composer', name: 'Composer', icon: 'logos:composer' },
     ],
   },
 ]

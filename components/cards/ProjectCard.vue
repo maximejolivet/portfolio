@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import type { LocalizedProject } from '~/composables/useProjects'
+import { iconStyle, spriteHref } from '~/utils/techIcon'
+import { techForTag } from '~/utils/techProjectMatch'
 
 const props = defineProps<{
   project: LocalizedProject
@@ -8,6 +10,17 @@ const props = defineProps<{
 const localePath = useLocalePath()
 
 const dotClass = computed(() => (props.project.dot === 'mint' ? 'bg-mint' : 'bg-primary'))
+
+// Only the skill themes below are shown, as logos; the tag text stays for screen readers only.
+const SHOWN_CATEGORIES = ['languages', 'watch', 'frontend', 'backend', 'cms', 'database', 'ai']
+
+const tagChips = computed(() =>
+  props.project.tags.flatMap((tag) => {
+    const tech = techForTag(tag)
+    if (!tech || !SHOWN_CATEGORIES.includes(tech.categoryId)) return []
+    return [{ tag, label: tag.charAt(0).toUpperCase() + tag.slice(1), tech }]
+  }),
+)
 </script>
 
 <template>
@@ -77,11 +90,22 @@ const dotClass = computed(() => (props.project.dot === 'mint' ? 'bg-mint' : 'bg-
       <p v-if="project.tagline" class="text-pretty font-sans text-sm leading-[1.6] text-muted-foreground">
         {{ project.tagline }}
       </p>
-      <div v-if="project.tags.length" class="flex flex-wrap gap-2">
-        <UiBadge v-for="tag in project.tags.slice(0, 4)" :key="tag" class="tag-surface">
-          {{ tag.charAt(0).toUpperCase() + tag.slice(1) }}
-        </UiBadge>
-      </div>
+      <ul v-if="tagChips.length" class="flex max-w-full gap-1.5 overflow-x-auto">
+        <li v-for="chip in tagChips" :key="chip.tag" class="shrink-0">
+          <span class="tag-surface flex size-9 items-center justify-center border border-border text-foreground">
+            <svg
+              class="size-5 shrink-0"
+              fill="currentColor"
+              aria-hidden="true"
+              focusable="false"
+              :style="iconStyle(chip.tech.id)"
+            >
+              <use :href="spriteHref(chip.tech.icon)" />
+            </svg>
+            <span class="sr-only">{{ chip.label }}</span>
+          </span>
+        </li>
+      </ul>
       <span
         class="mt-1 flex w-fit items-center gap-1.5 rounded-full border border-accent-text px-3 py-1.5 font-mono text-xs font-semibold text-accent-text transition-colors group-hover:text-primary-text"
       >
