@@ -32,7 +32,7 @@
     "night": "Night mode"
   },
   "footer": {
-    "taglineRole": "Senior full-stack web developer",
+    "taglineRole": "Senior full-stack web developer in Nantes, France",
     "taglineDetails": "Lead Dev / Agentic AI developer",
     "madeInPrefix": "Made in",
     "madeInPlace": "Brittany",
@@ -329,7 +329,7 @@
       "subtitleSecondary": "Prompt Engineering · AI Engineer · AI Product Engineer",
       "subtitleTertiary": "PHP, JavaScript · Drupal & WordPress Expert",
       "bookCall": "Book a meeting",
-      "availability": "Open to opportunities in Rennes",
+      "availability": "Open to opportunities in Rennes too",
       "subtitleQuaternary": "PHP, JavaScript · Expert Drupal & WordPress",
       "chat": "Chat with the AI assistant"
     }

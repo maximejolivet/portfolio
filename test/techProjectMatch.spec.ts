@@ -33,4 +33,10 @@ describe('projectsForTech', () => {
 
     expect(projectsForTech('drupal', projects)).toEqual([])
   })
+
+  it('matches whole words only, so "vue" does not hit "Revue de code"', () => {
+    const projects = [project(['Revue de code']), project(['Vue'])]
+
+    expect(projectsForTech('vue', projects)).toEqual([projects[1]])
+  })
 })
