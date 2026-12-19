@@ -32,7 +32,7 @@
     "night": "Mode nuit"
   },
   "footer": {
-    "taglineRole": "Développeur web full-stack senior",
+    "taglineRole": "Développeur web full-stack senior à Nantes, France",
     "taglineDetails": "Lead Dev / Développeur IA agentique",
     "madeInPrefix": "Fabriqué en",
     "madeInPlace": "Bretagne",
@@ -329,7 +329,7 @@
       "subtitleSecondary": "Prompt Engineering · Développeur IA agentique",
       "subtitleTertiary": "AI Engineer · AI Product Engineer",
       "bookCall": "Prendre rendez-vous",
-      "availability": "Ouvert aux opportunités à Rennes",
+      "availability": "Ouvert aux opportunités aussi à Rennes",
       "chat": "Discuter avec l'assistant IA",
       "subtitleQuaternary": "PHP, JavaScript · Expert Drupal & WordPress"
     }
