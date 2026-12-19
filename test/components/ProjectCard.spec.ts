@@ -28,11 +28,12 @@ describe('ProjectCard', () => {
     expect(wrapper.text()).not.toContain('Docker')
   })
 
-  it('renders every tag on one scrollable line, not only the first four', () => {
+  it('renders every tag, wrapping onto new lines instead of scrolling', () => {
     const project = { ...sampleProject, tags: ['PHP', 'Vue', 'Nuxt', 'Redis', 'JavaScript', 'Python'] }
     const wrapper = mountComponent(ProjectCard, { props: { project } })
 
     expect(wrapper.findAll('li')).toHaveLength(6)
-    expect(wrapper.find('ul').classes()).toContain('overflow-x-auto')
+    expect(wrapper.find('ul').classes()).toContain('flex-wrap')
+    expect(wrapper.find('ul').classes()).not.toContain('overflow-x-auto')
   })
 })
