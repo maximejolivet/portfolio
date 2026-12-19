@@ -90,7 +90,7 @@ const tagChips = computed(() =>
       <p v-if="project.tagline" class="text-pretty font-sans text-sm leading-[1.6] text-muted-foreground">
         {{ project.tagline }}
       </p>
-      <ul v-if="tagChips.length" class="flex max-w-full gap-1.5 overflow-x-auto">
+      <ul v-if="tagChips.length" class="flex max-w-full flex-wrap gap-1.5">
         <li v-for="chip in tagChips" :key="chip.tag" class="shrink-0">
           <span class="tag-surface flex size-9 items-center justify-center border border-border text-foreground">
             <svg
